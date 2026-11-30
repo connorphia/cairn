@@ -1,7 +1,7 @@
 {
-  "attachmentFolderPath": "附件",
+  "attachmentFolderPath": "范式/附件",
   "newFileLocation": "folder",
-  "newFileFolderPath": "收件箱",
+  "newFileFolderPath": "范式/收件箱",
   "alwaysUpdateLinks": true,
   "promptDelete": true,
   "showUnsupportedFiles": true,
