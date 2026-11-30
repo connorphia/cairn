@@ -29,12 +29,12 @@ status: active
 
 ```dataview
 TABLE type AS 类型, status AS 状态, source AS 来源
-FROM "20-单元"
+FROM "单元"
 WHERE contains(domain, "实分析") OR contains(domain, "泛函分析") OR contains(domain, "点集拓扑")
 SORT type ASC, file.name ASC
 ```
 
-> 未安装 Dataview 时：用 [[单元总表]] 里的原生 `query` 兜底，或直接搜索 `path:"20-单元"`。
+> 未安装 Dataview 时：用 [[单元总表]] 里的原生 `query` 兜底，或直接搜索 `path:"单元"`。
 
 ## 已知缺口
 

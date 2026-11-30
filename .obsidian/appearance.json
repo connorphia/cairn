@@ -8,5 +8,6 @@
     "math-callouts"
   ],
   "textFontFamily": "Unispace,Trebuchet MS",
-  "interfaceFontFamily": "Unispace"
+  "interfaceFontFamily": "Unispace",
+  "showRibbon": true
 }

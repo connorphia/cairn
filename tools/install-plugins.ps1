@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $pluginDir = Join-Path $root ".obsidian\plugins"
 
-# 版本必须与 00-规则/插件清单.md 一致
+# 版本必须与 规则/插件清单.md 一致
 $plugins = @(
     @{ id = "dataview";                     repo = "blacksmithgu/obsidian-dataview";                 tag = "0.5.70"  },
     @{ id = "obsidian-latex-suite";         repo = "artisticat1/obsidian-latex-suite";               tag = "1.14.5"  },
