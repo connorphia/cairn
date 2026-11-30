@@ -1,5 +1,6 @@
 ---
 type: theorem
+code: 00A4
 domain: [实分析, 泛函分析]
 status: proven
 source: "[[Rudin-PMA]] 9.23"

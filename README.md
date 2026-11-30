@@ -1,81 +1,78 @@
 # 石堆 · Cairn
 
-> 数学笔记不是仓库，是给未来的自己垒的路标。
-> 每写一条，垒一块石头；回头的人靠它认路。
+> 数学笔记不是仓库，是给未来的自己垒的路标。每写一条，垒一块石头。
 
-这是一个 Obsidian 数学笔记 vault，也是一套**写作范式**：它规定了一个数学命题该以什么形态存在、被谁引用、怎么保证不被悄悄改错。
+这是一个 Obsidian 数学笔记 vault，也是一套写作规范：信息结构照 [Stacks Project](https://stacks.math.columbia.edu/) 的设计（永久标签、稳定引用、结果内联在可读文本里），构建链用 Obsidian 原生能力替代。能复现到什么程度，见 [Stacks 复现](<00-规则/Stacks 复现.md>)。
 
-打开方式：Obsidian → 打开文件夹作为库 → 选中本目录 → 从 [[门厅]] 开始。
+打开方式：Obsidian → 打开文件夹作为库 → 选中本目录 → 从 [门厅](门厅.md) 开始。
 
 ---
 
-## 目录地图
+## 目录
 
 | 目录 | 放什么 | 一句话判据 |
 |---|---|---|
-| `00-元/` | 门厅、范式、约定、符号表 | 库的说明书，不是笔记 |
-| `10-页/` | 章节页（书/课/专题） | 可以当文章从头上尾读下来 |
-| `20-单元/` | 定义、定理、引理、例子、反例 | 会被别处反复引用、可被嵌入 |
-| `30-索引/` | MOC、自动总表 | 只做入口，不写正文 |
+| `00-规则/` | 范式、约定、标号与引用、Stacks 复现、目录结构、符号表 | 规范集中在一处，改规则不碰正文 |
+| `10-页/` | 一章可读的数学文本 | 能从头读到尾 |
+| `20-单元/` | 被多页复用的结果：定义、定理、例子、反例 | 有 `code`，可被嵌入 |
+| `30-索引/` | MOC、单元总表、标签总表 | 只做入口，不写正文 |
 | `40-习题/` | 题目 + 折叠解答 | 做题痕迹，不进正文 |
-| `50-文献/` | 一本书/一篇文的来源笔记 | 有作者、版本、页码 |
-| `60-草稿/` | 未成熟的推导、失败思路 | 明确标为「未定」 |
-| `INBOX/` | 原始素材（PDF、截图、白板照） | 只进不出到「已归并」 |
-| `90-模板/` | 六种笔记模板 | 新建笔记从这里起手 |
-| `99-附件/` | 图片、PDF 等附件 | 由 Obsidian 自动投放 |
+| `50-文献/` | 一本书 / 一篇文的来源笔记 | 有作者、版本、页码 |
+| `60-草稿/` | 未成熟的推导、失败思路 | 明确标为 `draft` |
+| `90-模板/` | 七种笔记模板 | 新建笔记从这里起手 |
+| `95-附件/` | 图片、PDF 等附件 | 由 Obsidian 自动投放 |
+| `98-收件箱/` | 原始素材（PDF 截图、白板照） | 只进不出到「已归并」 |
 
----
+## 三条核心规则
 
-## 五条铁律
+1. **页是正文，单元是复用。** 默认把结果内联在页里；只有当第二个页面要引用它时，才拆成单元。
+2. **身份三层。** 文件名 → `[[链接]]`；`code`（4 位永久标签，如 `00A4`）→ 对外指认；编号 `章.序` → 只服务页内阅读。编号永不进入跨页链接。
+3. **数学完整性。** 假设、量词、符号、依赖、来源，一律不静默修改。
 
-1. **陈述不可静默改变。** 假设、量词、符号、依赖，任何"看起来显然"的省略都是错误。
-2. **先并入，再新建。** 新建笔记前先问：这段内容放进已有页面会不会更好读？
-3. **定义、定理、例子是内容，不是容器。** 不要为了整齐把每个命题剪成一张卡。
-4. **名称即标识。** 不用全局自动编号；编号只属于页面，引用永远用名称。
-5. **INBOX 不是笔记。** 原始素材先标注、再归并、最后移入 `INBOX/.incorporated/`。
+## 页内怎么写
 
----
+```markdown
+> [!theorem] 定理 2.2（全概率公式）
+> 设 $\{B_i\}$ 是 $\Omega$ 的可数划分，且 $P(B_i)>0$，则
+> $$P(A)=\sum_{i\ge1}P(A\mid B_i)P(B_i). \tag{2.2}$$
+> 有限划分时右端是有限和。 ^thm-total-probability
+```
+
+引用写 `[[#^thm-total-probability|定理 2.2]]`；跨页引用单元写 `[[Banach 压缩映射原理（定理）]]`；对外指认补 `00A4`。
+
+完整规则见 [标号与引用](<00-规则/标号与引用.md>)。
 
 ## 插件取舍
 
-本库默认**零社区插件**即可写作（定理/证明样式靠原生 Callout + 一段 CSS 片段）。可选增强：
+本库默认**零社区插件**即可写作（定理环境靠原生 Callout + 一段 CSS 片段）。可选增强：
 
 | 插件 | 建议 | 理由 |
 |---|---|---|
-| Dataview | 推荐 | 自动生成单元总表；不用也不会坏，`30-索引` 里有原生 `query` 兜底 |
-| LaTeX Suite | 强烈推荐 | 数学输入速度提升最大的一件武器，自带分数/上下标/矩阵展开 |
-| Excalidraw | 按需 | 手绘图、交换图；不装也能用外链图片 |
-| Citations / Zotero 集成 | 按需 | 文献多起来再上，几十本以内用 `50-文献/` 手写条目足够 |
-| Math Booster / Academic Notes | 可选 | 自动编号与交叉引用；与"名称即标识"策略不同，二选一，别混用 |
+| Dataview | 推荐 | 单元总表、标签总表自动生成；不用时原生 `query` 兜底 |
+| LaTeX Suite | 强烈推荐 | 数学输入效率的第一杠杆 |
+| Excalidraw | 按需 | 手绘图、交换图 |
+| Citations / Zotero | 按需 | 文献多起来再上 |
+| Math Booster / Academic Notes | 二选一，非必须 | 自动编号；一旦启用，全库停用手写编号 |
 
-CSS 片段 `math-callouts.css` 已随库附带，在 `设置 → 外观 → CSS 片段` 中确认开启。
+CSS 片段 `math-callouts.css` 已随库附带，`设置 → 外观 → CSS 片段` 里确认开启。
 
----
+## 校验
 
-## 三条常见动作
-
-**捕获一个想法**：丢进 `INBOX/`，用 `模板︎来源捕获` 记来源；不要当场整理。
-
-**记一个概念**：`Ctrl/Cmd+P` → 插入模板 → `单元-定义` / `单元-定理`；填 `domain`、`status`、`source`，正文只写陈述，证明放 `## 证明`。
-
-**写一章**：复制 `页` 模板；把已存在的单元用 `![[名称（类型）]]` 嵌进来，而不是复制粘贴。
-
----
+改完编号或批量移动后，跑 [标号与引用](<00-规则/标号与引用.md>) §6 的脚本：查块锚点重复、编号重复、断链接、`code` 重复。Obsidian 左侧「未解析链接」面板可做肉眼兜底。
 
 ## 范式来源
 
-本库不是凭空设计的，它综合了以下做法（详见 `docs/paradigm-research.md`）：
+- [Stacks Project](https://stacks.math.columbia.edu/) — 页式文本、永久标签、按标签引用
+- [dzackgarza · mathematical-obsidian-vault-steward](https://github.com/dzackgarza/ai/blob/main/opencode/skills/mathematical-obsidian-vault-steward/SKILL.md) — 粒度判据、收件箱流水线、数学完整性纪律
+- [jeetsukumaran/MathWiki](https://github.com/jeetsukumaran/MathWiki) — 定型单元与依赖字段
+- [Anton Pusch · Math](https://antonpusch.de/latex/math/) — KaTeX/MathJax/LaTeX 兼容的宏纪律
+- [Obsidian 论坛：数学与 Zettelkasten](https://forum.obsidian.md/t/how-use-obsidian-with-mathematics-at-the-university-zettelkasten-and-or-anything-else/90472) — 一章一页、再拆单元
 
-- [Stacks Project](https://stacks.math.columbia.edu/) — 页式数学文本、按标签导航、可引用可复用
-- [dzackgarza/mathematical-obsidian-vault-steward](https://github.com/dzackgarza/ai/blob/main/opencode/skills/mathematical-obsidian-vault-steward/SKILL.md) — 粒度判据、INBOX 流水线、数学完整性纪律
-- [jeetsukumaran/MathWiki](https://github.com/jeetsukumaran/MathWiki) — 定型原子单元（定义/命题/定理）+ 依赖关系字段
-- [Anton Pusch · Math](https://antonpusch.de/latex/math/) — KaTeX/MathJax/LaTeX 三方兼容的宏纪律
-- [Obsidian 论坛：数学与 Zettelkasten](https://forum.obsidian.md/t/how-use-obsidian-with-mathematics-at-the-university-zettelkasten-and-or-anything-else/90472) — 一章一页、拆小、公式独立成单元
+调研全文：[docs/paradigm-research.md](docs/paradigm-research.md)。
 
 ## 推送到 GitHub
 
-仓库已初始化并提交；若尚未推送：
-
 ```bash
-git push -u origin main
+git config http.version HTTP/1.1   # 本机 HTTP/2 推 GitHub 会被重置
+git push
 ```

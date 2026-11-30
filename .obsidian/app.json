@@ -1,7 +1,7 @@
 {
-  "attachmentFolderPath": "99-附件",
+  "attachmentFolderPath": "95-附件",
   "newFileLocation": "folder",
-  "newFileFolderPath": "INBOX",
+  "newFileFolderPath": "98-收件箱",
   "alwaysUpdateLinks": true,
   "promptDelete": true,
   "showUnsupportedFiles": true,
