@@ -2,7 +2,9 @@
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
 .obsidian/cache
-.obsidian/plugins/*/data.json
+
+# 社区插件二进制：版本固定在 00-规则/插件清单.md，用 tools/install-plugins.ps1 重装
+.obsidian/plugins/
 
 # 回收站与系统垃圾
 .trash/
