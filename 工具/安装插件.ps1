@@ -1,5 +1,5 @@
-﻿# 按固定版本重装 cairn 的 Obsidian 插件
-# 用法（在库根目录）：powershell -ExecutionPolicy Bypass -File tools/install-plugins.ps1
+# 按固定版本重装 cairn 的 Obsidian 插件
+# 用法（在库根目录）：powershell -ExecutionPolicy Bypass -File 工具/安装插件.ps1
 # 需要能访问 api.github.com 与 objects.githubusercontent.com；如走本地代理，先设置环境变量：
 #   $env:HTTPS_PROXY="http://127.0.0.1:7897"
 
@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $pluginDir = Join-Path $root ".obsidian\plugins"
 
-# 版本必须与 范式/插件清单.md 一致
+# 版本必须与 规则/插件清单.md 一致
 $plugins = @(
     @{ id = "dataview";                     repo = "blacksmithgu/obsidian-dataview";                 tag = "0.5.70"  },
     @{ id = "obsidian-latex-suite";         repo = "artisticat1/obsidian-latex-suite";               tag = "1.14.5"  },
