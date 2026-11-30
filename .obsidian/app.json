@@ -1,0 +1,13 @@
+{
+  "attachmentFolderPath": "99-附件",
+  "newFileLocation": "folder",
+  "newFileFolderPath": "INBOX",
+  "alwaysUpdateLinks": true,
+  "promptDelete": true,
+  "showUnsupportedFiles": true,
+  "showLineNumber": false,
+  "readableLineLength": true,
+  "strictLineBreaks": false,
+  "useMarkdownLinks": false,
+  "spellcheck": false
+}

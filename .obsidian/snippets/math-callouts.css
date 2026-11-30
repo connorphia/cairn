@@ -1,0 +1,174 @@
+/* ============================================================
+   Cairn · math-callouts
+   数学笔记环境样式：定理 / 定义 / 例子 / 反例 / 证明 …
+   ------------------------------------------------------------
+   只依赖 Obsidian 原生 Callout，不需要任何社区插件。
+   颜色取自 Obsidian 原生调色板，自动跟随明暗主题。
+   启用方式：设置 → 外观 → CSS 片段 → 打开 math-callouts
+   ============================================================ */
+
+/* ---------- 1. 语义配色 ---------- */
+
+.callout[data-callout="theorem"],
+.callout[data-callout="proposition"],
+.callout[data-callout="lemma"],
+.callout[data-callout="corollary"] {
+  --callout-color: var(--color-red-rgb);
+}
+
+.callout[data-callout="definition"],
+.callout[data-callout="notation"],
+.callout[data-callout="construction"] {
+  --callout-color: var(--color-blue-rgb);
+}
+
+.callout[data-callout="example"] {
+  --callout-color: var(--color-green-rgb);
+}
+
+.callout[data-callout="counterexample"],
+.callout[data-callout="warning"] {
+  --callout-color: var(--color-orange-rgb);
+}
+
+.callout[data-callout="conjecture"],
+.callout[data-callout="question"] {
+  --callout-color: var(--color-purple-rgb);
+}
+
+/* ---------- 2. 统一骨架：细色条 + 极低对比底 ---------- */
+
+.callout[data-callout="theorem"],
+.callout[data-callout="proposition"],
+.callout[data-callout="lemma"],
+.callout[data-callout="corollary"],
+.callout[data-callout="definition"],
+.callout[data-callout="notation"],
+.callout[data-callout="construction"],
+.callout[data-callout="example"],
+.callout[data-callout="counterexample"],
+.callout[data-callout="conjecture"],
+.callout[data-callout="question"] {
+  --callout-radius: 3px;
+  --callout-border-width: 0;
+  --callout-border-opacity: 0;
+  --callout-padding: 0.55em 0.95em 0.55em 0.85em;
+  border-left: 3px solid rgb(var(--callout-color));
+  background-color: rgba(var(--callout-color), 0.055);
+}
+
+/* 标题：加粗但降饱和，避免整页都在喊 */
+.callout[data-callout="theorem"] .callout-title,
+.callout[data-callout="proposition"] .callout-title,
+.callout[data-callout="lemma"] .callout-title,
+.callout[data-callout="corollary"] .callout-title,
+.callout[data-callout="definition"] .callout-title,
+.callout[data-callout="construction"] .callout-title,
+.callout[data-callout="example"] .callout-title,
+.callout[data-callout="counterexample"] .callout-title,
+.callout[data-callout="conjecture"] .callout-title,
+.callout[data-callout="question"] .callout-title {
+  color: rgb(var(--callout-color));
+  letter-spacing: 0.01em;
+}
+
+.callout[data-callout="theorem"] .callout-title-inner,
+.callout[data-callout="proposition"] .callout-title-inner,
+.callout[data-callout="lemma"] .callout-title-inner,
+.callout[data-callout="corollary"] .callout-title-inner {
+  font-weight: 650;
+}
+
+/* 定义和例子：标题稍轻，正文才是主角 */
+.callout[data-callout="definition"] .callout-title-inner,
+.callout[data-callout="construction"] .callout-title-inner {
+  font-weight: 600;
+}
+
+.callout[data-callout="example"] .callout-title-inner,
+.callout[data-callout="counterexample"] .callout-title-inner {
+  font-weight: 500;
+  font-style: normal;
+}
+
+/* ---------- 3. 证明：无框，尾部 QED ---------- */
+
+.callout[data-callout="proof"] {
+  --callout-border-width: 0;
+  --callout-padding: 0.2em 0 0.2em 0.85em;
+  background-color: transparent;
+  border-left: 2px solid var(--background-modifier-border);
+  margin-top: 0.35em;
+}
+
+.callout[data-callout="proof"] .callout-title {
+  color: var(--text-faint);
+  font-variant: normal;
+  letter-spacing: 0.02em;
+}
+
+.callout[data-callout="proof"] .callout-title-inner {
+  font-weight: 400;
+}
+
+.callout[data-callout="proof"] .callout-content {
+  color: var(--text-muted);
+}
+
+.callout[data-callout="proof"] .callout-content > :last-child::after {
+  content: "∎";
+  float: right;
+  color: var(--text-faint);
+  margin-left: 0.75em;
+  font-size: 0.95em;
+}
+
+/* ---------- 4. 备注：几乎隐形 ---------- */
+
+.callout[data-callout="remark"],
+.callout[data-callout="note"] {
+  --callout-border-width: 0;
+  background-color: transparent;
+  padding-left: 0.85em;
+  font-size: 0.95em;
+  color: var(--text-muted);
+  box-shadow: inset 2px 0 0 var(--background-modifier-border);
+}
+
+/* ---------- 5. 数学排版细节 ---------- */
+
+/* 长公式横向滚动，不撑破正文 */
+.callout-content .mjx-container[display="true"],
+.callout-content .math-block {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.15em;
+}
+
+/* 显示公式与段落之间留一点呼吸 */
+.callout-content .mjx-container[display="true"] {
+  margin: 0.45em 0;
+}
+
+/* 定理陈述结尾常见的"则…"换行后，避免与证明贴太紧 */
+.callout[data-callout="theorem"] + .callout[data-callout="proof"],
+.callout[data-callout="proposition"] + .callout[data-callout="proof"],
+.callout[data-callout="lemma"] + .callout[data-callout="proof"] {
+  margin-top: 0.15em;
+}
+
+/* 行内公式在深色主题下略提亮，避免发灰 */
+.theme-dark .math-inline {
+  color: var(--text-normal);
+}
+
+/* ---------- 6. 打印 / 导出 PDF ---------- */
+
+@media print {
+  .callout {
+    break-inside: avoid;
+  }
+  .callout[data-callout="proof"] .callout-content {
+    color: var(--text-normal);
+  }
+}

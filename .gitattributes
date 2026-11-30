@@ -1,0 +1,8 @@
+# 统一行尾：Markdown 与配置用 LF，二进制按原样
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.webp binary
