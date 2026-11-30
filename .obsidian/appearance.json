@@ -1,11 +1,12 @@
 {
   "theme": "obsidian",
   "accentColor": "",
-  "cssTheme": "",
+  "cssTheme": "Slytherin",
   "baseFontSize": 16,
   "nativeMenus": true,
   "enabledCssSnippets": [
     "math-callouts"
   ],
-  "textFontFamily": "Unispace,Trebuchet MS"
+  "textFontFamily": "Unispace,Trebuchet MS",
+  "interfaceFontFamily": "Unispace"
 }
