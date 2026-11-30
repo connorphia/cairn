@@ -1,0 +1,216 @@
+# -*- coding: utf-8 -*-
+"""cairn 笔记库一致性校验。
+
+用法（在库根）：
+    python 工具/校验库.py
+
+退出码 0 = 通过；1 = 有问题。检查项：
+1. frontmatter 必填字段与 type/status 词表（归档页、模板、AGENTS.md 豁免）
+2. wiki 链接（文件 / 块锚点 / 标题），忽略行内代码里的示例
+3. Markdown 相对链接
+4. 块锚点重复、编号重复、code 重复
+5. Dataview FROM 与搜索 path 目标存在
+6. 中文进入数学公式（KaTeX 兼容性）
+7. 表格列数一致（忽略转义的 \\|）
+"""
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SKIP = {".git", ".obsidian"}
+SKIP_FRONTMATTER = {"AGENTS.md"}
+
+UNIT_TYPES = {"definition", "theorem", "lemma", "proposition", "corollary", "example",
+              "counterexample", "conjecture", "construction", "question", "remark"}
+TYPE_STATUS = {
+    "unit": {"proven", "unproven", "cited", "conjecture", "draft"},
+    "page": {"draft", "final", "archived"},
+    "literature": {"reading", "done", "cited"},
+    "moc": {"active", "stale"}, "index": {"", "active", "stale"},
+    "source": {"raw", "annotated", "incorporated"},
+    "meta": {""}, "dashboard": {""},
+    "exercise": {"unproven", "proven", "draft"},
+}
+REQUIRED = {
+    "unit": ["type", "code", "domain", "status"],
+    "page": ["type", "book", "chapter", "source", "status"],
+    "literature": ["type", "citekey"],
+    "moc": ["type"], "index": ["type"], "meta": ["type"],
+    "dashboard": ["type"], "source": ["type"], "exercise": ["type"],
+}
+CJK = re.compile(r'[\u4e00-\u9fff]')
+ENUM = re.compile(r'^>\s*\[!\w+\][-+]?\s*(定理|定义|命题|引理|推论|例|反例|注|问题|猜想|构造)\s(\d+\.\d+)')
+ANCHOR_END = re.compile(r'\s\^([A-Za-z0-9][A-Za-z0-9-]*)\s*$')
+
+problems = []
+
+
+def read(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
+def frontmatter(text):
+    if not text.startswith("---"):
+        return None, text
+    end = text.find("\n---", 3)
+    if end < 0:
+        return None, text
+    fm = {}
+    for line in text[3:end].splitlines():
+        if ":" in line and not line.strip().startswith("#"):
+            k, v = line.split(":", 1)
+            fm[k.strip()] = v.split("#")[0].strip().strip('"')
+    return fm, text[end + 4:]
+
+
+def strip_code(text):
+    """去掉围栏代码块与行内代码，留下真正需要检查的散文。"""
+    out, fence = [], None
+    for ln in text.splitlines():
+        m = re.match(r'^\s*(`{3,})\s*([^\s`]*)', ln)
+        if fence is None:
+            if m:
+                fence = m.group(1)
+                continue
+            out.append(re.sub(r'`[^`]*`', '', ln))
+        else:
+            if m and len(m.group(1)) >= len(fence) and not m.group(2):
+                fence = None
+    return "\n".join(out)
+
+
+files = []
+for dirpath, dirnames, filenames in os.walk(ROOT):
+    dirnames[:] = [d for d in dirnames if d not in SKIP]
+    for fn in filenames:
+        if fn.endswith(".md"):
+            files.append(os.path.join(dirpath, fn))
+files.sort()
+
+by_name, texts = {}, {}
+for path in files:
+    by_name.setdefault(os.path.splitext(os.path.basename(path))[0].lower(), path)
+    texts[path] = read(path)
+
+codes = {}
+for path in files:
+    rel = os.path.relpath(path, ROOT)
+    is_template = rel.startswith("模板" + os.sep)
+    text = texts[path]
+    fm, body = frontmatter(text)
+
+    if fm is None:
+        if not is_template and os.path.basename(path) not in SKIP_FRONTMATTER:
+            problems.append(f"[frontmatter] {rel}: 缺少 frontmatter")
+        continue
+    ftype = fm.get("type", "")
+    status = fm.get("status", "")
+    kind = "unit" if ftype in UNIT_TYPES else ftype
+
+    if kind in TYPE_STATUS and status not in TYPE_STATUS[kind]:
+        problems.append(f"[status] {rel}: type={ftype} 不允许 status={status!r}")
+    if kind in REQUIRED and not is_template and status != "archived":
+        for key in REQUIRED[kind]:
+            if not fm.get(key, "").strip():
+                problems.append(f"[frontmatter] {rel}: 缺必填字段 {key}")
+    if fm.get("code"):
+        codes.setdefault(fm["code"], []).append(rel)
+
+    prose = strip_code(text)
+    prose_lines = prose.splitlines()
+    nums = []
+    for i, ln in enumerate(prose_lines):
+        m = ENUM.match(ln)
+        if not m:
+            continue
+        nums.append((m.group(1), m.group(2)))
+        has_anchor = False
+        for j in range(i, min(i + 30, len(prose_lines))):
+            if ANCHOR_END.search(prose_lines[j]):
+                has_anchor = True
+                break
+            if prose_lines[j].strip() and not prose_lines[j].lstrip().startswith(">"):
+                break
+        if not has_anchor:
+            problems.append(f"[anchor] {rel}:{i+1}: {m.group(1)} {m.group(2)} 缺块锚点")
+    for key in {n for n in nums if nums.count(n) > 1}:
+        problems.append(f"[number-dup] {rel}: {key[0]} {key[1]} 重复")
+
+    anchors = ANCHOR_END.findall(prose)
+    for a in {x for x in anchors if anchors.count(x) > 1}:
+        problems.append(f"[anchor-dup] {rel}: ^{a} 重复")
+
+    for m in re.finditer(r'!?\[\[([^\]]+)\]\]', prose):
+        raw = m.group(1).split("|")[0].rstrip("\\").strip()
+        if not raw or "\u2026" in raw:
+            continue
+        if "#" in raw:
+            target_file, frag = raw.split("#", 1)
+        else:
+            target_file, frag = raw, ""
+        if target_file and target_file.lower() not in by_name:
+            problems.append(f"[link] {rel}: 找不到 [[{raw}]]")
+            continue
+        target = by_name[target_file.lower()] if target_file else path
+        target_prose = strip_code(texts[target])
+        if frag.startswith("^"):
+            if not re.search(r'(?m)\s\^' + re.escape(frag[1:]) + r'\s*$', target_prose):
+                problems.append(f"[link] {rel}: 找不到锚点 [[{raw}]]")
+        elif frag:
+            if not re.search(r'(?m)^#{1,6}\s+' + re.escape(frag.strip()) + r'\s*$', target_prose):
+                problems.append(f"[link] {rel}: 找不到标题 [[{raw}]]")
+
+    base_dir = os.path.dirname(path)
+    for m in re.finditer(r'\]\((?:<)?([^)\s>]+)(?:>)?\)', prose):
+        href = m.group(1)
+        if re.match(r'^(https?:|mailto:|#)', href):
+            continue
+        if not os.path.exists(os.path.join(base_dir, href)):
+            problems.append(f"[mdlink] {rel}: 相对链接失效 -> {href}")
+
+    for i, ln in enumerate(prose_lines, 1):
+        if ln.strip().startswith("$$"):
+            continue
+        for mm in re.finditer(r'\$([^$\n]+)\$', ln):
+            if CJK.search(mm.group(1)):
+                problems.append(f"[math-cjk] {rel}:{i}: $...$ 内含中文")
+        for mm in re.finditer(r'\\text\{([^}]*)\}', ln):
+            if CJK.search(mm.group(1)):
+                problems.append(f"[math-cjk] {rel}:{i}: \\text 内含中文")
+
+    block, start = [], 0
+    for i, ln in enumerate(prose_lines, 1):
+        if ln.strip().startswith("|"):
+            if not block:
+                start = i
+            block.append(ln)
+        else:
+            if len(block) >= 2:
+                counts = {len(re.findall(r'(?<!\\)\|', l)) for l in block}
+                if len(counts) > 1:
+                    problems.append(f"[table] {rel}: 表格 {start}-{i-1} 列数不一致 {sorted(counts)}")
+            block = []
+    if len(block) >= 2:
+        counts = {len(re.findall(r'(?<!\\)\|', l)) for l in block}
+        if len(counts) > 1:
+            problems.append(f"[table] {rel}: 表格 {start}-{len(prose_lines)} 列数不一致 {sorted(counts)}")
+
+for code, paths in codes.items():
+    if len(paths) > 1:
+        problems.append(f"[code-dup] {code}: {paths}")
+
+for path in files:
+    rel = os.path.relpath(path, ROOT)
+    for m in re.finditer(r'FROM "([^"]+)"|path:"([^"]+)"', texts[path]):
+        target = m.group(1) or m.group(2)
+        if "\u2026" in target:
+            continue
+        if not os.path.exists(os.path.join(ROOT, target)):
+            problems.append(f"[query] {rel}: 路径不存在 {target!r}")
+
+print(f"检查 {len(files)} 篇 Markdown，问题 {len(problems)} 条")
+for p in problems:
+    print(" -", p)
+sys.exit(1 if problems else 0)

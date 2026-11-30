@@ -9,5 +9,6 @@
   ],
   "textFontFamily": "Unispace,Trebuchet MS",
   "interfaceFontFamily": "Unispace",
-  "showRibbon": true
+  "showRibbon": true,
+  "baseFontSizeAction": true
 }

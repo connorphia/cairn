@@ -78,8 +78,9 @@ Obsidian 不是编译器，它没有"构建"这一步。所以答案是：**你�
 
 | 目标 | 方案 | 何时值得 |
 |---|---|---|
-| 自动编号 + 自动补全引用 | 装 Math Booster，全库停用手写编号 | 长期写大部头、能接受插件依赖 |
+| 自动编号 + 自动补全引用 | 装 Math Booster（现名 LaTeX-like Theorem & Equation Referencer）；自动模式下手写编号必须停用，其手动编号模式可与本库编号并存 | 长期写大部头、能接受插件依赖 |
 | 发布成网站 | Quartz / Obsidian Publish，`code` 可做锚点 | 想公开笔记时 |
+| 索引改无代码视图 | 核心插件 Bases（Obsidian 1.9+），不依赖 Dataview | 想把总表交给官方插件时 |
 | 生成 PDF | Pandoc + 自定义 LaTeX 模板 | 要交打印稿时；编号交给 LaTeX，库内编号降级为阅读辅助 |
 | 编译期检查 | 用 [[标号与引用]] §6 的脚本 + pre-commit hook | 单元数超过约 100 时 |
 
