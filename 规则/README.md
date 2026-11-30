@@ -59,9 +59,9 @@ Obsidian 1.12.7。二进制不入库，版本固定在 [插件清单](<插件清
 | Dataview | ✅ 启用 | 0.5.68 | 单元总表、标签总表自动生成 |
 | LaTeX Suite | ✅ 启用 | 1.14.5 | 数学输入效率的第一杠杆 |
 | Excalidraw | ✅ 启用 | 2.29.4 | 手绘图、交换图 |
-| Academic Notes | ⚠️ 启用中（与手写编号冲突） | 2.15.7 | 见 [插件清单](<插件清单.md>) 的警告，二选一 |
-| Citations | ⏸ 未启用 | 0.4.5 | 配好 `.bib` 再开 |
-| Math Booster（LaTeX-like Theorem & Equation Referencer） | ⏸ 未启用 | 2.2.0 | 支持自动/手动编号；自动模式与手写编号冲突 |
+| Academic Notes | ⏸ 已装未启用（自动编号，与手写编号冲突） | 2.15.7 | 保留备用；切换自动编号时再启用 |
+| Citations | 🗑 已卸载（2026-11-30） | 0.4.5 | Obsidian 1.12 下无法加载；文献用 `文献/` 手写条目，或换 Zotero Integration |
+| LaTeX-like Theorem & Equation Referencer（原 Math Booster） | 🗑 已卸载（2026-11-30） | 2.2.0 | 已知加载 bug（issues #233/#258）+ 与手写编号冲突 |
 
 CSS 片段 `math-callouts.css` 已随库附带，`设置 → 外观 → CSS 片段` 里确认开启。
 

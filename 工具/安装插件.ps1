@@ -1,20 +1,22 @@
 # 按固定版本重装 cairn 的 Obsidian 插件
 # 用法（在库根目录）：powershell -ExecutionPolicy Bypass -File 工具/安装插件.ps1
 # 需要能访问 api.github.com 与 objects.githubusercontent.com；如走本地代理，先设置环境变量：
-#   $env:HTTPS_PROXY="http://127.0.0.1:7897"
+#   $env:HTTPS_PROXY="http://127.0.0.1:10808"
+#
+# 只装「当前使用」的 4 个插件。2026-11-30 已卸载并移出本脚本：
+#   - obsidian-citation-plugin 0.4.5（2022，无法在 Obsidian 1.12 保持启用）
+#   - math-booster 2.2.0（2023，已知加载 bug，且与本库手写编号冲突）
+# 版本必须与 规则/插件清单.md 一致。
 
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $pluginDir = Join-Path $root ".obsidian\plugins"
 
-# 版本必须与 规则/插件清单.md 一致
 $plugins = @(
-    @{ id = "dataview";                     repo = "blacksmithgu/obsidian-dataview";                 tag = "0.5.70"  },
-    @{ id = "obsidian-latex-suite";         repo = "artisticat1/obsidian-latex-suite";               tag = "1.14.5"  },
-    @{ id = "obsidian-excalidraw-plugin";   repo = "zsviczian/obsidian-excalidraw-plugin";           tag = "2.29.4"  },
-    @{ id = "obsidian-citation-plugin";     repo = "hans/obsidian-citation-plugin";                   tag = "0.4.5"   },
-    @{ id = "math-booster";                 repo = "RyotaUshio/obsidian-latex-theorem-equation-referencer"; tag = "2.2.0" },
-    @{ id = "academic-notes";               repo = "Kristal-Boltinn/academic-notes";                 tag = "2.15.7"  }
+    @{ id = "dataview";                   repo = "blacksmithgu/obsidian-dataview";           tag = "0.5.70"  },
+    @{ id = "obsidian-latex-suite";       repo = "artisticat1/obsidian-latex-suite";         tag = "1.14.5"  },
+    @{ id = "obsidian-excalidraw-plugin"; repo = "zsviczian/obsidian-excalidraw-plugin";     tag = "2.29.4"  },
+    @{ id = "academic-notes";             repo = "Kristal-Boltinn/academic-notes";           tag = "2.15.7"  }
 )
 
 New-Item -ItemType Directory -Force -Path $pluginDir | Out-Null
@@ -41,4 +43,4 @@ foreach ($p in $plugins) {
 
 Write-Host ""
 Write-Host "全部装好。启用清单见 .obsidian/community-plugins.json；" -ForegroundColor Green
-Write-Host "回到 Obsidian 按 Ctrl+R 重载应用。"
+Write-Host "回到 Obsidian 按 Ctrl+R 重载应用（Academic Notes 默认不启用）。"
