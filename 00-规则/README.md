@@ -1,18 +1,22 @@
 # 石堆 · Cairn
 
+> 本文档位于 `00-规则/`；库根入口是 [`../门厅.md`](<../门厅.md>)。
+
 > 数学笔记不是仓库，是给未来的自己垒的路标。每写一条，垒一块石头。
 
-这是一个 Obsidian 数学笔记 vault，也是一套写作规范：信息结构照 [Stacks Project](https://stacks.math.columbia.edu/) 的设计（永久标签、稳定引用、结果内联在可读文本里），构建链用 Obsidian 原生能力替代。能复现到什么程度，见 [Stacks 复现](<00-规则/Stacks 复现.md>)。
+这是一个 Obsidian 数学笔记 vault，也是一套写作规范：信息结构照 [Stacks Project](https://stacks.math.columbia.edu/) 的设计（永久标签、稳定引用、结果内联在可读文本里），构建链用 Obsidian 原生能力替代。能复现到什么程度，见 [Stacks 复现](<Stacks 复现.md>)。
 
-打开方式：Obsidian → 打开文件夹作为库 → 选中本目录 → 从 [门厅](门厅.md) 开始。
+打开方式：Obsidian → 打开文件夹作为库 → 选中 `cairn/` → 从 [门厅](<../门厅.md>) 开始。
 
 ---
 
 ## 目录
 
+路径均相对库根。
+
 | 目录 | 放什么 | 一句话判据 |
 |---|---|---|
-| `00-规则/` | 范式、约定、标号与引用、Stacks 复现、目录结构、符号表 | 规范集中在一处，改规则不碰正文 |
+| `00-规则/` | 范式、约定、标号与引用、Stacks 复现、目录结构、插件清单、符号表、调研记录、README、AI 工作约定 | 规范与说明集中在一处，改规则不碰正文 |
 | `10-页/` | 一章可读的数学文本 | 能从头读到尾 |
 | `20-单元/` | 被多页复用的结果：定义、定理、例子、反例 | 有 `code`，可被嵌入 |
 | `30-索引/` | MOC、单元总表、标签总表 | 只做入口，不写正文 |
@@ -40,11 +44,11 @@
 
 引用写 `[[#^thm-total-probability|定理 2.2]]`；跨页引用单元写 `[[Banach 压缩映射原理（定理）]]`；对外指认补 `00A4`。
 
-完整规则见 [标号与引用](<00-规则/标号与引用.md>)。
+完整规则见 [标号与引用](<标号与引用.md>)。
 
 ## 插件（已安装）
 
-Obsidian 1.12.7。二进制不入库，版本固定在 [插件清单](<00-规则/插件清单.md>)，换机器运行 `tools/install-plugins.ps1` 重装。
+Obsidian 1.12.7。二进制不入库，版本固定在 [插件清单](<插件清单.md>)，换机器运行 `tools/install-plugins.ps1` 重装。
 
 | 插件 | 状态 | 版本 | 说明 |
 |---|---|---|---|
@@ -61,7 +65,7 @@ CSS 片段 `math-callouts.css` 已随库附带，`设置 → 外观 → CSS 片�
 
 ## 校验
 
-改完编号或批量移动后，跑 [标号与引用](<00-规则/标号与引用.md>) §6 的脚本：查块锚点重复、编号重复、断链接、`code` 重复。Obsidian 左侧「未解析链接」面板可做肉眼兜底。
+改完编号或批量移动后，跑 [标号与引用](<标号与引用.md>) §6 的脚本：查块锚点重复、编号重复、断链接、`code` 重复。Obsidian 左侧「未解析链接」面板可做肉眼兜底。
 
 ## 范式来源
 
@@ -71,7 +75,7 @@ CSS 片段 `math-callouts.css` 已随库附带，`设置 → 外观 → CSS 片�
 - [Anton Pusch · Math](https://antonpusch.de/latex/math/) — KaTeX/MathJax/LaTeX 兼容的宏纪律
 - [Obsidian 论坛：数学与 Zettelkasten](https://forum.obsidian.md/t/how-use-obsidian-with-mathematics-at-the-university-zettelkasten-and-or-anything-else/90472) — 一章一页、再拆单元
 
-调研全文：[docs/paradigm-research.md](docs/paradigm-research.md)。
+调研全文：[调研记录](调研记录.md)。
 
 ## 推送到 GitHub
 
