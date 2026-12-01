@@ -94,8 +94,8 @@ for name, n in nodes.items():
                     text = text[:m.end()] + "\n" + want + "\n" + text[m.end():]
                 else:
                     text = want + "\n\n" + text
-        text = re.sub(r"(?m)^> \[!(example|counterexample)\] .*$",
-                      lambda mm: f"> [!{mm.group(1)}] {name}", text, count=1)
+        text = re.sub(r"(?m)^> \[!(example|counterexample)\][ \t]*.*$",
+                      lambda mm: f"> [!{mm.group(1)}]", text, count=1)
         text = re.sub(r"(?m)^(↑ \[\[[^\n]*\]\])\r?\n(?!\r?\n)", r"\1\n\n", text)
 
     if n["fm"].get("type") in CONCEPT:
