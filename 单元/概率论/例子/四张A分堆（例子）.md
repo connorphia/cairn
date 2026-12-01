@@ -1,6 +1,6 @@
 ---
 type: example
-code: 00C5
+code: 00BF
 domain: [概率论]
 status: proven
 aliases: [four aces, 四张A分堆]
