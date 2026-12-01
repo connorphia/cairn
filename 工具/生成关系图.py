@@ -1,163 +1,138 @@
 # -*- coding: utf-8 -*-
-"""从知识点节点的 frontmatter 生成关系图（Mermaid）与关系表。
+"""从知识点 frontmatter 生成按学科的 Mermaid 关系图与关系表。
 
-用法（在库根）：
-    python 工具/生成关系图.py
-
-读取 单元/ 下所有 Markdown 的 frontmatter，生成 索引/全库/关系图.md：
-- 图 1：学习先修（requires）
-- 图 2：证明依赖（depends）
-- 表：推广 / 对照 / 变体 / 例子归属
-先修与证明依赖必须是 DAG；检测到环会打印警告并以退出码 1 结束。
+用法：python 工具/生成关系图.py
+输出：索引/<学科>/<学科>-关系图.md（每个学科一份，只含本学科节点与内部边）
+同时做全库 requires/depends 环检测，发现环退出码 1。
 """
 import os
 import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-UNIT_DIR = os.path.join(ROOT, "单元")
-OUT = os.path.join(ROOT, "索引", "全库", "关系图.md")
+UNIT = os.path.join(ROOT, "单元")
+IDX = os.path.join(ROOT, "索引")
 REL_FIELDS = ["requires", "depends", "generalizes", "relates", "variants",
               "example_of", "counterexample_of"]
+SUBJECT_OF = {"概率论": "概率论", "实分析": "实分析"}
 
 
-def read(path):
-    with open(path, encoding="utf-8") as f:
-        return f.read()
-
-
-def frontmatter(text):
-    if not text.startswith("---"):
-        return {}
-    end = text.find("\n---", 3)
-    if end < 0:
-        return {}
-    fm = {}
-    for line in text[3:end].splitlines():
-        if ":" in line and not line.strip().startswith("#"):
-            k, v = line.split(":", 1)
-            fm[k.strip()] = v.strip()
-    return fm
+def fm_of(text):
+    m = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n", text, re.S)
+    d = {}
+    if m:
+        for line in m.group(1).splitlines():
+            if ":" in line and not line.strip().startswith("#"):
+                k, v = line.split(":", 1)
+                d[k.strip()] = v.strip()
+    return d
 
 
 def links(value):
     return re.findall(r"\[\[([^\]|#]+)", value or "")
 
 
+def subject(fm):
+    dom = fm.get("domain", "")
+    for key, name in SUBJECT_OF.items():
+        if key in dom:
+            return name
+    return "其他"
+
+
 nodes = []
-for dirpath, dirnames, filenames in os.walk(UNIT_DIR):
-    for fn in sorted(filenames):
-        if not fn.endswith(".md"):
+for dp, dn, fn in os.walk(UNIT):
+    for f in sorted(fn):
+        if not f.endswith(".md"):
             continue
-        path = os.path.join(dirpath, fn)
-        fm = frontmatter(read(path))
+        p = os.path.join(dp, f)
+        fm = fm_of(open(p, encoding="utf-8").read())
         if not fm.get("type"):
             continue
-        name = os.path.splitext(fn)[0]
         nodes.append({
-            "name": name,
-            "fm": fm,
+            "name": os.path.splitext(f)[0],
+            "subject": subject(fm),
             "rel": {k: links(fm.get(k, "")) for k in REL_FIELDS},
+            "fm": fm,
         })
 
-nodes.sort(key=lambda n: n["name"])
 known = {n["name"] for n in nodes}
 warnings = []
+for n in nodes:
+    for k in REL_FIELDS:
+        n["rel"][k] = [t for t in n["rel"][k] if t in known or warnings.append(
+            f"{n['name']} 的 {k} 指向不存在的节点：{t}") is None and False]
 
-
-def check_edges(field):
-    edges = []
-    for n in nodes:
-        for target in n["rel"][field]:
-            if target in known:
-                edges.append((target, n["name"]))
-            else:
-                warnings.append(f"{n['name']} 的 {field} 指向不存在的节点：{target}")
-    return edges
-
-
-def find_cycle(edges):
+# 全库环检测
+def cycles(field):
     adj = {}
-    for a, b in edges:
-        adj.setdefault(a, []).append(b)
-    WHITE, GRAY, BLACK = 0, 1, 2
-    color = {n["name"]: WHITE for n in nodes}
-    stack = []
+    for n in nodes:
+        for t in n["rel"][field]:
+            adj.setdefault(t, []).append(n["name"])
+    color = {n["name"]: 0 for n in nodes}
+    out = []
 
-    def dfs(u):
-        color[u] = GRAY
+    def dfs(u, stack):
+        color[u] = 1
         stack.append(u)
         for v in adj.get(u, []):
-            if color.get(v, WHITE) == GRAY:
-                return stack[stack.index(v):] + [v]
-            if color.get(v, WHITE) == WHITE:
-                got = dfs(v)
-                if got:
-                    return got
-        color[u] = BLACK
+            if color.get(v) == 1:
+                out.append(stack[stack.index(v):] + [v])
+                return
+            if color.get(v, 0) == 0:
+                dfs(v, stack)
+        color[u] = 2
         stack.pop()
-        return None
 
     for n in nodes:
-        if color[n["name"]] == WHITE:
-            got = dfs(n["name"])
-            if got:
-                return got
-    return None
+        if color[n["name"]] == 0:
+            dfs(n["name"], [])
+    return out
 
 
-def mermaid(edges, title):
-    if not edges:
-        return f"```mermaid\ngraph TD\n  empty[\"{title}：暂无关系\"]\n```"
-    ids = {}
-    for n in nodes:
-        ids[n["name"]] = f"n{len(ids)}"
-    lines = ["```mermaid", "graph TD"]
-    for a, b in edges:
-        lines.append(f'  {ids.get(a, "nX")}["{a}"] --> {ids.get(b, "nY")}["{b}"]')
-    lines.append("```")
-    return "\n".join(lines)
+cyc = cycles("requires") + cycles("depends")
 
+for subj in sorted({n["subject"] for n in nodes}):
+    sub = [n for n in nodes if n["subject"] == subj]
+    names = {n["name"] for n in sub}
+    edges = {k: [(t, n["name"]) for n in sub for t in n["rel"][k] if t in names]
+             for k in ("requires", "depends")}
 
-req_edges = check_edges("requires")
-dep_edges = check_edges("depends")
-cycles = []
-for field, edges in (("requires", req_edges), ("depends", dep_edges)):
-    cyc = find_cycle(edges)
-    if cyc:
-        cycles.append(f"{field} 存在环：{' → '.join(cyc)}")
+    ids = {n["name"]: f"n{i}" for i, n in enumerate(sorted(sub, key=lambda x: x["name"]))}
 
-parts = ["---", "type: index", "---", "", "# 关系图", "",
-         "> 由 `python 工具/生成关系图.py` 自动生成，**不要手改**。改知识点 frontmatter 后重跑。", "",
-         f"共 {len(nodes)} 个知识点。", "",
-         "## 学习先修（requires）", "", mermaid(req_edges, "requires"), "",
-         "## 证明依赖（depends）", "", mermaid(dep_edges, "depends"), "",
-         "## 推广 / 对照 / 变体 / 例子归属", "",
-         "| 知识点 | " + " | ".join(REL_FIELDS[2:]) + " |",
-         "|---|" + "---|" * len(REL_FIELDS[2:])]
+    def mermaid(field):
+        if not edges[field]:
+            return "```mermaid\ngraph TD\n  empty[\"暂无关系\"]\n```"
+        lines = ["```mermaid", "graph TD"]
+        for a, b in edges[field]:
+            lines.append(f'  {ids[a]}["{a}"] --> {ids[b]}["{b}"]')
+        lines.append("```")
+        return "\n".join(lines)
 
-for n in nodes:
-    cells = []
-    for f in REL_FIELDS[2:]:
-        cells.append("、".join(n["rel"][f]) if n["rel"][f] else "")
-    if any(cells):
-        parts.append(f"| {n['name']} | " + " | ".join(cells) + " |")
+    parts = ["---", "type: index", "---", "", f"# {subj} 关系图", "",
+             "> 由 `python 工具/生成关系图.py` 自动生成，**不要手改**。", "",
+             f"共 {len(sub)} 个知识点。", "",
+             "## 学习先修（requires）", "", mermaid("requires"), "",
+             "## 证明依赖（depends）", "", mermaid("depends"), "",
+             "## 关系表", "",
+             "| 知识点 | " + " | ".join(REL_FIELDS[2:]) + " |",
+             "|---|" + "---|" * len(REL_FIELDS[2:])]
+    for n in sorted(sub, key=lambda x: x["name"]):
+        cells = ["、".join(n["rel"][f]) if n["rel"][f] else "" for f in REL_FIELDS[2:]]
+        if any(cells):
+            parts.append(f"| {n['name']} | " + " | ".join(cells) + " |")
+    parts += ["", "## 状态", "", "| 知识点 | status |", "|---|---|"]
+    for n in sorted(sub, key=lambda x: x["name"]):
+        parts.append(f"| {n['name']} | {n['fm'].get('status', '')} |")
 
-parts += ["", "## 状态", "", "| 知识点 | status |", "|---|---|"]
-for n in nodes:
-    parts.append(f"| {n['name']} | {n['fm'].get('status', '')} |")
+    out_dir = os.path.join(IDX, subj)
+    os.makedirs(out_dir, exist_ok=True)
+    out = os.path.join(out_dir, f"{subj}-关系图.md")
+    open(out, "w", encoding="utf-8").write("\n".join(parts) + "\n")
+    print("wrote", out, f"({len(sub)} 节点, requires {len(edges['requires'])}, depends {len(edges['depends'])})")
 
-if warnings or cycles:
-    parts += ["", "## 警告", ""]
-    parts += [f"- {w}" for w in warnings] + [f"- {c}" for c in cycles]
-
-os.makedirs(os.path.dirname(OUT), exist_ok=True)
-with open(OUT, "w", encoding="utf-8") as f:
-    f.write("\n".join(parts) + "\n")
-
-print(f"生成 {OUT}：{len(nodes)} 个知识点，先修边 {len(req_edges)}，依赖边 {len(dep_edges)}")
 for w in warnings:
     print("警告：", w)
-for c in cycles:
-    print("错误：", c)
-sys.exit(1 if cycles else 0)
+for c in cyc:
+    print("错误：环", " → ".join(c))
+sys.exit(1 if cyc else 0)

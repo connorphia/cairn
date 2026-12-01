@@ -238,6 +238,15 @@ for path in files:
     if not after or not after[0].startswith("↑ [["):
         problems.append(f"[backlink] {rel}: 标题下缺「↑ [[XX 索引]]」")
 
+# 文件名全库唯一（wiki 链接按 basename 解析）
+base_seen = {}
+for path in files:
+    base = os.path.splitext(os.path.basename(path))[0]
+    base_seen.setdefault(base, []).append(os.path.relpath(path, ROOT))
+for base, paths in base_seen.items():
+    if len(paths) > 1:
+        problems.append(f"[basename] 重名: {base} -> {paths}")
+
 # 关系图：requires / depends 必须无环（知识点层，见 规则/知识点层.md）
 def rel_links(value):
     return re.findall(r'\[\[([^\]|#]+)', value or "")
