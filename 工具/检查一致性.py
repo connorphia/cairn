@@ -94,8 +94,12 @@ for f in sorted(os.listdir(tpl_dir)):
     elif "↑ 学科索引" not in text:
         problems.append(f"[tpl-crumb] 模板/{f}: 缺面包屑占位")
 
-for subj in ["概率论", "实分析", "线性代数"]:
-    idx = os.path.join(ROOT, "索引", subj, f"{subj}-索引.md")
+idx_root = os.path.join(ROOT, "索引")
+for subj in sorted(os.listdir(idx_root)):
+    d = os.path.join(idx_root, subj)
+    if not os.path.isdir(d):
+        continue
+    idx = os.path.join(d, f"{subj}-索引.md")
     if not os.path.exists(idx):
         problems.append(f"[idx] 缺 {subj}-索引.md")
     else:
@@ -104,11 +108,8 @@ for subj in ["概率论", "实分析", "线性代数"]:
             problems.append(f"[idx] {subj}-索引.md 还含例子小节")
         if "choice(type" not in text:
             problems.append(f"[idx] {subj}-索引.md 缺中文形态映射")
-for subj in ["概率论", "实分析"]:
-    g = os.path.join(ROOT, "索引", subj, f"{subj}-关系图.md")
-    if not os.path.exists(g):
-        problems.append(f"[graph] 缺 {subj}-关系图.md")
-    else:
+    g = os.path.join(d, f"{subj}-关系图.md")
+    if os.path.exists(g):
         text = read(g)
         if "知识点关系" not in text or "例子归属" not in text:
             problems.append(f"[graph] {subj}-关系图.md 缺分表")

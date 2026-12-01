@@ -143,7 +143,15 @@ for path in files:
                 problems.append(f"[ex-title] {rel}: 例子标题应为标号 {label!r}，实为 {m.group(1).strip()!r}")
         else:
             dom = fm.get("domain", "")
-            subj = "概率论" if "概率论" in dom else ("实分析" if "实分析" in dom else None)
+            tokens = [x.strip() for x in dom.strip("[] ").split(",") if x.strip()]
+            mapping = {"概率论": "概率论", "实分析": "实分析", "分析": "实分析"}
+            subj = None
+            for tok in tokens:
+                if tok in mapping:
+                    subj = mapping[tok]
+                    break
+            if not subj:
+                subj = tokens[0] if tokens else None
             if subj:
                 want = f"↑ [[{subj}-索引]]"
                 if body_first != want:

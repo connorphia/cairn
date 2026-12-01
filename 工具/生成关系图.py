@@ -14,7 +14,7 @@ UNIT = os.path.join(ROOT, "单元")
 IDX = os.path.join(ROOT, "索引")
 REL_FIELDS = ["requires", "depends", "generalizes",
               "example_of", "counterexample_of"]
-SUBJECT_OF = {"概率论": "概率论", "实分析": "实分析"}
+SUBJECT_OF = {"概率论": "概率论", "实分析": "实分析", "分析": "实分析"}
 
 
 def _parse_fm_text(fm_text):
@@ -52,10 +52,14 @@ def links(value):
 
 def subject(fm):
     dom = fm.get("domain", "")
+    tokens = [x.strip() for x in dom.strip("[] ").split(",") if x.strip()]
+    for tok in tokens:
+        if tok in SUBJECT_OF:
+            return SUBJECT_OF[tok]
     for key, name in SUBJECT_OF.items():
-        if key in dom:
+        if key in tokens:
             return name
-    return "其他"
+    return tokens[0] if tokens else "其他"
 
 
 nodes = []
