@@ -3,7 +3,6 @@ type: definition
 code: 00A2
 domain: [分析, 实分析]
 status: cited
-source: "Rudin《数学分析原理》 第 3 章"
 aliases: [Cauchy sequence, 柯西列]
 depends: ["[[度量空间（定义）]]"]
 understanding: explained

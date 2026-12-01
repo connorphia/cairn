@@ -4,7 +4,6 @@ code: 00C5
 domain: [概率论]
 status: proven
 understanding: explained
-source: "Ross《概率论基础教程》 §3.2"
 aliases: [four aces, 四张A分堆]
 example_of: ["[[乘法公式（定理）]]"]
 requires: ["[[乘法公式（定理）]]"]

@@ -28,7 +28,6 @@ type: meta
 | 一章的阅读路径 | `页/<学科>/主题.md`（导读：知识点表 + 例题题干 + 小结，不承载陈述正文） |
 | 一个要被多页复用的数学事实 | `单元/<类型>/名称（类型）.md`，必须分配 `code` |
 | 入口与导航 | `索引/`，只放链接与自动查询 |
-| 文献条目 | `文献/<citekey>.md` |
 | 未定思路 | `草稿/`，首行标 `status: draft` |
 
 ## 单元与标签
@@ -55,7 +54,7 @@ type: meta
 
 ## 状态词
 
-`status:` 只取 `proven`（本库有完整证明）、`unproven`（陈述已录、证明待补）、`cited`（引自文献，未在库内证明）、`conjecture`（猜想）、`draft`（草稿）。定义类单元用 `cited` 或 `draft`，不写 `proven`。
+`status:` 只取 `proven`（本库有完整证明）、`unproven`（陈述已录、证明待补）、`cited`（引自外部资料，未在库内证明）、`conjecture`（猜想）、`draft`（草稿）。定义类单元用 `cited` 或 `draft`，不写 `proven`。
 
 ## 目录与移动
 
