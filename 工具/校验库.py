@@ -33,7 +33,7 @@ TYPE_STATUS = {
     "exercise": {"unproven", "proven", "draft"},
 }
 REQUIRED = {
-    "unit": ["type", "code", "domain", "status"],
+    "unit": ["type", "code", "domain", "status", "understanding"],
     "page": ["type", "book", "chapter", "source", "status"],
     "literature": ["type", "citekey"],
     "moc": ["type"], "index": ["type"], "meta": ["type"],
@@ -117,6 +117,8 @@ for path in files:
                 problems.append(f"[frontmatter] {rel}: 缺必填字段 {key}")
     if fm.get("code"):
         codes.setdefault(fm["code"], []).append(rel)
+    if kind == "unit" and fm.get("understanding", "") not in {"seed", "explained", "stable"}:
+        problems.append(f"[understanding] {rel}: 取值必须是 seed/explained/stable，实为 {fm.get('understanding')!r}")
 
     prose = strip_code(text)
     prose_lines = prose.splitlines()
@@ -234,6 +236,45 @@ for path in files:
     after = [l for l in lines[h1 + 1:] if l.strip()] if h1 is not None else []
     if not after or not after[0].startswith("↑ [["):
         problems.append(f"[backlink] {rel}: 标题下缺「↑ [[XX 索引]]」")
+
+# 关系图：requires / depends 必须无环（知识点层，见 规则/知识点层.md）
+def rel_links(value):
+    return re.findall(r'\[\[([^\]|#]+)', value or "")
+
+rel_edges = {"requires": [], "depends": []}
+for path in files:
+    rel = os.path.relpath(path, ROOT)
+    if not rel.startswith("单元" + os.sep):
+        continue
+    fm, _ = frontmatter(texts[path])
+    name = os.path.splitext(os.path.basename(path))[0]
+    for field in rel_edges:
+        for target in rel_links(fm.get(field, "")):
+            rel_edges[field].append((target, name))
+
+for field, edges in rel_edges.items():
+    adj = {}
+    for a, b in edges:
+        adj.setdefault(a, []).append(b)
+    color = {}
+
+    def dfs(u, stack):
+        color[u] = 1
+        stack.append(u)
+        for v in adj.get(u, []):
+            if color.get(v) == 1:
+                cyc = stack[stack.index(v):] + [v]
+                problems.append(f"[cycle] {field} 存在环：{' → '.join(cyc)}")
+                return True
+            if color.get(v, 0) == 0 and dfs(v, stack):
+                return True
+        color[u] = 2
+        stack.pop()
+        return False
+
+    for node in {x for edge in edges for x in edge}:
+        if color.get(node, 0) == 0:
+            dfs(node, [])
 
 print(f"检查 {len(files)} 篇 Markdown，问题 {len(problems)} 条")
 for p in problems:

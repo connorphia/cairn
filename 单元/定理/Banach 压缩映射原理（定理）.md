@@ -6,6 +6,8 @@ status: proven
 source: "[[Rudin-PMA]] 9.23"
 aliases: [contraction mapping principle, Banach fixed point theorem, 压缩映射原理, 不动点定理]
 depends: ["[[完备度量空间（定义）]]"]
+understanding: explained
+requires: ["[[完备度量空间（定义）]]"]
 ---
 
 > [!theorem] Banach 压缩映射原理
@@ -16,6 +18,10 @@ depends: ["[[完备度量空间（定义）]]"]
 > 2. 对任意 $x_0\in X$，迭代 $x_{n+1}=Tx_n$ 收敛于 $x^\ast$；
 > 3. 并且对一切 $n\ge 0$，
 > $$d(x_n,x^\ast)\le\frac{q^n}{1-q}\,d(x_1,x_0).$$
+
+## 理解
+
+把「压缩」看成把差距按固定比例缩小的机器：误差每步乘 q，于是迭代列自动成为 Cauchy 列；完备性保证极限存在，而极限点因为连续只能是不动点。
 
 ## 证明
 
