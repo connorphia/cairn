@@ -1,6 +1,6 @@
 ---
 type: theorem
-code: 01A4
+code: 00C6
 domain: [分析, 实分析, 泛函分析]
 status: proven
 aliases: [contraction mapping principle, Banach fixed point theorem, 压缩映射原理, 不动点定理]

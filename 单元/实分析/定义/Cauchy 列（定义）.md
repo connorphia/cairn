@@ -1,6 +1,6 @@
 ---
 type: definition
-code: 01A2
+code: 00C4
 domain: [分析, 实分析]
 status: cited
 aliases: [Cauchy sequence, 柯西列]

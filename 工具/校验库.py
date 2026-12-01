@@ -108,8 +108,12 @@ for path in files:
     ftype = fm.get("type", "")
     status = fm.get("status", "")
     kind = "unit" if ftype in UNIT_TYPES else ftype
-if rel.startswith("单元" + os.sep) and ftype not in UNIT_TYPES:
-    problems.append(f"[type] {rel}: 未知类型 {ftype!r}")
+    if rel.startswith("单元" + os.sep) and ftype not in UNIT_TYPES:
+        problems.append(f"[type] {rel}: 未知类型 {ftype!r}")
+    if kind == "unit" and rel.startswith("单元" + os.sep):
+        code = fm.get("code", "")
+        if not re.match(r"^[0-9A-F]{4}$", code):
+            problems.append(f"[code-format] {rel}: code {code!r} 应为 4 位十六进制（如 00A4）")
 
 
     if kind in TYPE_STATUS and status not in TYPE_STATUS[kind]:
