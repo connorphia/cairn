@@ -1,7 +1,7 @@
 ---
 type: definition
 code: 00A2
-domain: [实分析]
+domain: [分析, 实分析]
 status: cited
 source: "[[Rudin-PMA]] 第 3 章"
 aliases: [Cauchy sequence, 柯西列]
