@@ -52,19 +52,17 @@ for dp, dn, fn in os.walk(UNIT):
             nodes[os.path.splitext(f)[0]] = {
                 "path": p, "fm": fm,
                 "rel": {k: links(fm.get(k, "")) for k in
-                        ("requires", "depends", "generalizes", "relates",
+                        ("requires", "depends", "generalizes",
                          "example_of", "counterexample_of")},
             }
 
 # 反向索引
-rev_requires, rev_depends, rev_relates, examples_of = {}, {}, {}, {}
+rev_requires, rev_depends, examples_of = {}, {}, {}
 for name, n in nodes.items():
     for t in n["rel"]["requires"]:
         rev_requires.setdefault(t, []).append(name)
     for t in n["rel"]["depends"]:
         rev_depends.setdefault(t, []).append(name)
-    for t in n["rel"]["relates"]:
-        rev_relates.setdefault(t, []).append(name)
     for t in n["rel"]["example_of"] + n["rel"]["counterexample_of"]:
         examples_of.setdefault(t, []).append(name)
 
@@ -81,8 +79,6 @@ for name, n in nodes.items():
     add("证明依赖", n["rel"]["depends"])
     add("被依赖", rev_depends.get(name, []))
     add("推广", n["rel"]["generalizes"])
-    related = list(dict.fromkeys(n["rel"]["relates"] + rev_relates.get(name, [])))
-    add("相关", related)
     add("例子", examples_of.get(name, []))
     add("所属概念", n["rel"]["example_of"] + n["rel"]["counterexample_of"])
 

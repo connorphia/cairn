@@ -12,7 +12,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UNIT = os.path.join(ROOT, "单元")
 IDX = os.path.join(ROOT, "索引")
-REL_FIELDS = ["requires", "depends", "generalizes", "relates",
+REL_FIELDS = ["requires", "depends", "generalizes",
               "example_of", "counterexample_of"]
 SUBJECT_OF = {"概率论": "概率论", "实分析": "实分析"}
 

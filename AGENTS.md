@@ -6,7 +6,7 @@
 
 1. **陈述不可静默改变假设、量词、符号、依赖。**
 2. **一个知识点全库只有一份正文**；例子帮助理解，独立成节点挂回概念。
-3. **关系只写 frontmatter**（`requires`/`depends`/`generalizes`/`relates`/`example_of`/`counterexample_of`），`requires` 与 `depends` 必须无环。
+3. **关系只写 frontmatter**（`requires`/`depends`/`generalizes`/`example_of`/`counterexample_of`），`requires` 与 `depends` 必须无环。
 
 ## 落笔位置
 
