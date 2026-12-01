@@ -73,8 +73,8 @@ for p in md:
         problems.append(f"[crumb] {rel}: 首行不是面包屑")
     if fm.get("type") in {"example", "counterexample"}:
         base = os.path.splitext(os.path.basename(p))[0]
-        if not re.match(r"^.+-(例|反例)\d+$", base):
-            problems.append(f"[ex-name] {rel}: 例子文件名应为 <学科>-例N / <学科>-反例N")
+        if not re.match(r"^(例|反例)\d+$", base):
+            problems.append(f"[ex-name] {rel}: 例子文件名应为 例N / 反例N")
     if "\n## 关联\n" not in text and fm.get("type") not in {"example", "counterexample"}:
         problems.append(f"[rel] {rel}: 概念节点缺「## 关联」")
     for bad in ["## 理解", "## 备注", "自动生成", "勿手改"]:
