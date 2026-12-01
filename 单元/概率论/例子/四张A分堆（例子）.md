@@ -2,7 +2,6 @@
 type: example
 code: 00BF
 domain: [概率论]
-status: proven
 aliases: [four aces, 四张A分堆]
 example_of: ["[[乘法公式（定理）]]"]
 requires: ["[[乘法公式（定理）]]"]

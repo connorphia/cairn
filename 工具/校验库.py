@@ -5,7 +5,7 @@
     python 工具/校验库.py
 
 退出码 0 = 通过；1 = 有问题。检查项：
-1. frontmatter 必填字段与 type/status 词表（归档页、模板、AGENTS.md 豁免）
+1. frontmatter 必填字段与 type 词表（归档页、模板、AGENTS.md 豁免）
 2. wiki 链接（文件 / 块锚点 / 标题），忽略行内代码里的示例
 3. Markdown 相对链接
 4. 块锚点重复、编号重复、code 重复
@@ -23,18 +23,9 @@ SKIP_FRONTMATTER = {"AGENTS.md"}
 
 UNIT_TYPES = {"definition", "theorem", "lemma", "proposition", "corollary", "example",
               "counterexample", "conjecture", "construction", "question"}
-TYPE_STATUS = {
-    "unit": {"proven", "unproven", "cited", "conjecture", "draft"},
-    "page": {"draft", "final", "archived"},
-    "literature": {"reading", "done", "cited"},
-    "moc": {"active", "stale"}, "index": {"", "active", "stale"},
-    "source": {"raw", "annotated", "incorporated"},
-    "meta": {""}, "dashboard": {""},
-    "exercise": {"unproven", "proven", "draft"},
-}
 REQUIRED = {
-    "unit": ["type", "code", "domain", "status"],
-    "page": ["type", "book", "chapter", "source", "status"],
+    "unit": ["type", "code", "domain"],
+    "page": ["type", "book", "chapter", "source"],
     "literature": ["type", "citekey"],
     "moc": ["type"], "index": ["type"], "meta": ["type"],
     "dashboard": ["type"], "source": ["type"], "exercise": ["type"],
@@ -51,17 +42,37 @@ def read(path):
         return f.read()
 
 
+def _parse_fm_text(fm_text):
+    d = {}
+    lines = fm_text.splitlines()
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if ":" in line and not line.strip().startswith("#"):
+            k, v = line.split(":", 1)
+            k = k.strip()
+            v = v.split("#")[0].strip().strip('"')
+            if v == "" and i + 1 < len(lines) and lines[i + 1].strip().startswith("- "):
+                items = []
+                j = i + 1
+                while j < len(lines) and lines[j].strip().startswith("- "):
+                    items.append(lines[j].strip()[2:].strip().strip('"'))
+                    j += 1
+                d[k] = ", ".join(items)
+                i = j
+                continue
+            d[k] = v
+        i += 1
+    return d
+
+
 def frontmatter(text):
     if not text.startswith("---"):
         return None, text
     end = text.find("\n---", 3)
     if end < 0:
         return None, text
-    fm = {}
-    for line in text[3:end].splitlines():
-        if ":" in line and not line.strip().startswith("#"):
-            k, v = line.split(":", 1)
-            fm[k.strip()] = v.split("#")[0].strip().strip('"')
+    fm = _parse_fm_text(text[3:end])
     return fm, text[end + 4:]
 
 
@@ -106,7 +117,6 @@ for path in files:
             problems.append(f"[frontmatter] {rel}: 缺少 frontmatter")
         continue
     ftype = fm.get("type", "")
-    status = fm.get("status", "")
     kind = "unit" if ftype in UNIT_TYPES else ftype
     if rel.startswith("单元" + os.sep) and ftype not in UNIT_TYPES:
         problems.append(f"[type] {rel}: 未知类型 {ftype!r}")
@@ -116,9 +126,7 @@ for path in files:
             problems.append(f"[code-format] {rel}: code {code!r} 应为 4 位十六进制（如 00A4）")
 
 
-    if kind in TYPE_STATUS and status not in TYPE_STATUS[kind]:
-        problems.append(f"[status] {rel}: type={ftype} 不允许 status={status!r}")
-    if kind in REQUIRED and not is_template and status != "archived":
+    if kind in REQUIRED and not is_template:
         for key in REQUIRED[kind]:
             if not fm.get(key, "").strip():
                 problems.append(f"[frontmatter] {rel}: 缺必填字段 {key}")

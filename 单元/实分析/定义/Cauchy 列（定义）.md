@@ -2,7 +2,6 @@
 type: definition
 code: 00C4
 domain: [分析, 实分析]
-status: cited
 aliases: [Cauchy sequence, 柯西列]
 depends: ["[[度量空间（定义）]]"]
 requires: ["[[度量空间（定义）]]"]

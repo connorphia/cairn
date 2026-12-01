@@ -17,15 +17,33 @@ REL_FIELDS = ["requires", "depends", "generalizes", "relates", "variants",
 SUBJECT_OF = {"概率论": "概率论", "实分析": "实分析"}
 
 
+def _parse_fm_text(fm_text):
+    d = {}
+    lines = fm_text.splitlines()
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if ":" in line and not line.strip().startswith("#"):
+            k, v = line.split(":", 1)
+            k = k.strip()
+            v = v.split("#")[0].strip().strip('"')
+            if v == "" and i + 1 < len(lines) and lines[i + 1].strip().startswith("- "):
+                items = []
+                j = i + 1
+                while j < len(lines) and lines[j].strip().startswith("- "):
+                    items.append(lines[j].strip()[2:].strip().strip('"'))
+                    j += 1
+                d[k] = ", ".join(items)
+                i = j
+                continue
+            d[k] = v
+        i += 1
+    return d
+
+
 def fm_of(text):
     m = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n", text, re.S)
-    d = {}
-    if m:
-        for line in m.group(1).splitlines():
-            if ":" in line and not line.strip().startswith("#"):
-                k, v = line.split(":", 1)
-                d[k.strip()] = v.strip()
-    return d
+    return _parse_fm_text(m.group(1)) if m else {}
 
 
 def links(value):
@@ -121,9 +139,6 @@ for subj in sorted({n["subject"] for n in nodes}):
         cells = ["、".join(n["rel"][f]) if n["rel"][f] else "" for f in REL_FIELDS[2:]]
         if any(cells):
             parts.append(f"| {n['name']} | " + " | ".join(cells) + " |")
-    parts += ["", "## 状态", "", "| 知识点 | status |", "|---|---|"]
-    for n in sorted(sub, key=lambda x: x["name"]):
-        parts.append(f"| {n['name']} | {n['fm'].get('status', '')} |")
 
     out_dir = os.path.join(IDX, subj)
     os.makedirs(out_dir, exist_ok=True)
