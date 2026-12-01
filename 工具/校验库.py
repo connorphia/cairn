@@ -135,7 +135,7 @@ for path in files:
         subj = "概率论" if "概率论" in dom else ("实分析" if "实分析" in dom else None)
         if subj:
             want = f"↑ [[{subj}-索引]]"
-        if "\n## 关联\n" not in (body or ""):
+        if ftype not in {"example", "counterexample"} and "\n## 关联\n" not in (body or ""):
             problems.append(f"[rel-section] {rel}: 缺「## 关联」小节，跑 python 工具/生成关联.py")
             body_first = next((ln.strip() for ln in (body or "").splitlines() if ln.strip()), "")
             if body_first != want:

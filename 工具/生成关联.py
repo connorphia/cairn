@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
-"""按 frontmatter 关系生成每篇知识点末尾的「## 关联」小节（自动生成，勿手改）。
+"""重建知识点正文的两个自动小节（勿手改）：
+
+- 概念节点：`## 例子`（来自 example_of / counterexample_of 的反查）+ `## 关联`（只放知识点之间的关系）
+- 例子节点：不生成「关联」；归属关系只体现在概念节点的「例子」小节里
 
 用法：python 工具/生成关联.py
 """
@@ -8,7 +11,9 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UNIT = os.path.join(ROOT, "单元")
-MARK = "## 关联"
+CONCEPT = {"definition", "theorem", "lemma", "proposition", "corollary", "conjecture"}
+REL_MARK = "## 关联"
+EX_MARK = "## 例子"
 
 
 def fm_of(text):
@@ -56,7 +61,6 @@ for dp, dn, fn in os.walk(UNIT):
                          "example_of", "counterexample_of")},
             }
 
-# 反向索引
 rev_requires, rev_depends, examples_of = {}, {}, {}
 for name, n in nodes.items():
     for t in n["rel"]["requires"]:
@@ -66,32 +70,46 @@ for name, n in nodes.items():
     for t in n["rel"]["example_of"] + n["rel"]["counterexample_of"]:
         examples_of.setdefault(t, []).append(name)
 
-count = 0
+
+def code_key(name):
+    return nodes.get(name, {}).get("fm", {}).get("code", "ZZZ")
+
+
 for name, n in nodes.items():
-    lines = []
-    def add(label, items):
-        items = [x for x in items if x in nodes]
-        if items:
-            lines.append("- " + label + "：" + "、".join(f"[[{x}]]" for x in items))
-
-    add("先修", n["rel"]["requires"])
-    add("后续", rev_requires.get(name, []))
-    add("证明依赖", n["rel"]["depends"])
-    add("被依赖", rev_depends.get(name, []))
-    add("推广", n["rel"]["generalizes"])
-    add("例子", examples_of.get(name, []))
-    add("所属概念", n["rel"]["example_of"] + n["rel"]["counterexample_of"])
-
     text = open(n["path"], encoding="utf-8").read()
-    # 去掉旧「关联」小节，重新追加到末尾
-    text = re.split(r"\n## 关联\s*$", text)[0]
+    # 去掉旧的自动小节
     text = re.sub(r"\n## 关联\r?\n.*\Z", "", text, flags=re.S)
-    body = text.rstrip() + "\n\n" + MARK + "\n\n"
-    if lines:
-        body += "\n".join(lines) + "\n"
-    else:
-        body += "（无）\n"
-    body += "\n> 由 `python 工具/生成关联.py` 自动生成，勿手改。\n"
-    open(n["path"], "w", encoding="utf-8").write(body)
-    count += 1
-print("regenerated 关联 for", count, "nodes")
+    text = re.sub(r"\n## 例子\r?\n.*?(?=\r?\n## |\Z)", "", text, flags=re.S)
+
+    if n["fm"].get("type") in CONCEPT:
+        # 例子小节
+        ex = sorted(examples_of.get(name, []), key=code_key)
+        if ex:
+            block = EX_MARK + "\n\n" + "\n".join(
+                f"{i}. [[{x}]]" for i, x in enumerate(ex, 1)) + "\n"
+            m = re.search(r"(?m)^## ", text)
+            if m:
+                text = text[:m.start()] + block + "\n" + text[m.start():]
+            else:
+                text = text.rstrip() + "\n\n" + block
+
+        # 关联小节：只放知识点之间的关系
+        lines = []
+
+        def add(label, items):
+            items = [x for x in items
+                     if x in nodes and nodes[x]["fm"].get("type") not in {"example", "counterexample"}]
+            if items:
+                lines.append("- " + label + "：" + "、".join(f"[[{x}]]" for x in items))
+
+        add("先修", n["rel"]["requires"])
+        add("后续", rev_requires.get(name, []))
+        add("证明依赖", n["rel"]["depends"])
+        add("被依赖", rev_depends.get(name, []))
+        add("推广", n["rel"]["generalizes"])
+        rel_block = REL_MARK + "\n\n" + ("\n".join(lines) if lines else "（无）")
+        rel_block += "\n\n> 由 `python 工具/生成关联.py` 自动生成，勿手改。\n"
+        text = text.rstrip() + "\n\n" + rel_block
+
+    open(n["path"], "w", encoding="utf-8").write(text.rstrip() + "\n")
+print("regenerated 例子/关联 for", len(nodes), "nodes")

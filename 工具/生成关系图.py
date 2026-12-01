@@ -132,13 +132,17 @@ for subj in sorted({n["subject"] for n in nodes}):
              f"共 {len(sub)} 个知识点。", "",
              "## 学习先修（requires）", "", mermaid("requires"), "",
              "## 证明依赖（depends）", "", mermaid("depends"), "",
-             "## 关系表", "",
-             "| 知识点 | " + " | ".join(REL_FIELDS[2:]) + " |",
-             "|---|" + "---|" * len(REL_FIELDS[2:])]
+             "## 知识点关系", "",
+             "| 知识点 | generalizes |",
+             "|---|---|"]
     for n in sorted(sub, key=lambda x: x["name"]):
-        cells = ["、".join(n["rel"][f]) if n["rel"][f] else "" for f in REL_FIELDS[2:]]
-        if any(cells):
-            parts.append(f"| {n['name']} | " + " | ".join(cells) + " |")
+        if n["rel"]["generalizes"]:
+            parts.append(f"| {n['name']} | " + "、".join(n["rel"]["generalizes"]) + " |")
+    parts += ["", "## 例子归属", "", "| 例子 | example_of / counterexample_of |", "|---|---|"]
+    for n in sorted(sub, key=lambda x: x["name"]):
+        ex = n["rel"]["example_of"] + n["rel"]["counterexample_of"]
+        if ex:
+            parts.append(f"| {n['name']} | " + "、".join(ex) + " |")
 
     out_dir = os.path.join(IDX, subj)
     os.makedirs(out_dir, exist_ok=True)
