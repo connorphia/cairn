@@ -1,6 +1,6 @@
 ---
 type: example
-code: 00BF
+code: 00BE
 domain: [概率论]
 aliases: [four aces, 四张A分堆]
 example_of: ["[[乘法公式（定理）]]"]
