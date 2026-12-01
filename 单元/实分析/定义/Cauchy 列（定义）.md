@@ -13,9 +13,6 @@ requires: ["[[度量空间（定义）]]"]
 > $$\forall\,\varepsilon>0\ \ \exists\,N\ \ \forall\,m,n>N:\quad d(x_m,x_n)<\varepsilon,$$
 > 则称 $(x_n)$ 为 **Cauchy 列**（柯西列）。
 
-## 理解
-
-它把「收敛」里那个还不存在的极限点剥掉，只留下「项与项越来越近」这一可验证条件；完备性再把极限补回来。
 
 ## 备注
 
