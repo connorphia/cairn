@@ -107,8 +107,7 @@ for name, n in nodes.items():
         add("证明依赖", n["rel"]["depends"])
         add("被依赖", rev_depends.get(name, []))
         add("推广", n["rel"]["generalizes"])
-        rel_block = REL_MARK + "\n\n" + ("\n".join(lines) if lines else "（无）")
-        rel_block += "\n\n> 由 `python 工具/生成关联.py` 自动生成，勿手改。\n"
+        rel_block = REL_MARK + "\n\n" + ("\n".join(lines) if lines else "（无）") + "\n"
         text = text.rstrip() + "\n\n" + rel_block
 
     open(n["path"], "w", encoding="utf-8").write(text.rstrip() + "\n")

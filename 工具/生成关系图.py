@@ -128,7 +128,6 @@ for subj in sorted({n["subject"] for n in nodes}):
         return "\n".join(lines)
 
     parts = ["---", "type: index", "---", "", f"# {subj} 关系图", "",
-             "> 由 `python 工具/生成关系图.py` 自动生成，**不要手改**。", "",
              f"共 {len(sub)} 个知识点。", "",
              "## 学习先修（requires）", "", mermaid("requires"), "",
              "## 证明依赖（depends）", "", mermaid("depends"), "",
