@@ -33,7 +33,7 @@ TYPE_STATUS = {
     "exercise": {"unproven", "proven", "draft"},
 }
 REQUIRED = {
-    "unit": ["type", "code", "domain", "status", "understanding"],
+    "unit": ["type", "code", "domain", "status"],
     "page": ["type", "book", "chapter", "source", "status"],
     "literature": ["type", "citekey"],
     "moc": ["type"], "index": ["type"], "meta": ["type"],
@@ -117,8 +117,6 @@ for path in files:
                 problems.append(f"[frontmatter] {rel}: 缺必填字段 {key}")
     if fm.get("code"):
         codes.setdefault(fm["code"], []).append(rel)
-    if kind == "unit" and fm.get("understanding", "") not in {"seed", "explained", "stable"}:
-        problems.append(f"[understanding] {rel}: 取值必须是 seed/explained/stable，实为 {fm.get('understanding')!r}")
 
     prose = strip_code(text)
     prose_lines = prose.splitlines()

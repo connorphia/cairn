@@ -5,7 +5,6 @@ domain: [分析, 实分析]
 status: cited
 aliases: [Cauchy sequence, 柯西列]
 depends: ["[[度量空间（定义）]]"]
-understanding: explained
 requires: ["[[度量空间（定义）]]"]
 ---
 

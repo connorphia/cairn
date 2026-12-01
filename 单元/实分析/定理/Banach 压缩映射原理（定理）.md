@@ -5,7 +5,6 @@ domain: [分析, 实分析, 泛函分析]
 status: proven
 aliases: [contraction mapping principle, Banach fixed point theorem, 压缩映射原理, 不动点定理]
 depends: ["[[完备度量空间（定义）]]"]
-understanding: explained
 requires: ["[[完备度量空间（定义）]]"]
 ---
 

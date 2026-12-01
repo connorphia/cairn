@@ -143,9 +143,9 @@ for n in nodes:
     if any(cells):
         parts.append(f"| {n['name']} | " + " | ".join(cells) + " |")
 
-parts += ["", "## 理解进度", "", "| 知识点 | understanding | status |", "|---|---|---|"]
+parts += ["", "## 状态", "", "| 知识点 | status |", "|---|---|"]
 for n in nodes:
-    parts.append(f"| {n['name']} | {n['fm'].get('understanding', '')} | {n['fm'].get('status', '')} |")
+    parts.append(f"| {n['name']} | {n['fm'].get('status', '')} |")
 
 if warnings or cycles:
     parts += ["", "## 警告", ""]

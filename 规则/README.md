@@ -24,7 +24,7 @@ type: meta
 
 1. **一个知识点全库只有一份正文**；例子帮助理解，独立成节点挂回概念。
 2. **关系只写在 frontmatter**：`requires`（学习顺序）、`depends`（证明依赖）、`generalizes` / `relates` / `variants` / `example_of` / `counterexample_of`；两条 DAG 必须无环。
-3. **理解状态显式**：`seed → explained → stable`；没有「理解」小节的节点不许标 `explained`。
+3. **「理解」小节必写**：每节都要有直觉、关键条件、具体实例。
 
 规则全文：[知识点层](<知识点层.md>)。
 
