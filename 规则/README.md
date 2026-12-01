@@ -23,7 +23,7 @@ type: meta
 ## 三条核心规则
 
 1. **一个知识点全库只有一份正文**；例子帮助理解，独立成节点挂回概念。
-2. **关系只写在 frontmatter**：`requires`（学习顺序）、`depends`（证明依赖）、`generalizes` / `relates` / `variants` / `example_of` / `counterexample_of`；两条 DAG 必须无环。
+2. **关系只写在 frontmatter**：`requires`（学习顺序）、`depends`（证明依赖）、`generalizes` / `relates` / `example_of` / `counterexample_of`；两条 DAG 必须无环。
 3. **例子只挂在概念下**：概念节点的「例子」按逻辑递进排，不建单独索引。
 
 规则全文：[知识点层](<知识点层.md>)。
