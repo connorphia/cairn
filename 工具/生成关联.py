@@ -83,15 +83,20 @@ for name, n in nodes.items():
 
     if n["fm"].get("type") in {"example", "counterexample"}:
         parents = n["rel"]["example_of"] + n["rel"]["counterexample_of"]
+        text = re.sub(r"(?m)^> 所属概念：.*\r?\n?", "", text)
         if parents:
-            line = "> 所属概念：" + "、".join(f"[[{x}]]" for x in parents)
-            text = re.sub(r"(?m)^> 所属概念：.*\n?", "", text)
-            # 插在面包屑行之后
-            m = re.search(r"(?m)^↑ \[\[[^\]]+\]\]\r?\n", text)
-            if m:
-                text = text[:m.end()] + "\n" + line + "\n" + text[m.end():]
+            want = "↑ " + "、".join(f"[[{x}]]" for x in parents)
+            if re.search(r"(?m)^↑ \[\[[^\n]*\]\]\s*$", text):
+                text = re.sub(r"(?m)^↑ \[\[[^\n]*\]\]\s*$", want, text, count=1)
             else:
-                text = line + "\n\n" + text
+                m = re.match(r"^---\r?\n.*?\r?\n---\r?\n", text, re.S)
+                if m:
+                    text = text[:m.end()] + "\n" + want + "\n" + text[m.end():]
+                else:
+                    text = want + "\n\n" + text
+        text = re.sub(r"(?m)^> \[!(example|counterexample)\] .*$",
+                      lambda mm: f"> [!{mm.group(1)}] {name}", text, count=1)
+        text = re.sub(r"(?m)^(↑ \[\[[^\n]*\]\])\r?\n(?!\r?\n)", r"\1\n\n", text)
 
     if n["fm"].get("type") in CONCEPT:
         # 例子小节

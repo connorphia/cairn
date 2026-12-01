@@ -89,7 +89,10 @@ for f in sorted(os.listdir(tpl_dir)):
     for bad in FORBIDDEN:
         if re.search(rf"(?m)^{bad}:", text):
             problems.append(f"[tpl-field] 模板/{f}: 含 {bad}")
-    if "↑ 学科索引" not in text:
+    if f == "单元-例子.md":
+        if "所属概念" not in text:
+            problems.append(f"[tpl-crumb] 模板/{f}: 缺所属概念占位")
+    elif "↑ 学科索引" not in text:
         problems.append(f"[tpl-crumb] 模板/{f}: 缺面包屑占位")
 
 for subj in ["概率论", "实分析", "线性代数"]:

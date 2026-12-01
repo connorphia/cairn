@@ -131,19 +131,25 @@ for path in files:
             if not fm.get(key, "").strip():
                 problems.append(f"[frontmatter] {rel}: 缺必填字段 {key}")
     if rel.startswith("单元" + os.sep):
-        dom = fm.get("domain", "")
-        subj = "概率论" if "概率论" in dom else ("实分析" if "实分析" in dom else None)
-        if subj:
-            want = f"↑ [[{subj}-索引]]"
-        if ftype not in {"example", "counterexample"} and "\n## 关联\n" not in (body or ""):
-            problems.append(f"[rel-section] {rel}: 缺「## 关联」小节，跑 python 工具/生成关联.py")
-            body_first = next((ln.strip() for ln in (body or "").splitlines() if ln.strip()), "")
-            if body_first != want:
-                problems.append(f"[breadcrumb] {rel}: 正文第一行应为 {want!r}，实为 {body_first!r}")
-    if ftype in {"example", "counterexample"}:
-        parents = re.findall(r"\[\[([^\]|#]+)", fm.get("example_of", "") + ", " + fm.get("counterexample_of", ""))
-        if parents and "> 所属概念：" not in (body or ""):
-            problems.append(f"[ex-parent] {rel}: 例子缺「> 所属概念：[[…]]」层级行")
+        body_first = next((ln.strip() for ln in (body or "").splitlines() if ln.strip()), "")
+        if ftype in {"example", "counterexample"}:
+            parents = re.findall(r"\[\[([^\]|#]+)", fm.get("example_of", "") + ", " + fm.get("counterexample_of", ""))
+            want = "↑ " + "、".join(f"[[{x}]]" for x in parents) if parents else ""
+            if not want or body_first != want:
+                problems.append(f"[breadcrumb] {rel}: 例子首行应为来源概念 {want!r}，实为 {body_first!r}")
+            m = re.search(r"(?m)^> \[!(?:example|counterexample)\]\s*(.*)$", body or "")
+            label = os.path.splitext(os.path.basename(path))[0]
+            if m and m.group(1).strip() != label:
+                problems.append(f"[ex-title] {rel}: 例子标题应只写标号 {label!r}，实为 {m.group(1).strip()!r}")
+        else:
+            dom = fm.get("domain", "")
+            subj = "概率论" if "概率论" in dom else ("实分析" if "实分析" in dom else None)
+            if subj:
+                want = f"↑ [[{subj}-索引]]"
+                if body_first != want:
+                    problems.append(f"[breadcrumb] {rel}: 正文第一行应为 {want!r}，实为 {body_first!r}")
+            if "\n## 关联\n" not in (body or ""):
+                problems.append(f"[rel-section] {rel}: 缺「## 关联」小节，跑 python 工具/生成关联.py")
     if fm.get("code"):
         codes.setdefault(fm["code"], []).append(rel)
 
