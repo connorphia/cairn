@@ -22,7 +22,7 @@ SKIP = {".git", ".obsidian"}
 SKIP_FRONTMATTER = {"AGENTS.md"}
 
 UNIT_TYPES = {"definition", "theorem", "lemma", "proposition", "corollary", "example",
-              "counterexample", "conjecture", "construction", "question", "remark"}
+              "counterexample", "conjecture", "construction", "question"}
 TYPE_STATUS = {
     "unit": {"proven", "unproven", "cited", "conjecture", "draft"},
     "page": {"draft", "final", "archived"},
@@ -108,6 +108,9 @@ for path in files:
     ftype = fm.get("type", "")
     status = fm.get("status", "")
     kind = "unit" if ftype in UNIT_TYPES else ftype
+if rel.startswith("单元" + os.sep) and ftype not in UNIT_TYPES:
+    problems.append(f"[type] {rel}: 未知类型 {ftype!r}")
+
 
     if kind in TYPE_STATUS and status not in TYPE_STATUS[kind]:
         problems.append(f"[status] {rel}: type={ftype} 不允许 status={status!r}")
