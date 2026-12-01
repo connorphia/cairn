@@ -8,7 +8,7 @@ requires: ["[[完备度量空间（定义）]]"]
 
 ↑ [[实分析-索引]]
 
-> [!theorem] Banach 压缩映射原理
+> [!theorem] 定理 00C6
 > 设 $(X,d)$ 为完备度量空间，$T\colon X\to X$ 满足：存在常数 $q\in[0,1)$，使得对任意 $x,y\in X$
 > $$d(Tx,Ty)\le q\,d(x,y).$$
 > 则：
@@ -16,6 +16,7 @@ requires: ["[[完备度量空间（定义）]]"]
 > 2. 对任意 $x_0\in X$，迭代 $x_{n+1}=Tx_n$ 收敛于 $x^\ast$；
 > 3. 并且对一切 $n\ge 0$，
 > $$d(x_n,x^\ast)\le\frac{q^n}{1-q}\,d(x_1,x_0).$$
+> ^thm-00c6
 
 
 ## 证明

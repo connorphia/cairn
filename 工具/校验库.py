@@ -149,6 +149,21 @@ for path in files:
                     problems.append(f"[breadcrumb] {rel}: 正文第一行应为 {want!r}，实为 {body_first!r}")
             if "\n## 关联\n" not in (body or ""):
                 problems.append(f"[rel-section] {rel}: 缺「## 关联」小节，跑 python 工具/生成关联.py")
+    if rel.startswith("单元" + os.sep):
+        callouts = re.findall(r"(?m)^> \[!(\w+)\]([^\n]*)\n((?:>.*\n?)*)", body or "")
+        if not callouts:
+            problems.append(f"[block-id] {rel}: 没有 callout 块")
+        for ctype, title, content in callouts:
+            last = [ln for ln in content.splitlines() if ln.startswith(">")]
+            if not last or not re.match(r"^> \^[a-z]+-[0-9a-z]+$", last[-1].strip()):
+                problems.append(f"[block-id] {rel}: callout 缺块锚点")
+            if ftype in {"example", "counterexample"}:
+                if title.strip():
+                    problems.append(f"[ex-title] {rel}: 例子标题应留空")
+            else:
+                code = fm.get("code", "")
+                if not title.strip() or code not in title:
+                    problems.append(f"[block-label] {rel}: 概念 callout 标题应含 code（如 定义 {code}）")
     if fm.get("code"):
         codes.setdefault(fm["code"], []).append(rel)
 
