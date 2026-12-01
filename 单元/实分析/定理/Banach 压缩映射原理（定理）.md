@@ -7,6 +7,8 @@ depends: ["[[完备度量空间（定义）]]"]
 requires: ["[[完备度量空间（定义）]]"]
 ---
 
+↑ [[实分析-索引]]
+
 > [!theorem] Banach 压缩映射原理
 > 设 $(X,d)$ 为完备度量空间，$T\colon X\to X$ 满足：存在常数 $q\in[0,1)$，使得对任意 $x,y\in X$
 > $$d(Tx,Ty)\le q\,d(x,y).$$

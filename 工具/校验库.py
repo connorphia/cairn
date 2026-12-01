@@ -130,6 +130,14 @@ for path in files:
         for key in REQUIRED[kind]:
             if not fm.get(key, "").strip():
                 problems.append(f"[frontmatter] {rel}: 缺必填字段 {key}")
+    if rel.startswith("单元" + os.sep):
+        dom = fm.get("domain", "")
+        subj = "概率论" if "概率论" in dom else ("实分析" if "实分析" in dom else None)
+        if subj:
+            want = f"↑ [[{subj}-索引]]"
+            body_first = next((ln.strip() for ln in (body or "").splitlines() if ln.strip()), "")
+            if body_first != want:
+                problems.append(f"[breadcrumb] {rel}: 正文第一行应为 {want!r}，实为 {body_first!r}")
     if fm.get("code"):
         codes.setdefault(fm["code"], []).append(rel)
 
