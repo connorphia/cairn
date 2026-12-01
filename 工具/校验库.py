@@ -210,6 +210,31 @@ for path in files:
         if not os.path.exists(os.path.join(ROOT, target)):
             problems.append(f"[query] {rel}: 路径不存在 {target!r}")
 
+# 页内目录与回链（范式「页面怎么写」）
+for path in files:
+    rel = os.path.relpath(path, ROOT)
+    if not rel.replace("\\", "/").startswith("页/"):
+        continue
+    lines = texts[path].split("\n")
+    heads = [l[3:].strip() for l in lines if l.startswith("## ")]
+    body_heads = [h for h in heads
+                  if not h.startswith(("小结", "缺口与下一步", "待办"))]
+    need = len(lines) > 400 or len(heads) > 8
+    has = "本页小节：" in texts[path]
+    if need and not has:
+        problems.append(f"[toc] {rel}: 达阈值（{len(lines)} 行 / {len(heads)} 个 ##）但缺本页小节")
+    elif need and has:
+        listed = re.findall(r"^-\s*\[\[#([^\]|]+)\|", texts[path], re.M)
+        if listed != body_heads:
+            problems.append(f"[toc] {rel}: 目录与标题不一致，重跑 工具/更新页目录.py")
+    elif has:
+        problems.append(f"[toc] {rel}: 未达阈值却有目录，建议删除")
+
+    h1 = next((i for i, l in enumerate(lines) if l.startswith("# ")), None)
+    after = [l for l in lines[h1 + 1:] if l.strip()] if h1 is not None else []
+    if not after or not after[0].startswith("↑ [["):
+        problems.append(f"[backlink] {rel}: 标题下缺「↑ [[XX 索引]]」")
+
 print(f"检查 {len(files)} 篇 Markdown，问题 {len(problems)} 条")
 for p in problems:
     print(" -", p)
