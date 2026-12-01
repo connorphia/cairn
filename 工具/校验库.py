@@ -299,16 +299,20 @@ for base, paths in base_seen.items():
 def rel_links(value):
     return re.findall(r'\[\[([^\]|#]+)', value or "")
 
-rel_edges = {"requires": [], "depends": []}
+rel_edges = {"先修": [], "证明依赖": []}
 for path in files:
     rel = os.path.relpath(path, ROOT)
     if not rel.startswith("单元" + os.sep):
         continue
-    fm, _ = frontmatter(texts[path])
     name = os.path.splitext(os.path.basename(path))[0]
-    for field in rel_edges:
-        for target in rel_links(fm.get(field, "")):
-            rel_edges[field].append((target, name))
+    sec = re.search(r"(?ms)^## 关联\r?\n(.*?)(?=^## |\Z)", texts[path])
+    if not sec:
+        continue
+    for line in sec.group(1).splitlines():
+        m2 = re.match(r"^- (先修|证明依赖)：(.*)$", line.strip())
+        if m2:
+            for target in rel_links(m2.group(2)):
+                rel_edges[m2.group(1)].append((target, name))
 
 for field, edges in rel_edges.items():
     adj = {}

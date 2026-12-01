@@ -1,18 +1,15 @@
 # -*- coding: utf-8 -*-
-"""重建知识点正文的两个自动小节（勿手改）：
-
-- 概念节点：`## 例子`（来自 example_of / counterexample_of 的反查）+ `## 关联`（只放知识点之间的关系）
-- 例子节点：不生成「关联」；归属关系只体现在概念节点的「例子」小节里
-
-用法：python 工具/生成关联.py
-"""
+"""重建知识点正文的「## 关联」：先修/证明依赖/推广 以正文为准，脚本补全后续/被依赖并生成例子小节。"""
 import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UNIT = os.path.join(ROOT, "单元")
 CONCEPT = {"definition", "theorem", "lemma", "proposition", "corollary", "conjecture"}
-REL_MARK = "## 关联"
+FWD = ["先修", "证明依赖", "推广"]
+REV = {"先修": "后续", "证明依赖": "被依赖"}
+LABELS = ["先修", "后续", "证明依赖", "被依赖", "推广"]
+MARK = "## 关联"
 EX_MARK = "## 例子"
 
 
@@ -20,7 +17,7 @@ def fm_of(text):
     m = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n", text, re.S)
     d = {}
     if not m:
-        return d
+        return {}
     lines = m.group(1).splitlines()
     i = 0
     while i < len(lines):
@@ -53,79 +50,57 @@ for dp, dn, fn in os.walk(UNIT):
         if f.endswith(".md"):
             p = os.path.join(dp, f)
             text = open(p, encoding="utf-8").read()
-            fm = fm_of(text)
-            nodes[os.path.splitext(f)[0]] = {
-                "path": p, "fm": fm,
-                "rel": {k: links(fm.get(k, "")) for k in
-                        ("requires", "depends", "generalizes",
-                         "example_of", "counterexample_of")},
-            }
+            nodes[os.path.splitext(f)[0]] = {"path": p, "fm": fm_of(text), "text": text}
 
-rev_requires, rev_depends, examples_of = {}, {}, {}
+known = set(nodes)
+
+# 1) 解析正文已有的前向关系
+forward = {}
 for name, n in nodes.items():
-    for t in n["rel"]["requires"]:
-        rev_requires.setdefault(t, []).append(name)
-    for t in n["rel"]["depends"]:
-        rev_depends.setdefault(t, []).append(name)
-    for t in n["rel"]["example_of"] + n["rel"]["counterexample_of"]:
-        examples_of.setdefault(t, []).append(name)
+    sec = re.search(r"(?ms)^## 关联\r?\n(.*?)(?=^## |\Z)", n["text"])
+    rel = {k: [] for k in FWD}
+    if sec:
+        for line in sec.group(1).splitlines():
+            m = re.match(r"^- (先修|证明依赖|推广)：(.*)$", line.strip())
+            if m:
+                rel[m.group(1)] = [x for x in links(m.group(2)) if x in known]
+    forward[name] = rel
+    n["example_of"] = links(n["fm"].get("example_of", "")) + links(n["fm"].get("counterexample_of", ""))
 
+# 2) 反向索引
+rev = {k: {} for k in FWD}
+for name, rel in forward.items():
+    for k in FWD:
+        for t in rel[k]:
+            rev[k].setdefault(t, []).append(name)
 
-def code_key(name):
-    return nodes.get(name, {}).get("fm", {}).get("code", "ZZZ")
-
-
+# 3) 重写正文
 for name, n in nodes.items():
-    text = open(n["path"], encoding="utf-8").read()
-    # 去掉旧的自动小节
-    text = re.sub(r"\n## 关联\r?\n.*\Z", "", text, flags=re.S)
-    text = re.sub(r"\n## 例子\r?\n.*?(?=\r?\n## |\Z)", "", text, flags=re.S)
-
-    if n["fm"].get("type") in {"example", "counterexample"}:
-        parents = n["rel"]["example_of"] + n["rel"]["counterexample_of"]
-        text = re.sub(r"(?m)^> 所属概念：.*\r?\n?", "", text)
-        if parents:
-            want = "↑ " + "、".join(f"[[{x}]]" for x in parents)
-            if re.search(r"(?m)^↑ \[\[[^\n]*\]\]\s*$", text):
-                text = re.sub(r"(?m)^↑ \[\[[^\n]*\]\]\s*$", want, text, count=1)
-            else:
-                m = re.match(r"^---\r?\n.*?\r?\n---\r?\n", text, re.S)
-                if m:
-                    text = text[:m.end()] + "\n" + want + "\n" + text[m.end():]
-                else:
-                    text = want + "\n\n" + text
-        text = re.sub(r"(?m)^> \[!(example|counterexample)\][ \t]*.*$",
-                      lambda mm: f"> [!{mm.group(1)}] {name}", text, count=1)
-        text = re.sub(r"(?m)^(↑ \[\[[^\n]*\]\])\r?\n(?!\r?\n)", r"\1\n\n", text)
+    text = n["text"]
+    # 删旧自动小节
+    text = re.sub(r"(?ms)\n## 关联\r?\n.*\Z", "", text)
+    text = re.sub(r"(?ms)\n## 例子\r?\n.*?(?=\r?\n## |\Z)", "", text)
 
     if n["fm"].get("type") in CONCEPT:
-        # 例子小节
-        ex = sorted(examples_of.get(name, []), key=code_key)
-        if ex:
-            block = EX_MARK + "\n\n" + "\n".join(
-                f"{i}. [[{x}]]" for i, x in enumerate(ex, 1)) + "\n"
+        examples = sorted([e for e in nodes if name in (nodes[e]["example_of"])],
+                          key=lambda x: nodes[x]["fm"].get("code", "ZZZ"))
+        if examples:
+            block = EX_MARK + "\n\n" + "\n".join(f"{i}. [[{x}]]" for i, x in enumerate(examples, 1)) + "\n"
             m = re.search(r"(?m)^## ", text)
-            if m:
-                text = text[:m.start()] + block + "\n" + text[m.start():]
-            else:
-                text = text.rstrip() + "\n\n" + block
+            text = (text[:m.start()] + block + "\n" + text[m.start():]) if m else (text.rstrip() + "\n\n" + block)
 
-        # 关联小节：只放知识点之间的关系
         lines = []
-
-        def add(label, items):
-            items = [x for x in items
-                     if x in nodes and nodes[x]["fm"].get("type") not in {"example", "counterexample"}]
+        for label in LABELS:
+            if label == "后续":
+                items = rev["先修"].get(name, [])
+            elif label == "被依赖":
+                items = rev["证明依赖"].get(name, [])
+            else:
+                items = forward[name].get(label, [])
+            items = [x for x in dict.fromkeys(items) if x in known]
             if items:
                 lines.append("- " + label + "：" + "、".join(f"[[{x}]]" for x in items))
-
-        add("先修", n["rel"]["requires"])
-        add("后续", rev_requires.get(name, []))
-        add("证明依赖", n["rel"]["depends"])
-        add("被依赖", rev_depends.get(name, []))
-        add("推广", n["rel"]["generalizes"])
-        rel_block = REL_MARK + "\n\n" + ("\n".join(lines) if lines else "（无）") + "\n"
-        text = text.rstrip() + "\n\n" + rel_block
-
+        text = text.rstrip() + "\n\n" + MARK + "\n\n" + ("\n".join(lines) if lines else "（无）") + "\n"
     open(n["path"], "w", encoding="utf-8").write(text.rstrip() + "\n")
+
 print("regenerated 例子/关联 for", len(nodes), "nodes")

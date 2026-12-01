@@ -64,13 +64,23 @@ for dp, dn, fn in os.walk(UNIT):
         if not f.endswith(".md"):
             continue
         p = os.path.join(dp, f)
-        fm = fm_of(open(p, encoding="utf-8").read())
+        text = open(p, encoding="utf-8").read()
+        fm = fm_of(text)
         if not fm.get("type"):
             continue
+        rel = {k: links(fm.get(k, "")) for k in ("example_of", "counterexample_of")}
+        rel.update({"requires": [], "depends": [], "generalizes": []})
+        sec = re.search(r"(?ms)^## 关联\r?\n(.*?)(?=^## |\Z)", text)
+        if sec:
+            for line in sec.group(1).splitlines():
+                m2 = re.match(r"^- (先修|证明依赖|推广)：(.*)$", line.strip())
+                if m2:
+                    key = {"先修": "requires", "证明依赖": "depends", "推广": "generalizes"}[m2.group(1)]
+                    rel[key] = links(m2.group(2))
         nodes.append({
             "name": os.path.splitext(f)[0],
             "subject": subject(fm),
-            "rel": {k: links(fm.get(k, "")) for k in REL_FIELDS},
+            "rel": rel,
             "fm": fm,
         })
 

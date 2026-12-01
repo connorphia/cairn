@@ -57,8 +57,7 @@ type: moc
 ```dataview
 TABLE WITHOUT ID
   code AS 标签, file.link AS 知识点,
-  {CHOICE} AS 形态,
-  requires AS 先修
+  {CHOICE} AS 形态
 FROM "单元"
 WHERE contains(domain, "{subject}") AND type != "example" AND type != "counterexample"
 SORT code ASC

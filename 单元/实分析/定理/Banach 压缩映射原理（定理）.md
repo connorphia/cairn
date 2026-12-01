@@ -2,8 +2,6 @@
 type: theorem
 code: 00C6
 domain: [分析, 实分析, 泛函分析]
-depends: ["[[完备度量空间（定义）]]"]
-requires: ["[[完备度量空间（定义）]]"]
 ---
 
 ↑ [[实分析-索引]]

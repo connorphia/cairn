@@ -11,8 +11,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 problems = []
-ALLOWED_FM = {"type", "code", "domain", "requires", "depends", "generalizes",
-              "example_of", "counterexample_of"}
+ALLOWED_FM = {"type", "code", "domain", "example_of", "counterexample_of"}
 FORBIDDEN = {"status", "understanding", "aliases", "relates", "variants", "topic", "source"}
 STALE_TERMS = ["索引/全库", "知识点索引", "例子索引", "## 理解", "## 备注",
                "自动生成", "勿手改"]
