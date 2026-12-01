@@ -4,7 +4,7 @@
 用法（在库根）：
     python 工具/生成关系图.py
 
-读取 单元/ 下所有 Markdown 的 frontmatter，生成 索引/关系图.md：
+读取 单元/ 下所有 Markdown 的 frontmatter，生成 索引/全库/关系图.md：
 - 图 1：学习先修（requires）
 - 图 2：证明依赖（depends）
 - 表：推广 / 对照 / 变体 / 例子归属
@@ -16,7 +16,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UNIT_DIR = os.path.join(ROOT, "单元")
-OUT = os.path.join(ROOT, "索引", "关系图.md")
+OUT = os.path.join(ROOT, "索引", "全库", "关系图.md")
 REL_FIELDS = ["requires", "depends", "generalizes", "relates", "variants",
               "example_of", "counterexample_of"]
 
