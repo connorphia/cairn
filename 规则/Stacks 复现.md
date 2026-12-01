@@ -91,4 +91,4 @@ Obsidian 不是编译器，它没有"构建"这一步。所以答案是：**你�
 - [Stacks Project](https://stacks.math.columbia.edu/)：标签页如 [00A1](https://stacks.math.columbia.edu/tag/00A1)，可对照本文的映射表。
 - [Stacks 源码仓库](https://github.com/stacks/stacks-project)：`chapters/*.tex` 的组织方式即"一章一文件"。
 - [dzackgarza · mathematical-obsidian-vault-steward](https://github.com/dzackgarza/ai/blob/main/opencode/skills/mathematical-obsidian-vault-steward/SKILL.md)：把 Stacks 的"授权文本"模型搬进 Obsidian 的实践。
-- 本库的调研过程见 [[调研记录]]。
+- 调研过程已归档在 git 历史。

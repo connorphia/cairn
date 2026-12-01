@@ -41,4 +41,4 @@ python 工具/生成关系图.py  # 重建 索引/关系图.md
 
 ## 来源
 
-结构参考 Stacks Project（标签与引用）、ProofWiki（多来源定义并存）、Matuschak 的 concept-oriented notes；调研见 [知识点组织调研](<知识点组织调研.md>)。
+结构参考 Stacks Project（标签与引用）、ProofWiki（多定义并存）、Matuschak 的 concept-oriented notes；调研文档已删（git 历史可查，或直接问 AI）。
