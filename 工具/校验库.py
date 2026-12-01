@@ -138,8 +138,9 @@ for path in files:
             if not want or body_first != want:
                 problems.append(f"[breadcrumb] {rel}: 例子首行应为来源概念 {want!r}，实为 {body_first!r}")
             m = re.search(r"(?m)^> \[!(?:example|counterexample)\][ \t]*(.*)$", body or "")
-            if m and m.group(1).strip():
-                problems.append(f"[ex-title] {rel}: 例子 callout 标题应留空，实为 {m.group(1).strip()!r}")
+            label = os.path.splitext(os.path.basename(path))[0]
+            if m and m.group(1).strip() != label:
+                problems.append(f"[ex-title] {rel}: 例子标题应为标号 {label!r}，实为 {m.group(1).strip()!r}")
         else:
             dom = fm.get("domain", "")
             subj = "概率论" if "概率论" in dom else ("实分析" if "实分析" in dom else None)
@@ -158,8 +159,9 @@ for path in files:
             if not last or not re.match(r"^> \^[a-z]+-[0-9a-z]+$", last[-1].strip()):
                 problems.append(f"[block-id] {rel}: callout 缺块锚点")
             if ftype in {"example", "counterexample"}:
-                if title.strip():
-                    problems.append(f"[ex-title] {rel}: 例子标题应留空")
+                label = os.path.splitext(os.path.basename(path))[0]
+                if title.strip() != label:
+                    problems.append(f"[ex-title] {rel}: 例子标题应为标号 {label!r}，实为 {title.strip()!r}")
             else:
                 code = fm.get("code", "")
                 if not title.strip() or code not in title:
