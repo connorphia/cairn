@@ -140,6 +140,10 @@ for path in files:
             body_first = next((ln.strip() for ln in (body or "").splitlines() if ln.strip()), "")
             if body_first != want:
                 problems.append(f"[breadcrumb] {rel}: 正文第一行应为 {want!r}，实为 {body_first!r}")
+    if ftype in {"example", "counterexample"}:
+        parents = re.findall(r"\[\[([^\]|#]+)", fm.get("example_of", "") + ", " + fm.get("counterexample_of", ""))
+        if parents and "> 所属概念：" not in (body or ""):
+            problems.append(f"[ex-parent] {rel}: 例子缺「> 所属概念：[[…]]」层级行")
     if fm.get("code"):
         codes.setdefault(fm["code"], []).append(rel)
 

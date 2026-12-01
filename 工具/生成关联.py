@@ -81,6 +81,18 @@ for name, n in nodes.items():
     text = re.sub(r"\n## 关联\r?\n.*\Z", "", text, flags=re.S)
     text = re.sub(r"\n## 例子\r?\n.*?(?=\r?\n## |\Z)", "", text, flags=re.S)
 
+    if n["fm"].get("type") in {"example", "counterexample"}:
+        parents = n["rel"]["example_of"] + n["rel"]["counterexample_of"]
+        if parents:
+            line = "> 所属概念：" + "、".join(f"[[{x}]]" for x in parents)
+            text = re.sub(r"(?m)^> 所属概念：.*\n?", "", text)
+            # 插在面包屑行之后
+            m = re.search(r"(?m)^↑ \[\[[^\]]+\]\]\r?\n", text)
+            if m:
+                text = text[:m.end()] + "\n" + line + "\n" + text[m.end():]
+            else:
+                text = line + "\n\n" + text
+
     if n["fm"].get("type") in CONCEPT:
         # 例子小节
         ex = sorted(examples_of.get(name, []), key=code_key)
