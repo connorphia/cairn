@@ -15,7 +15,8 @@ $pluginDir = Join-Path $root ".obsidian\plugins"
 $plugins = @(
     @{ id = "dataview";                   repo = "blacksmithgu/obsidian-dataview";           tag = "0.5.68"  },
     @{ id = "obsidian-latex-suite";       repo = "artisticat1/obsidian-latex-suite";         tag = "1.14.5"  },
-    @{ id = "obsidian-excalidraw-plugin"; repo = "zsviczian/obsidian-excalidraw-plugin";     tag = "2.29.4"  }
+    @{ id = "obsidian-excalidraw-plugin"; repo = "zsviczian/obsidian-excalidraw-plugin";     tag = "2.29.4"  },
+    @{ id = "obsidian-style-settings";    repo = "community-archive/obsidian-style-settings"; tag = "1.0.9"   }
 )
 
 New-Item -ItemType Directory -Force -Path $pluginDir | Out-Null
