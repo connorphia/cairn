@@ -1,13 +1,13 @@
 {
   "theme": "obsidian",
   "accentColor": "",
-  "cssTheme": "Glass Robo",
+  "cssTheme": "Pink Topaz",
   "baseFontSize": 16,
   "nativeMenus": true,
   "enabledCssSnippets": [
     "math-callouts"
   ],
-  "textFontFamily": "Symbol,Unispace,Trebuchet MS",
+  "textFontFamily": "Unispace,Symbol,Trebuchet MS,Ebrima",
   "interfaceFontFamily": "Unispace",
   "showRibbon": true,
   "baseFontSizeAction": true
