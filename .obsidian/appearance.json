@@ -7,7 +7,7 @@
   "enabledCssSnippets": [
     "math-callouts"
   ],
-  "textFontFamily": "Unispace,Trebuchet MS",
+  "textFontFamily": "Symbol,Unispace,Trebuchet MS",
   "interfaceFontFamily": "Unispace",
   "showRibbon": true,
   "baseFontSizeAction": true
