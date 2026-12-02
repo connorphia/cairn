@@ -13,10 +13,9 @@ $root = Split-Path -Parent $PSScriptRoot
 $pluginDir = Join-Path $root ".obsidian\plugins"
 
 $plugins = @(
-    @{ id = "dataview";                   repo = "blacksmithgu/obsidian-dataview";           tag = "0.5.70"  },
+    @{ id = "dataview";                   repo = "blacksmithgu/obsidian-dataview";           tag = "0.5.68"  },
     @{ id = "obsidian-latex-suite";       repo = "artisticat1/obsidian-latex-suite";         tag = "1.14.5"  },
-    @{ id = "obsidian-excalidraw-plugin"; repo = "zsviczian/obsidian-excalidraw-plugin";     tag = "2.29.4"  },
-    @{ id = "academic-notes";             repo = "Kristal-Boltinn/academic-notes";           tag = "2.15.7"  }
+    @{ id = "obsidian-excalidraw-plugin"; repo = "zsviczian/obsidian-excalidraw-plugin";     tag = "2.29.4"  }
 )
 
 New-Item -ItemType Directory -Force -Path $pluginDir | Out-Null
