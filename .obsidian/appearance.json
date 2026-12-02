@@ -1,9 +1,9 @@
 {
   "theme": "obsidian",
   "accentColor": "",
-  "cssTheme": "Pink Topaz",
+  "cssTheme": "Ukiyo",
   "baseFontSize": 16,
-  "nativeMenus": true,
+  "nativeMenus": false,
   "enabledCssSnippets": [
     "math-callouts"
   ],
