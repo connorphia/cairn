@@ -100,6 +100,14 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
             files.append(os.path.join(dirpath, fn))
 files.sort()
 
+# 附件（图片、PDF 等）：[[图.svg]] 这类链接按文件名放行
+attachments = set()
+for _dp, _dn, _fn in os.walk(ROOT):
+    _dn[:] = [d for d in _dn if d not in SKIP]
+    for _name in _fn:
+        if not _name.endswith(".md"):
+            attachments.add(_name.lower())
+
 by_name, texts = {}, {}
 for path in files:
     by_name.setdefault(os.path.splitext(os.path.basename(path))[0].lower(), path)
@@ -210,6 +218,8 @@ for path in files:
         else:
             target_file, frag = raw, ""
         if target_file and target_file.lower() not in by_name:
+            if target_file.lower() in attachments:
+                continue
             problems.append(f"[link] {rel}: 找不到 [[{raw}]]")
             continue
         target = by_name[target_file.lower()] if target_file else path
