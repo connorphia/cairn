@@ -3,7 +3,7 @@
    ------------------------------------------------------------
    写法（MCL 风格，callout 是原生块，Markdown 照常解析）：
 
-   > [!columns]
+   > [!multi-column]
    >
    >> [!blank]
    >> 左栏正文
@@ -17,18 +17,18 @@
    ============================================================ */
 
 /* 容器：去掉 callout 的底色、边框与标题 */
-.callout[data-callout="columns"] {
+.callout[data-callout="multi-column"] {
   background: transparent;
   border: none;
   padding: 0;
   margin-block: 1em;
 }
 
-.callout[data-callout="columns"] > .callout-title {
+.callout[data-callout="multi-column"] > .callout-title {
   display: none;
 }
 
-.callout[data-callout="columns"] > .callout-content {
+.callout[data-callout="multi-column"] > .callout-content {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(250px, 2fr);
   gap: 2em;
@@ -38,18 +38,18 @@
 }
 
 /* 子栏：同样去壳 */
-.callout[data-callout="columns"] .callout {
+.callout[data-callout="multi-column"] .callout {
   background: transparent;
   border: none;
   padding: 0;
   margin: 0;
 }
 
-.callout[data-callout="columns"] .callout > .callout-title {
+.callout[data-callout="multi-column"] .callout > .callout-title {
   display: none;
 }
 
-.callout[data-callout="columns"] .callout > .callout-content {
+.callout[data-callout="multi-column"] .callout > .callout-content {
   padding: 0;
   min-width: 0;              /* 防止长公式撑破列 */
 }
@@ -61,15 +61,15 @@
   line-height: 1.5;
 }
 
-.callout[data-callout="columns"] img,
-.callout[data-callout="columns"] svg {
+.callout[data-callout="multi-column"] img,
+.callout[data-callout="multi-column"] svg {
   max-width: 100%;
   height: auto;
   display: block;
 }
 
 @media (max-width: 720px) {
-  .callout[data-callout="columns"] > .callout-content {
+  .callout[data-callout="multi-column"] > .callout-content {
     grid-template-columns: 1fr;
     gap: 1em;
   }
