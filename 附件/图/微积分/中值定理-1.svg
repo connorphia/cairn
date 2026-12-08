@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="345" viewBox="0 0 660 345" role="img" aria-labelledby="t d">
+  <title id="t">中值定理：曲线与弦 AB</title>
+  <desc id="d">曲线 y=f(x) 过 A(a,f(a)) 与 B(b,f(b))，连接两点的弦 AB 的斜率等于区间上的平均变化率。</desc>
+  <g font-family="'Times New Roman', 'Noto Serif CJK SC', 'Songti SC', 'SimSun', serif">
+
+    <line x1="80" y1="300" x2="625" y2="300" stroke="#8C8C8C" stroke-width="1.8"/>
+    <line x1="95" y1="300" x2="95" y2="48" stroke="#8C8C8C" stroke-width="1.8"/>
+    <path d="M625 300 l-9 -4 v8 z" fill="#8C8C8C"/>
+    <path d="M95 48 l-4 9 h8 z" fill="#8C8C8C"/>
+    <text x="632" y="305" font-size="24" fill="#8C8C8C" font-style="italic">x</text>
+    <text x="95" y="38" font-size="24" fill="#8C8C8C" font-style="italic" text-anchor="middle">y</text>
+    <text x="74" y="320" font-size="18" fill="#8C8C8C">0</text>
+
+    <!-- 竖直虚线 -->
+    <g stroke="#8C8C8C" stroke-width="1.4" stroke-dasharray="8 6">
+      <line x1="200" y1="230" x2="200" y2="300"/>
+      <line x1="520" y1="140" x2="520" y2="300"/>
+    </g>
+
+    <!-- 弦 AB -->
+    <line x1="150" y1="244" x2="570" y2="126" stroke="#555" stroke-width="2.2"/>
+
+    <!-- 曲线 -->
+    <path d="M110 262 C150 250 175 236 200 230 C280 214 330 105 390 105 C450 105 490 128 520 140 C550 152 575 165 600 178"
+          fill="none" stroke="#3E9B4F" stroke-width="3.2"/>
+    <text x="425" y="92" font-size="22" fill="#3E9B4F" font-style="italic">y = f(x)</text>
+
+    <!-- 两点与标签 -->
+    <circle cx="200" cy="230" r="4" fill="#555"/>
+    <circle cx="520" cy="140" r="4" fill="#555"/>
+    <text x="192" y="216" font-size="19" fill="#555" text-anchor="end" font-style="italic">A(a, f(a))</text>
+    <text x="528" y="126" font-size="19" fill="#555" font-style="italic">B(b, f(b))</text>
+
+    <g font-size="22" fill="#555" text-anchor="middle" font-style="italic">
+      <text x="200" y="326">a</text>
+      <text x="520" y="326">b</text>
+    </g>
+  </g>
+</svg>

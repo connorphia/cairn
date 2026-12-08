@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="345" viewBox="0 0 660 345" role="img" aria-labelledby="t d">
+  <title id="t">中值定理：辅助函数 h(x)=f(x)-g(x)</title>
+  <desc id="d">上图为曲线 y=f(x) 与弦 y=g(x)，二者之差为 h(x)；下图为 h(x) 的图像，在 a、b 处为零，区间内为正。</desc>
+  <g font-family="'Times New Roman', 'Noto Serif CJK SC', 'Songti SC', 'SimSun', serif">
+
+    <!-- 上图坐标轴 -->
+    <line x1="80" y1="210" x2="625" y2="210" stroke="#8C8C8C" stroke-width="1.8"/>
+    <line x1="95" y1="210" x2="95" y2="40" stroke="#8C8C8C" stroke-width="1.8"/>
+    <path d="M625 210 l-9 -4 v8 z" fill="#8C8C8C"/>
+    <path d="M95 40 l-4 9 h8 z" fill="#8C8C8C"/>
+    <text x="632" y="215" font-size="24" fill="#8C8C8C" font-style="italic">x</text>
+    <text x="95" y="30" font-size="24" fill="#8C8C8C" font-style="italic" text-anchor="middle">y</text>
+
+    <!-- 曲线 -->
+    <path d="M110 198 C150 188 175 180 200 175 C280 158 330 68 390 68 C450 68 490 96 520 105 C550 114 575 122 600 132"
+          fill="none" stroke="#3E9B4F" stroke-width="3"/>
+    <text x="418" y="58" font-size="20" fill="#3E9B4F" font-style="italic">y = f(x)</text>
+
+    <!-- 弦 y=g(x) -->
+    <line x1="146" y1="187" x2="574" y2="93" stroke="#555" stroke-width="2"/>
+    <text x="300" y="176" font-size="19" fill="#555" font-style="italic">y = g(x)</text>
+
+    <!-- h(x) 竖线 -->
+    <line x1="392" y1="82" x2="392" y2="120" stroke="#C62828" stroke-width="2"/>
+    <path d="M392 82 l-4 9 h8 z" fill="#C62828"/>
+    <path d="M392 120 l-4 -9 h8 z" fill="#C62828"/>
+    <text x="402" y="106" font-size="18" fill="#C62828" font-style="italic">h(x)</text>
+
+    <!-- 两点 -->
+    <circle cx="200" cy="175" r="4" fill="#555"/>
+    <circle cx="520" cy="105" r="4" fill="#555"/>
+    <text x="192" y="164" font-size="18" fill="#555" text-anchor="end" font-style="italic">A</text>
+    <text x="528" y="96" font-size="18" fill="#555" font-style="italic">B</text>
+
+    <!-- 上下连接虚线 -->
+    <g stroke="#8C8C8C" stroke-width="1.3" stroke-dasharray="7 5">
+      <line x1="200" y1="175" x2="200" y2="330"/>
+      <line x1="520" y1="105" x2="520" y2="330"/>
+    </g>
+
+    <!-- 下图：h(x) 的图像 -->
+    <line x1="80" y1="330" x2="625" y2="330" stroke="#8C8C8C" stroke-width="1.8"/>
+    <line x1="95" y1="330" x2="95" y2="238" stroke="#8C8C8C" stroke-width="1.8"/>
+    <path d="M625 330 l-9 -4 v8 z" fill="#8C8C8C"/>
+    <path d="M95 238 l-4 9 h8 z" fill="#8C8C8C"/>
+    <text x="632" y="335" font-size="24" fill="#8C8C8C" font-style="italic">x</text>
+
+    <path d="M200 330 C260 252 300 246 360 246 C420 246 470 300 520 330"
+          fill="none" stroke="#C62828" stroke-width="2.8"/>
+    <text x="380" y="264" font-size="18" fill="#C62828" font-style="italic">h(x) = f(x) − g(x)</text>
+
+    <g font-size="20" fill="#555" text-anchor="middle" font-style="italic">
+      <text x="200" y="342">a</text>
+      <text x="360" y="342">x</text>
+      <text x="520" y="342">b</text>
+    </g>
+  </g>
+</svg>
