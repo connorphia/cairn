@@ -5,10 +5,10 @@
 
    > [!multi-column]
    >
-   >> [!blank]
+   >> [!note]
    >> 左栏正文
    >
-   >> [!fig]
+   >> [!note]
    >> ![[图.svg]]
    >>
    >> 图注
@@ -52,13 +52,6 @@
 .callout[data-callout="multi-column"] .callout > .callout-content {
   padding: 0;
   min-width: 0;              /* 防止长公式撑破列 */
-}
-
-/* 图栏：字号收小、颜色转淡，图自适应宽度 */
-.callout[data-callout="fig"] > .callout-content {
-  font-size: 0.88em;
-  color: var(--text-muted);
-  line-height: 1.5;
 }
 
 .callout[data-callout="multi-column"] img,
