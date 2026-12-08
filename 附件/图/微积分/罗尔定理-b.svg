@@ -18,7 +18,7 @@
     <circle cx="120" cy="240" r="5" fill="#fff" stroke="#8C8C8C" stroke-width="1.8"/>
     <circle cx="590" cy="240" r="5" fill="#fff" stroke="#8C8C8C" stroke-width="1.8"/>
 
-    <path d="M120 240 C155 240 205 150 240 150 C275 150 300 240 330 250 C345 253 360 252 380 244 C405 228 430 110 460 110 C510 110 550 236 590 240" fill="none" stroke="#3E9B4F" stroke-width="3.2"/>
+    <path d="M98 262 C108 252 112 240 120 240 C158 240 206 150 240 150 C274 150 300 240 330 250 C345 253 360 252 380 244 C405 228 432 110 460 110 C512 110 552 240 590 240 C598 240 603 252 612 262" fill="none" stroke="#3E9B4F" stroke-width="3.2"/>
     <text x="536" y="152" font-size="22" fill="#3E9B4F" font-style="italic">y = f(x)</text>
 
     <g stroke="#8C8C8C" stroke-width="1.5" stroke-dasharray="8 6">
