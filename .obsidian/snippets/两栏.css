@@ -16,10 +16,15 @@
    窄屏（≤720px）自动叠成一栏。
    ============================================================ */
 
-/* 容器：去掉 callout 的底色、边框与标题 */
+/* 容器：去掉 callout 的底色、边框与标题
+   注意用 !important：多数主题给 .callout 设了 border-left，
+   普通 border:none 会输给主题的更高优先级选择器。 */
 .callout[data-callout="multi-column"] {
-  background: transparent;
-  border: none;
+  background: transparent !important;
+  border: none !important;
+  border-left: none !important;
+  border-inline-start: none !important;
+  box-shadow: none !important;
   padding: 0;
   margin-block: 1em;
 }
@@ -37,10 +42,13 @@
   background: transparent;
 }
 
-/* 子栏：同样去壳 */
+/* 子栏：同样去壳（含左竖线） */
 .callout[data-callout="multi-column"] .callout {
-  background: transparent;
-  border: none;
+  background: transparent !important;
+  border: none !important;
+  border-left: none !important;
+  border-inline-start: none !important;
+  box-shadow: none !important;
   padding: 0;
   margin: 0;
 }
