@@ -1,0 +1,54 @@
+/* ============================================================
+   Cairn · 两栏（图文并排）
+   ------------------------------------------------------------
+   用法（div 内必须前后留空行，Markdown 才会渲染）：
+
+   <div class="cols-lr">
+   <div>
+
+   正文……
+
+   </div>
+   <div class="fig">
+
+   ![[图.svg]]
+
+   图注
+
+   </div>
+   </div>
+
+   窄屏自动叠成一栏。
+   ============================================================ */
+
+.cols-lr {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(240px, 2fr);
+  gap: 2em;
+  align-items: start;
+  margin-block: 1em;
+}
+
+.cols-lr > div {
+  min-width: 0;          /* 防止长公式把列撑破 */
+}
+
+.cols-lr .fig {
+  font-size: 0.88em;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.cols-lr .fig img,
+.cols-lr .fig svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 720px) {
+  .cols-lr {
+    grid-template-columns: 1fr;
+    gap: 1em;
+  }
+}

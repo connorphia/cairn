@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="345" viewBox="0 0 660 345" role="img" aria-labelledby="t d">
+  <title id="t">闭区间上连续函数的最值</title>
+  <desc id="d">连续函数在闭区间 [a,b] 上取得最大值与最小值；最大值点记作 c（红点），最小值点记作 d（蓝点）。</desc>
+
+  <g font-family="'Times New Roman', 'Noto Serif CJK SC', 'Songti SC', 'SimSun', serif">
+
+    <!-- 坐标轴 -->
+    <line x1="80" y1="300" x2="625" y2="300" stroke="#8C8C8C" stroke-width="1.8"/>
+    <line x1="95" y1="300" x2="95" y2="48" stroke="#8C8C8C" stroke-width="1.8"/>
+    <path d="M625 300 l-9 -4 v8 z" fill="#8C8C8C"/>
+    <path d="M95 48 l-4 9 h8 z" fill="#8C8C8C"/>
+    <text x="632" y="305" font-size="20" fill="#8C8C8C" font-style="italic">x</text>
+    <text x="95" y="38" font-size="20" fill="#8C8C8C" font-style="italic" text-anchor="middle">y</text>
+
+    <!-- 端点与极值点处的竖直虚线 -->
+    <g stroke="#8C8C8C" stroke-width="1.5" stroke-dasharray="8 6">
+      <line x1="110" y1="200" x2="110" y2="300"/>
+      <line x1="600" y1="180" x2="600" y2="300"/>
+    </g>
+
+    <!-- 曲线 -->
+    <path d="M110 200 C150 170 200 90 250 90 C320 90 380 245 430 245 C500 245 540 190 600 180"
+          fill="none" stroke="#3E9B4F" stroke-width="3.2"/>
+
+    <!-- 最大值：水平与竖直虚线 -->
+    <g stroke="#C62828" stroke-width="1.5" stroke-dasharray="8 6">
+      <line x1="95" y1="90" x2="250" y2="90"/>
+      <line x1="250" y1="90" x2="250" y2="300"/>
+    </g>
+    <!-- 最小值：水平与竖直虚线 -->
+    <g stroke="#1565C0" stroke-width="1.5" stroke-dasharray="8 6">
+      <line x1="95" y1="245" x2="430" y2="245"/>
+      <line x1="430" y1="245" x2="430" y2="300"/>
+    </g>
+
+    <!-- 两点 -->
+    <circle cx="250" cy="90" r="6" fill="#C62828"/>
+    <circle cx="430" cy="245" r="6" fill="#1565C0"/>
+
+    <!-- 纵轴标签 -->
+    <text x="88" y="95" font-size="19" fill="#8C8C8C" text-anchor="end" font-style="italic">f(c)</text>
+    <text x="88" y="250" font-size="19" fill="#8C8C8C" text-anchor="end" font-style="italic">f(d)</text>
+
+    <!-- 横轴标签 -->
+    <g font-size="19" fill="#8C8C8C" text-anchor="middle" font-style="italic">
+      <text x="110" y="322">a</text>
+      <text x="250" y="322">c</text>
+      <text x="430" y="322">d</text>
+      <text x="600" y="322">b</text>
+    </g>
+  </g>
+</svg>
