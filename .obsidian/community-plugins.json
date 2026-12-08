@@ -2,5 +2,7 @@
   "dataview",
   "obsidian-latex-suite",
   "obsidian-excalidraw-plugin",
-  "obsidian-style-settings"
+  "obsidian-style-settings",
+  "academic-notes",
+  "obsidian-tikzjax"
 ]

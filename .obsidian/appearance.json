@@ -1,13 +1,14 @@
 {
-  "theme": "obsidian",
-  "accentColor": "",
+  "theme": "moonstone",
+  "accentColor": "#7b81d5",
   "cssTheme": "Typomagical",
   "baseFontSize": 16,
   "nativeMenus": false,
   "enabledCssSnippets": [
-    "math-callouts"
+    "math-callouts",
+    "两栏"
   ],
-  "textFontFamily": "Unispace,Symbol,Trebuchet MS,Ebrima",
+  "textFontFamily": "Trebuchet MS,Symbol,Ebrima",
   "interfaceFontFamily": "Unispace",
   "showRibbon": true,
   "baseFontSizeAction": true
