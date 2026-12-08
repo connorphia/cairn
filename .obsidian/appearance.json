@@ -1,6 +1,6 @@
 {
   "theme": "moonstone",
-  "accentColor": "#7b81d5",
+  "accentColor": "#545cc4",
   "cssTheme": "Typomagical",
   "baseFontSize": 16,
   "nativeMenus": false,
@@ -8,7 +8,7 @@
     "math-callouts",
     "两栏"
   ],
-  "textFontFamily": "Trebuchet MS,Symbol,Ebrima",
+  "textFontFamily": "Unispace,Trebuchet MS,Symbol,Ebrima",
   "interfaceFontFamily": "Unispace",
   "showRibbon": true,
   "baseFontSizeAction": true
