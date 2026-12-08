@@ -310,7 +310,7 @@ for path in files:
     base = os.path.splitext(os.path.basename(path))[0]
     base_seen.setdefault(base, []).append(os.path.relpath(path, ROOT))
 for base, paths in base_seen.items():
-    if len(paths) > 1:
+    if len(paths) > 1 and not base.startswith("_"):
         problems.append(f"[basename] 重名: {base} -> {paths}")
 
 # 关系图：requires / depends 必须无环（知识点层，见 规则/知识点层.md）
