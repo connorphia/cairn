@@ -75,3 +75,69 @@
     gap: 1em;
   }
 }
+
+/* ---------- 等分容器：图 + 图 ---------- */
+/* 用法：
+   > [!figures]
+   >
+   >> [!note]
+   >> ![[左图.svg]]
+   >
+   >> [!note]
+   >> ![[右图.svg]]
+*/
+
+.callout[data-callout="figures"] {
+  background: transparent !important;
+  border: none !important;
+  border-left: none !important;
+  border-inline-start: none !important;
+  box-shadow: none !important;
+  padding: 0;
+  margin-block: 1em;
+}
+
+.callout[data-callout="figures"] > .callout-title {
+  display: none;
+}
+
+.callout[data-callout="figures"] > .callout-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2em;
+  align-items: end;
+  padding: 0;
+  background: transparent;
+}
+
+.callout[data-callout="figures"] .callout {
+  background: transparent !important;
+  border: none !important;
+  border-left: none !important;
+  border-inline-start: none !important;
+  box-shadow: none !important;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.callout[data-callout="figures"] .callout > .callout-title {
+  display: none;
+}
+
+.callout[data-callout="figures"] .callout > .callout-content {
+  padding: 0;
+}
+
+.callout[data-callout="figures"] img,
+.callout[data-callout="figures"] svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 720px) {
+  .callout[data-callout="figures"] > .callout-content {
+    grid-template-columns: 1fr;
+  }
+}

@@ -9,37 +9,37 @@
     <line x1="95" y1="300" x2="95" y2="48" stroke="#8C8C8C" stroke-width="1.8"/>
     <path d="M625 300 l-9 -4 v8 z" fill="#8C8C8C"/>
     <path d="M95 48 l-4 9 h8 z" fill="#8C8C8C"/>
-    <text x="632" y="305" font-size="20" fill="#8C8C8C" font-style="italic">x</text>
-    <text x="95" y="38" font-size="20" fill="#8C8C8C" font-style="italic" text-anchor="middle">y</text>
-    <text x="78" y="320" font-size="17" fill="#8C8C8C">0</text>
+    <text x="632" y="305" font-size="24" fill="#8C8C8C" font-style="italic">x</text>
+    <text x="95" y="38" font-size="24" fill="#8C8C8C" font-style="italic" text-anchor="middle">y</text>
+    <text x="78" y="320" font-size="20" fill="#8C8C8C">0</text>
 
     <!-- 端点等高虚线 -->
     <line x1="105" y1="240" x2="605" y2="240" stroke="#8C8C8C" stroke-width="1.5" stroke-dasharray="8 6"/>
     <circle cx="120" cy="240" r="5" fill="#fff" stroke="#8C8C8C" stroke-width="1.8"/>
     <circle cx="590" cy="240" r="5" fill="#fff" stroke="#8C8C8C" stroke-width="1.8"/>
 
-    <path d="M120 240 C155 240 205 150 240 150 C275 150 300 230 330 237 C345 240 360 239 380 231 C405 218 430 110 460 110 C510 110 550 236 590 240" fill="none" stroke="#3E9B4F" stroke-width="3.2"/>
-    <text x="536" y="152" font-size="19" fill="#3E9B4F" font-style="italic">y = f(x)</text>
+    <path d="M120 240 C155 240 205 150 240 150 C275 150 300 240 330 250 C345 253 360 252 380 244 C405 228 430 110 460 110 C510 110 550 236 590 240" fill="none" stroke="#3E9B4F" stroke-width="3.2"/>
+    <text x="536" y="152" font-size="22" fill="#3E9B4F" font-style="italic">y = f(x)</text>
 
     <g stroke="#8C8C8C" stroke-width="1.5" stroke-dasharray="8 6">
       <line x1="240" y1="150" x2="240" y2="300"/>
-      <line x1="350" y1="239" x2="350" y2="300"/>
+      <line x1="350" y1="252" x2="350" y2="300"/>
       <line x1="460" y1="110" x2="460" y2="300"/>
     </g>
 
     <g stroke="#555" stroke-width="2.4">
       <line x1="204" y1="150" x2="276" y2="150"/>
-      <line x1="318" y1="239" x2="382" y2="239"/>
+      <line x1="320" y1="252" x2="380" y2="252"/>
       <line x1="424" y1="110" x2="496" y2="110"/>
     </g>
 
-    <g font-size="17" fill="#555" text-anchor="middle" font-style="italic">
+    <g font-size="22" fill="#555" text-anchor="middle" font-style="italic">
       <text x="240" y="138">f′(c₁) = 0</text>
-      <text x="350" y="226">f′(c₂) = 0</text>
+      <text x="350" y="240" font-size="20">f′(c₂) = 0</text>
       <text x="460" y="98">f′(c₃) = 0</text>
     </g>
 
-    <g font-size="17" fill="#555" text-anchor="middle" font-style="italic">
+    <g font-size="22" fill="#555" text-anchor="middle" font-style="italic">
       <text x="120" y="326">a</text>
       <text x="240" y="326">c₁</text>
       <text x="350" y="326">c₂</text>
