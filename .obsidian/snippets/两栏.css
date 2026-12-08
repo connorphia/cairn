@@ -1,53 +1,75 @@
 /* ============================================================
-   Cairn · 两栏（图文并排）
+   Cairn · 两栏（Callout 版）
    ------------------------------------------------------------
-   用法（div 内必须前后留空行，Markdown 才会渲染）：
+   写法（MCL 风格，callout 是原生块，Markdown 照常解析）：
 
-   <div class="cols-lr">
-   <div>
+   > [!columns]
+   >
+   >> [!blank]
+   >> 左栏正文
+   >
+   >> [!fig]
+   >> ![[图.svg]]
+   >>
+   >> 图注
 
-   正文……
-
-   </div>
-   <div class="fig">
-
-   ![[图.svg]]
-
-   图注
-
-   </div>
-   </div>
-
-   窄屏自动叠成一栏。
+   窄屏（≤720px）自动叠成一栏。
    ============================================================ */
 
-.cols-lr {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(240px, 2fr);
-  gap: 2em;
-  align-items: start;
+/* 容器：去掉 callout 的底色、边框与标题 */
+.callout[data-callout="columns"] {
+  background: transparent;
+  border: none;
+  padding: 0;
   margin-block: 1em;
 }
 
-.cols-lr > div {
-  min-width: 0;          /* 防止长公式把列撑破 */
+.callout[data-callout="columns"] > .callout-title {
+  display: none;
 }
 
-.cols-lr .fig {
+.callout[data-callout="columns"] > .callout-content {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(250px, 2fr);
+  gap: 2em;
+  align-items: start;
+  padding: 0;
+  background: transparent;
+}
+
+/* 子栏：同样去壳 */
+.callout[data-callout="columns"] .callout {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.callout[data-callout="columns"] .callout > .callout-title {
+  display: none;
+}
+
+.callout[data-callout="columns"] .callout > .callout-content {
+  padding: 0;
+  min-width: 0;              /* 防止长公式撑破列 */
+}
+
+/* 图栏：字号收小、颜色转淡，图自适应宽度 */
+.callout[data-callout="fig"] > .callout-content {
   font-size: 0.88em;
   color: var(--text-muted);
   line-height: 1.5;
 }
 
-.cols-lr .fig img,
-.cols-lr .fig svg {
+.callout[data-callout="columns"] img,
+.callout[data-callout="columns"] svg {
   max-width: 100%;
   height: auto;
   display: block;
 }
 
 @media (max-width: 720px) {
-  .cols-lr {
+  .callout[data-callout="columns"] > .callout-content {
     grid-template-columns: 1fr;
     gap: 1em;
   }
