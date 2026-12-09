@@ -1,0 +1,1717 @@
+/* @settings
+name: Academic Notes
+name.zh: 数学框与学术排版
+id: academic-notes
+settings:
+  - id: phb-border-width
+    title: Border width
+    title.zh: 边框粗细
+    type: variable-number-slider
+    default: 1.4
+    min: 0.6
+    max: 3
+    step: 0.2
+    format: px
+  - id: phb-radius
+    title: Corner radius
+    title.zh: 圆角大小
+    type: variable-number-slider
+    default: 6
+    min: 0
+    max: 16
+    step: 1
+    format: px
+  - id: an-motif-size
+    title: Corner motif size
+    title.zh: 角标大小
+    type: variable-number-slider
+    default: 27
+    min: 20
+    max: 44
+    step: 1
+    format: px
+  - id: an-motif-opacity
+    title: Corner motif opacity
+    title.zh: 角标不透明度
+    type: variable-number-slider
+    default: 0.33
+    min: 0.1
+    max: 1
+    step: 0.05
+*/
+body {
+  --phb-border-width: 1.4px;
+  --phb-radius: 6px;
+  --phb-surface: #fff;
+  --phb-text: var(--text-normal, #24372e);
+  --phb-font: var(--font-text, var(--font-interface, sans-serif));
+  --phb-badge-ink: #fff;
+  --phb-tint: 6%;
+  --phb-def: color-mix(in srgb, var(--text-accent, #247651) 82%, #3e594c);
+  --phb-thm: color-mix(in srgb, var(--text-accent, #247651) 77%, #354d68);
+  --phb-lem: color-mix(in srgb, var(--text-accent, #247651) 80%, #605268);
+  --phb-prop: color-mix(in srgb, var(--text-accent, #247651) 75%, #686340);
+  --phb-cor: color-mix(in srgb, var(--text-accent, #247651) 85%, #3e645a);
+  --phb-claim: color-mix(in srgb, var(--text-accent, #247651) 79%, #495d73);
+  --phb-example: color-mix(in srgb, var(--text-accent, #247651) 70%, #886b45);
+  --an-remark-color: color-mix(in srgb, var(--phb-def) 98%, white);
+  --phb-proof: color-mix(in srgb, var(--text-accent, #247651) 65%, #606862);
+}
+body.theme-dark {
+  --an-remark-color:color-mix(in srgb, var(--phb-def) 80%, white);
+  --phb-surface:#18181b;
+  --phb-badge-ink:#18181b;
+  --phb-tint:8%;
+  --phb-def: color-mix(in srgb, var(--text-accent, #247651) 66%, #e0e5df);
+  --phb-thm: color-mix(in srgb, var(--text-accent, #247651) 61%, #e0e5df);
+  --phb-lem: color-mix(in srgb, var(--text-accent, #247651) 64%, #e0e5df);
+  --phb-prop: color-mix(in srgb, var(--text-accent, #247651) 59%, #e0e5df);
+  --phb-cor: color-mix(in srgb, var(--text-accent, #247651) 69%, #e0e5df);
+  --phb-claim: color-mix(in srgb, var(--text-accent, #247651) 63%, #e0e5df);
+  --phb-example: color-mix(in srgb, var(--text-accent, #247651) 54%, #e0e5df);
+  --phb-proof: color-mix(in srgb, var(--text-accent, #247651) 49%, #e0e5df);
+}
+body.theme-light[data-an-palette=sakura] {
+  --phb-def:#a94d70;
+  --phb-thm:#83507f;
+  --phb-lem:#ad5d79;
+  --phb-prop:#8d657a;
+  --phb-cor:#a8616f;
+  --phb-claim:#965b8f;
+  --phb-example:#a26756;
+  --phb-proof:#806771;
+}
+body.theme-light[data-an-palette=mint] {
+  --phb-def:#23786b;
+  --phb-thm:#2d6a79;
+  --phb-lem:#507d70;
+  --phb-prop:#657b59;
+  --phb-cor:#32827e;
+  --phb-claim:#527988;
+  --phb-example:#647e57;
+  --phb-proof:#536c67;
+}
+body.theme-light[data-an-palette=sky] {
+  --phb-def:#326d99;
+  --phb-thm:#475f95;
+  --phb-lem:#586faa;
+  --phb-prop:#467e90;
+  --phb-cor:#527b97;
+  --phb-claim:#6c719a;
+  --phb-example:#637b78;
+  --phb-proof:#5e6c7b;
+}
+body.theme-light[data-an-palette=forest] {
+  --phb-def:#2e7055;
+  --phb-thm:#296a70;
+  --phb-lem:#537354;
+  --phb-prop:#73723d;
+  --phb-cor:#367d69;
+  --phb-claim:#477486;
+  --phb-example:#87653e;
+  --phb-proof:#5c6d61;
+}
+body.theme-light[data-an-palette=mauve] {
+  --phb-def:#7c588c;
+  --phb-thm:#615b8d;
+  --phb-lem:#8f6a90;
+  --phb-prop:#7f6a80;
+  --phb-cor:#766283;
+  --phb-claim:#6b6c94;
+  --phb-example:#946a7f;
+  --phb-proof:#726574;
+}
+body.theme-light[data-an-palette=golden] {
+  --phb-def:#88712e;
+  --phb-thm:#8a603d;
+  --phb-lem:#89744a;
+  --phb-prop:#727039;
+  --phb-cor:#8c733f;
+  --phb-claim:#806344;
+  --phb-example:#9f6b41;
+  --phb-proof:#70644c;
+}
+body.theme-light[data-an-palette=cherry] {
+  --phb-def:#9c3a55;
+  --phb-thm:#873950;
+  --phb-lem:#a94d59;
+  --phb-prop:#905466;
+  --phb-cor:#a95e64;
+  --phb-claim:#865275;
+  --phb-example:#a56650;
+  --phb-proof:#7e5d65;
+}
+body.theme-light[data-an-palette=prussian] {
+  --phb-def:#28558a;
+  --phb-thm:#324775;
+  --phb-lem:#456a91;
+  --phb-prop:#356876;
+  --phb-cor:#465c86;
+  --phb-claim:#5b5b83;
+  --phb-example:#5d756e;
+  --phb-proof:#4e6073;
+}
+body.theme-dark[data-an-palette=vampire] {
+  --phb-def:#df939e;
+  --phb-thm:#c897ba;
+  --phb-lem:#e6a7ab;
+  --phb-prop:#cba2b2;
+  --phb-cor:#e4b2ae;
+  --phb-claim:#b8a3ce;
+  --phb-example:#e0b995;
+  --phb-proof:#bfa8b0;
+}
+body.theme-dark[data-an-palette=abyss] {
+  --phb-def:#82b6df;
+  --phb-thm:#8aa0d8;
+  --phb-lem:#9ab7dd;
+  --phb-prop:#87c3ca;
+  --phb-cor:#9dc9d6;
+  --phb-claim:#b0b1d7;
+  --phb-example:#a9c8bc;
+  --phb-proof:#9daebc;
+}
+body.theme-dark[data-an-palette=radiation] {
+  --phb-def:#b8ce86;
+  --phb-thm:#9dc7b8;
+  --phb-lem:#afcf9b;
+  --phb-prop:#cfca89;
+  --phb-cor:#a6c99b;
+  --phb-claim:#9abfbf;
+  --phb-example:#d4bd8f;
+  --phb-proof:#acb7a0;
+}
+body.theme-light[data-an-palette=colorful] {
+  --phb-def:#247651;
+  --phb-thm:#286b76;
+  --phb-lem:#71628c;
+  --phb-prop:#62752e;
+  --phb-cor:#42786b;
+  --phb-claim:#44698c;
+  --phb-example:#946b2f;
+  --phb-proof:#687252;
+}
+body.theme-dark[data-an-palette=colorful-dark] {
+  --phb-def:#86ca98;
+  --phb-thm:#83bbce;
+  --phb-lem:#b7a7ca;
+  --phb-prop:#b8c984;
+  --phb-cor:#8dcbb4;
+  --phb-claim:#9baed0;
+  --phb-example:#dec178;
+  --phb-proof:#a8b898;
+}
+body .callout:is([data-callout=def], [data-callout=assumption], [data-callout=asm], [data-callout=definition]) {
+  --phb-accent: var(--phb-def);
+  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%206h7c3%200%204%202%204%204v17c0-3-3-4-5-4H5zM27%206h-7c-3%200-4%202-4%204v17c0-3%203-4%205-4h6z%22%2F%3E%3C%2Fsvg%3E);
+}
+body .callout:is([data-callout=thm], [data-callout=axiom], [data-callout=axm], [data-callout=hypothesis], [data-callout=hyp], [data-callout=theorem]) {
+  --phb-accent: var(--phb-thm);
+  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%2025h20M9%2025V12m7%2013V12m7%2013V12M5%2010l11-6%2011%206z%22%2F%3E%3C%2Fsvg%3E);
+}
+body .callout:is([data-callout=lem], [data-callout=lemma]) {
+  --phb-accent: var(--phb-lem);
+  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2019l-2%202a5%205%200%200%200%207%207l6-6a5%205%200%200%200-7-7M22%2013l2-2a5%205%200%200%200-7-7l-6%206a5%205%200%200%200%207%207%22%2F%3E%3C%2Fsvg%3E);
+}
+body .callout:is([data-callout=prp], [data-callout=prop], [data-callout=proposition]) {
+  --phb-accent: var(--phb-prop);
+  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%2016h20m-7-7%207%207-7%207%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2216%22%20r%3D%223%22%2F%3E%3C%2Fsvg%3E);
+}
+body .callout:is([data-callout=cor], [data-callout=corollary]) {
+  --phb-accent: var(--phb-cor);
+  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2027V12m0%207C7%2020%205%2015%205%2010c7%200%2011%202%2011%209m0-5c0-7%205-9%2011-9%200%207-4%2011-11%209%22%2F%3E%3C%2Fsvg%3E);
+}
+body .callout:is([data-callout=claim], [data-callout=clm], [data-callout=conjecture], [data-callout=cnj]) {
+  --phb-accent: var(--phb-claim);
+  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%2027V5m0%201c8-5%2010%205%2018%200v13c-8%205-10-5-18%200%22%2F%3E%3C%2Fsvg%3E);
+}
+body .callout:is([data-callout=example], [data-callout=exm], [data-callout=exercise], [data-callout=exr], [data-callout=ex], [data-callout=exa]) {
+  --phb-accent: var(--phb-example);
+  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%205h16M12%205v10L5%2026q-1%202%202%202h18q3%200%202-2l-7-11V5M10%2020h12%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2224%22%20r%3D%221%22%2F%3E%3C%2Fsvg%3E);
+}
+body .callout:is([data-callout=solution], [data-callout=sol]) {
+  --phb-accent: var(--phb-proof);
+  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%2016l6%206L26%208M6%206h13M6%206v21h21V16%22%2F%3E%3C%2Fsvg%3E);
+}
+body .callout.an-custom-environment,
+body .callout[data-callout]:is([data-callout=def], [data-callout=assumption], [data-callout=asm], [data-callout=definition], [data-callout=thm], [data-callout=axiom], [data-callout=axm], [data-callout=hypothesis], [data-callout=hyp], [data-callout=theorem], [data-callout=lem], [data-callout=lemma], [data-callout=prp], [data-callout=prop], [data-callout=proposition], [data-callout=cor], [data-callout=corollary], [data-callout=claim], [data-callout=clm], [data-callout=conjecture], [data-callout=cnj], [data-callout=example], [data-callout=exm], [data-callout=exercise], [data-callout=exr], [data-callout=ex], [data-callout=exa], [data-callout=solution], [data-callout=sol], [data-callout=proof], [data-callout=pf], [data-callout=remark], [data-callout=rem], [data-callout=rmk]) {
+  --phb-ink: color-mix(in srgb, var(--phb-accent) 36%, var(--phb-text));
+  --callout-blend-mode: normal;
+  --an-box-margin: 1.8em 0 1.25em;
+  --an-box-padding: 0 1em .8em;
+  --an-box-border: var(--phb-border-width) solid var(--phb-accent);
+  --an-box-radius: var(--phb-radius);
+  --an-box-background: color-mix(in srgb, var(--phb-accent) var(--phb-tint), var(--phb-surface));
+  --an-title-margin: -.85em 0 .3em .25em;
+  --an-title-padding: .25em .75em;
+  --an-title-radius: 4px;
+  --an-title-background: var(--phb-accent);
+  --an-title-color: var(--phb-badge-ink);
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  overflow: visible !important;
+  margin: var(--an-box-margin) !important;
+  padding: var(--an-box-padding) !important;
+  border: var(--an-box-border) !important;
+  border-radius: var(--an-box-radius) !important;
+  background: var(--an-box-background) !important;
+  color: var(--phb-ink) !important;
+  box-shadow: none;
+  transform: none;
+  filter: none;
+  backdrop-filter: none;
+  mix-blend-mode: normal;
+  isolation: isolate;
+  text-indent: 0;
+  transition: none !important;
+  &:where(body.phb-neutral-body *) {
+    --phb-ink: var(--phb-text);
+  }
+  &:hover {
+    transform: none;
+    box-shadow: none;
+    z-index: auto;
+  }
+  &::before {
+    content: none;
+    display: none;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    right: 10px !important;
+    bottom: 8px !important;
+    left: auto;
+    top: auto;
+    width: var(--an-motif-size, 27px);
+    height: var(--an-motif-size, 27px);
+    display: block;
+    display: var(--an-motif-display, block);
+    background: var(--an-motif-color, var(--phb-accent));
+    mask: var(--phb-symbol, var(--an-original-symbol)) center / contain no-repeat;
+    opacity: var(--an-motif-opacity, .33) !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+    pointer-events: none;
+    z-index: 0;
+  }
+  &:where(body.phb-no-motif *)::after,
+  &.is-collapsed::after {
+    display: none;
+  }
+  & > .callout-title {
+    position: relative;
+    inset: auto;
+    display: flex !important;
+    align-items: center;
+    width: fit-content;
+    max-width: calc(100% - 1em);
+    box-sizing: border-box;
+    margin: var(--an-title-margin) !important;
+    padding: var(--an-title-padding) !important;
+    border: 0 !important;
+    border-radius: var(--an-title-radius) !important;
+    background: var(--an-title-background) !important;
+    color: var(--an-title-color) !important;
+    font: 650 .94em/1.45 var(--phb-font);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-shadow: none;
+    box-shadow: 0 2px 4px rgb(0 0 0 / .12);
+    z-index: 2;
+    & > .callout-icon {
+      display: none !important;
+    }
+    & > .callout-title-inner {
+      color: inherit;
+      font: inherit;
+      min-width: 0;
+      white-space: normal;
+    }
+    & > .callout-fold {
+      display: flex;
+      color: inherit;
+      flex: 0 0 auto;
+      margin-inline-start: .5em;
+    }
+    & :is(strong, em, a) {
+      color: inherit;
+      background: none;
+    }
+  }
+  & > .callout-content {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+    box-shadow: none;
+    padding: .2em 0 1.1em;
+    color: var(--phb-ink);
+    line-height: 1.7;
+    overflow: visible;
+    text-indent: 0;
+    & :is(p, li, strong, em, b, i) {
+      color: inherit;
+      text-indent: 0;
+      line-height: inherit;
+    }
+    & > :first-child {
+      margin-top: .3em;
+    }
+    & > :last-child {
+      margin-bottom: 0;
+    }
+    & blockquote:not(.callout) {
+      padding: .3em .8em;
+      margin: .8em 0;
+      border: 0;
+      border-left: 2px solid var(--phb-accent);
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      transform: none;
+      &::before {
+        content: none;
+      }
+    }
+  }
+  & :is(.math, mjx-container) {
+    color: inherit;
+  }
+  &.is-collapsed {
+    --an-box-padding: 0 1em .2em;
+  }
+  &.is-collapsed > .callout-content {
+    display: none;
+  }
+  &:is([data-callout=proof], [data-callout=pf], [data-callout=remark], [data-callout=rem], [data-callout=rmk], [data-an-style=remark]) {
+    --phb-accent: var(--phb-text);
+    --phb-ink: var(--phb-text);
+    display: flow-root;
+    --an-box-margin: 1em 0;
+    --an-box-padding: 0;
+    --an-box-border: 0;
+    --an-box-radius: 0;
+    --an-box-background: transparent;
+    --an-title-margin: 0 .6em 0 0;
+    --an-title-padding: 0;
+    --an-title-radius: 0;
+    --an-title-background: transparent;
+    --an-title-color: var(--phb-text);
+    &::after {
+      content: none;
+      display: none;
+    }
+    & > .callout-title {
+      float: left;
+      max-width: 100%;
+      font: 600 1em/1.7 var(--phb-font);
+      box-shadow: none;
+    }
+    & > .callout-content {
+      padding: 0;
+      & > :first-child {
+        margin-top: 0;
+      }
+    }
+    &:has(> .callout-content > :first-child:not(p)) > .callout-title {
+      float: none;
+      --an-title-margin: 0 0 .35em;
+    }
+    &.is-collapsed > .callout-title {
+      float: none;
+    }
+  }
+  &:is([data-callout=proof], [data-callout=pf]) {
+    & > .callout-title {
+      font-style: italic;
+    }
+    &.an-proof-own-line > .callout-title {
+      float: none;
+      --an-title-margin: 0 0 .35em;
+    }
+    &.an-proof-reference > .callout-title .phb-title-name:not(:empty)::before {
+      content: " ";
+    }
+    & > .callout-content > p:last-child:not(.an-kp-qed)::after {
+      content: "\25a1";
+      float: right;
+      margin-inline-start: .75em;
+      font-style: normal;
+      font-weight: 400;
+      color: var(--phb-text);
+    }
+    & > .callout-content:not(:has(> p:last-child))::after {
+      content: "\25a1";
+      display: block;
+      clear: both;
+      text-align: end;
+      font-style: normal;
+      font-weight: 400;
+      color: var(--phb-text);
+      break-before: avoid;
+    }
+  }
+  &:is([data-callout=remark], [data-callout=rem], [data-callout=rmk]) {
+    --an-title-color: var(--an-remark-color);
+  }
+  @media print {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    break-inside: auto;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    & > .callout-title {
+      break-after: avoid;
+    }
+    & > .callout-content > :first-child {
+      break-before: avoid;
+    }
+    &[data-phb-keep=true] {
+      break-inside: avoid;
+    }
+    & :is(.math-block, mjx-container[display=true], tr, img) {
+      break-inside: avoid;
+    }
+  }
+}
+.phb-type-label {
+  font-weight: 700;
+}
+.phb-title-name:not(:empty)::before {
+  content: " \b7  ";
+  opacity: .7;
+}
+body .phb-toc {
+  --phb-toc-accent: var(--phb-thm);
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  margin: 2.3em 0 1.8em;
+  padding: 1.4em 1.35em 1em;
+  border: 0;
+  border-top: 1.5px solid var(--phb-toc-accent);
+  border-bottom: 1.5px solid var(--phb-toc-accent);
+  background: color-mix(in srgb, var(--phb-toc-accent) 5%, var(--phb-surface));
+  color: var(--phb-toc-accent);
+  text-indent: 0;
+}
+body .phb-toc-title {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  padding: .3em 1.2em;
+  border-radius: 4px;
+  background: var(--phb-toc-accent);
+  color: var(--phb-badge-ink);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .12em;
+  box-shadow: 0 2px 4px rgb(0 0 0 / .12);
+}
+body .phb-toc-row {
+  display: flex;
+  align-items: baseline;
+  gap: .7em;
+  padding-block: .27em;
+  padding-inline-start: calc(var(--phb-depth, 0) * 1.35em);
+  line-height: 1.55;
+  break-inside: avoid;
+}
+body .phb-toc-row::before {
+  content: "";
+  width: .36em;
+  height: .36em;
+  border: 1px solid currentColor;
+  flex: 0 0 auto;
+}
+body .phb-toc-row[data-level="2"]::before,
+body .phb-toc-row[data-level="3"]::before {
+  width: .2em;
+  height: .2em;
+  border-radius: 50%;
+}
+body .phb-toc a {
+  color: inherit;
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+}
+body .phb-toc a::before,
+body .phb-toc a::after {
+  content: none;
+}
+body .phb-toc a:hover {
+  text-decoration: underline;
+}
+body .phb-toc-leader {
+  flex: 1 1 auto;
+  min-width: 1em;
+  border-bottom: 1px dotted currentColor;
+  opacity: .35;
+}
+body .phb-toc-page {
+  flex: 0 0 3.5ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+body:not(.phb-export) .phb-toc-page,
+body:not(.phb-export) .phb-toc-leader {
+  display: none;
+}
+body .phb-anchor {
+  display: block;
+  height: 0;
+  margin: 0;
+  padding: 0;
+}
+body a.an-ref,
+body .markdown-preview-view a.an-ref {
+  color: var(--phb-thm,var(--text-accent,#247651));
+  white-space: normal;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+body a.an-ref::before,
+body a.an-ref::after {
+  content: none;
+  display: none;
+}
+body a.an-eqref {
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+body a.an-eqref:hover,
+body a.an-eqref:focus-visible {
+  color: var(--text-accent);
+  text-decoration: underline;
+}
+body .an-live-toc .phb-toc-row {
+  gap: .65em;
+}
+body.an-active .callout[data-callout]:is([data-callout=definition], [data-callout=def]) {
+  --phb-accent: var(--an-color-def, var(--phb-def));
+  --an-title-color: var(--an-ink-def, var(--phb-badge-ink));
+  --phb-symbol: var(--an-symbol-def, var(--an-original-symbol));
+  --an-motif-color: var(--an-motif-color-def, var(--phb-accent));
+  --an-motif-display: var(--an-motif-display-def, block);
+}
+body.an-active .callout[data-callout]:is([data-callout=theorem], [data-callout=thm]) {
+  --phb-accent: var(--an-color-thm, var(--phb-thm));
+  --an-title-color: var(--an-ink-thm, var(--phb-badge-ink));
+  --phb-symbol: var(--an-symbol-thm, var(--an-original-symbol));
+  --an-motif-color: var(--an-motif-color-thm, var(--phb-accent));
+  --an-motif-display: var(--an-motif-display-thm, block);
+}
+body.an-active .callout[data-callout]:is([data-callout=lemma], [data-callout=lem]) {
+  --phb-accent: var(--an-color-lem, var(--phb-lem));
+  --an-title-color: var(--an-ink-lem, var(--phb-badge-ink));
+  --phb-symbol: var(--an-symbol-lem, var(--an-original-symbol));
+  --an-motif-color: var(--an-motif-color-lem, var(--phb-accent));
+  --an-motif-display: var(--an-motif-display-lem, block);
+}
+body.an-active .callout[data-callout]:is([data-callout=proposition], [data-callout=prop], [data-callout=prp]) {
+  --phb-accent: var(--an-color-prop, var(--phb-prop));
+  --an-title-color: var(--an-ink-prop, var(--phb-badge-ink));
+  --phb-symbol: var(--an-symbol-prop, var(--an-original-symbol));
+  --an-motif-color: var(--an-motif-color-prop, var(--phb-accent));
+  --an-motif-display: var(--an-motif-display-prop, block);
+}
+body.an-active .callout[data-callout]:is([data-callout=corollary], [data-callout=cor]) {
+  --phb-accent: var(--an-color-cor, var(--phb-cor));
+  --an-title-color: var(--an-ink-cor, var(--phb-badge-ink));
+  --phb-symbol: var(--an-symbol-cor, var(--an-original-symbol));
+  --an-motif-color: var(--an-motif-color-cor, var(--phb-accent));
+  --an-motif-display: var(--an-motif-display-cor, block);
+}
+body.an-active .callout[data-callout]:is([data-callout=claim], [data-callout=clm]) {
+  --phb-accent: var(--an-color-claim, var(--phb-claim));
+  --an-title-color: var(--an-ink-claim, var(--phb-badge-ink));
+  --phb-symbol: var(--an-symbol-claim, var(--an-original-symbol));
+  --an-motif-color: var(--an-motif-color-claim, var(--phb-accent));
+  --an-motif-display: var(--an-motif-display-claim, block);
+}
+body.an-active .callout[data-callout]:is([data-callout=example], [data-callout=ex], [data-callout=exa], [data-callout=exm]) {
+  --phb-accent: var(--an-color-example, var(--phb-example));
+  --an-title-color: var(--an-ink-example, var(--phb-badge-ink));
+  --phb-symbol: var(--an-symbol-example, var(--an-original-symbol));
+  --an-motif-color: var(--an-motif-color-example, var(--phb-accent));
+  --an-motif-display: var(--an-motif-display-example, block);
+}
+body.an-active .callout[data-callout]:is([data-callout=proof], [data-callout=pf]) {
+  --an-title-color: var(--an-color-proof, var(--phb-text));
+}
+body.an-active .callout[data-callout]:is([data-callout=remark], [data-callout=rem], [data-callout=rmk]) {
+  --an-title-color: var(--an-color-remark, var(--an-remark-color));
+}
+body.an-active .callout[data-callout]:is([data-callout=axiom], [data-callout=axm]) {
+  --phb-accent: var(--an-color-axiom, var(--phb-thm));
+  --an-title-color: var(--an-ink-axiom, var(--phb-badge-ink));
+  --phb-symbol: var(--an-symbol-axiom, var(--an-original-symbol));
+  --an-motif-color: var(--an-motif-color-axiom, var(--phb-accent));
+  --an-motif-display: var(--an-motif-display-axiom, block);
+}
+body.an-active .callout[data-callout]:is([data-callout=assumption], [data-callout=asm]) {
+  --phb-accent: var(--an-color-assumption, var(--phb-def));
+  --an-title-color: var(--an-ink-assumption, var(--phb-badge-ink));
+  --phb-symbol: var(--an-symbol-assumption, var(--an-original-symbol));
+  --an-motif-color: var(--an-motif-color-assumption, var(--phb-accent));
+  --an-motif-display: var(--an-motif-display-assumption, block);
+}
+body.an-active .callout[data-callout]:is([data-callout=exercise], [data-callout=exr]) {
+  --phb-accent: var(--an-color-exercise, var(--phb-example));
+  --an-title-color: var(--an-ink-exercise, var(--phb-badge-ink));
+  --phb-symbol: var(--an-symbol-exercise, var(--an-original-symbol));
+  --an-motif-color: var(--an-motif-color-exercise, var(--phb-accent));
+  --an-motif-display: var(--an-motif-display-exercise, block);
+}
+body.an-active .callout[data-callout]:is([data-callout=conjecture], [data-callout=cnj]) {
+  --phb-accent: var(--an-color-conjecture, var(--phb-claim));
+  --an-title-color: var(--an-ink-conjecture, var(--phb-badge-ink));
+  --phb-symbol: var(--an-symbol-conjecture, var(--an-original-symbol));
+  --an-motif-color: var(--an-motif-color-conjecture, var(--phb-accent));
+  --an-motif-display: var(--an-motif-display-conjecture, block);
+}
+body.an-active .callout[data-callout]:is([data-callout=hypothesis], [data-callout=hyp]) {
+  --phb-accent: var(--an-color-hypothesis, var(--phb-thm));
+  --an-title-color: var(--an-ink-hypothesis, var(--phb-badge-ink));
+  --phb-symbol: var(--an-symbol-hypothesis, var(--an-original-symbol));
+  --an-motif-color: var(--an-motif-color-hypothesis, var(--phb-accent));
+  --an-motif-display: var(--an-motif-display-hypothesis, block);
+}
+body.an-active .callout[data-callout]:is([data-callout=solution], [data-callout=sol]) {
+  --phb-accent: var(--an-color-solution, var(--phb-proof));
+  --an-title-color: var(--an-ink-solution, var(--phb-badge-ink));
+  --phb-symbol: var(--an-symbol-solution, var(--an-original-symbol));
+  --an-motif-color: var(--an-motif-color-solution, var(--phb-accent));
+  --an-motif-display: var(--an-motif-display-solution, block);
+}
+body .callout.an-custom-environment {
+  --an-custom-fallback: var(--an-color-thm, var(--phb-thm));
+  --phb-motif-color: var(--an-custom-palette-motif-color, var(--phb-accent));
+  --phb-accent: var(--an-custom-palette-color, var(--an-custom-color-light, var(--an-custom-fallback)));
+  --phb-badge-ink: var(--an-custom-palette-ink, var(--an-custom-ink-light, var(--an-custom-default-ink, #fff)));
+  --phb-symbol: var(--an-custom-palette-symbol, none);
+  --an-motif-display: var(--an-custom-palette-motif-display, none);
+}
+body .callout.an-custom-environment[data-an-style=def] {
+  --an-custom-fallback: var(--an-color-def, var(--phb-def));
+}
+body .callout.an-custom-environment[data-an-style=lem] {
+  --an-custom-fallback: var(--an-color-lem, var(--phb-lem));
+}
+body .callout.an-custom-environment[data-an-style=prop] {
+  --an-custom-fallback: var(--an-color-prop, var(--phb-prop));
+}
+body .callout.an-custom-environment[data-an-style=cor] {
+  --an-custom-fallback: var(--an-color-cor, var(--phb-cor));
+}
+body .callout.an-custom-environment[data-an-style=claim] {
+  --an-custom-fallback: var(--an-color-claim, var(--phb-claim));
+}
+body .callout.an-custom-environment[data-an-style=example] {
+  --an-custom-fallback: var(--an-color-example, var(--phb-example));
+}
+body .callout.an-custom-environment[data-an-style=remark] {
+  --an-custom-fallback: var(--phb-remark, var(--phb-def));
+}
+body.theme-dark .callout.an-custom-environment {
+  --an-custom-default-ink: #18181b;
+  --phb-accent: var(--an-custom-palette-color, var(--an-custom-color-dark, var(--an-custom-fallback)));
+  --phb-badge-ink: var(--an-custom-palette-ink, var(--an-custom-ink-dark, var(--an-custom-default-ink, #fff)));
+}
+body .callout.an-custom-environment[data-an-style=remark] > .callout-title {
+  color: var(--an-custom-palette-color, var(--an-custom-color-light, var(--an-color-remark, var(--an-remark-color)))) !important;
+}
+body.theme-dark .callout.an-custom-environment[data-an-style=remark] > .callout-title {
+  color: var(--an-custom-palette-color, var(--an-custom-color-dark, var(--an-color-remark, var(--an-remark-color)))) !important;
+}
+
+body {
+  --an-layout-caption-size: .9em;
+  --an-layout-caption-gap: .55em;
+  --an-layout-image-gap: 1.25em;
+  --an-layout-subfigure-min: 12rem;
+  --an-layout-rule: var(--text-normal, #26352c);
+  --an-layout-rule-heavy: 1.6px;
+  --an-layout-rule-light: 1px;
+}
+body :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) table:not(.academic-keep-table-style table) {
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  border-radius: 0;
+  border: 0 !important;
+  border-top: var(--an-layout-rule-heavy) solid var(--an-layout-rule) !important;
+  border-bottom: var(--an-layout-rule-heavy) solid var(--an-layout-rule) !important;
+  background: transparent !important;
+  box-shadow: none;
+  width: auto;
+  min-width: min(100%, 22rem);
+  max-width: 100%;
+  margin: 1.25em auto;
+  font-variant-numeric: tabular-nums;
+}
+body :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) table:not(.academic-keep-table-style table) :is(th, td, tr, thead, tbody, tfoot) {
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none;
+}
+body :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) table:not(.academic-keep-table-style table) thead {
+  border-bottom: var(--an-layout-rule-light) solid var(--an-layout-rule) !important;
+}
+body :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) table:not(.academic-keep-table-style table) :is(th, td) {
+  padding: .5em .85em;
+  line-height: 1.5;
+  color: var(--text-normal, inherit) !important;
+  text-indent: 0;
+  overflow-wrap: anywhere;
+}
+body :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) table:not(.academic-keep-table-style table) th {
+  font-weight: 650;
+}
+body :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) table:not(.academic-keep-table-style table) :is(th, td):hover {
+  box-shadow: none !important;
+  background: transparent !important;
+}
+body :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig], [data-callout=table], [data-callout=tbl]) {
+  --callout-blend-mode: normal;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: visible !important;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 1.5em 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none;
+  color: var(--text-normal, inherit);
+  transform: none;
+  filter: none;
+  isolation: auto;
+  mix-blend-mode: normal;
+  box-sizing: border-box;
+}
+body :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig], [data-callout=table], [data-callout=tbl])::before,
+body :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig], [data-callout=table], [data-callout=tbl])::after {
+  content: none;
+  display: none;
+}
+body :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig], [data-callout=table], [data-callout=tbl]) > .callout-title {
+  position: static;
+  inset: auto;
+  display: var(--an-caption-display, flex) !important;
+  align-items: baseline;
+  justify-content: center;
+  order: 2;
+  width: auto;
+  max-width: 100%;
+  margin: var(--an-layout-caption-gap) 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none;
+  color: var(--text-normal, inherit) !important;
+  text-align: center;
+  font: inherit;
+  font-size: var(--an-layout-caption-size);
+  line-height: 1.55;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  transform: none;
+  text-shadow: none;
+}
+body :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig], [data-callout=table], [data-callout=tbl]) > .callout-title > .callout-icon {
+  display: none !important;
+}
+body :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig], [data-callout=table], [data-callout=tbl]) > .callout-title > .callout-title-inner {
+  display: block;
+  color: inherit;
+  font: inherit;
+  white-space: normal;
+  text-indent: 0;
+  padding: 0;
+}
+body :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig], [data-callout=table], [data-callout=tbl]) > .callout-content {
+  order: 1;
+  position: static;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-normal, inherit);
+  overflow: visible;
+  min-width: 0;
+  text-align: center;
+}
+body .an-caption-label {
+  font-weight: 650;
+}
+body .an-caption-label:not(:empty) + .an-caption-text:not(:empty)::before {
+  content: "\2002";
+}
+body .an-caption-text {
+  font-weight: 400;
+}
+body .callout.an-captionless:not(.is-collapsible) > .callout-title,
+body.phb-export .callout.an-captionless > .callout-title {
+  --an-caption-display: none;
+}
+body :is(.an-media, [data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig], [data-callout=table], [data-callout=tbl]) > .callout-content > p {
+  margin: .35em 0;
+  text-indent: 0;
+  text-align: center !important;
+}
+body .an-media .image-embed,
+body .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig]) .image-embed {
+  display: inline-block !important;
+  margin: 0 auto !important;
+  padding: 0;
+  min-width: 0;
+  max-width: 100%;
+  float: none !important;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  vertical-align: top;
+}
+body .an-media img,
+body .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig]) img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto !important;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: contain;
+}
+body :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) .callout:is([data-callout=table], [data-callout=tbl]) > .callout-title {
+  order: 0;
+  margin: 0 0 var(--an-layout-caption-gap) !important;
+}
+body .callout:is([data-callout=table], [data-callout=tbl]) table {
+  margin: 0 auto !important;
+}
+body :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) .callout:is([data-callout=figure], [data-callout=fig]) > .callout-content.an-figure-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--an-layout-image-gap);
+}
+body .an-figure-grid > :not(.an-subfigure-cell) {
+  flex: 0 0 100%;
+}
+body .an-figure-grid > .an-subfigure-cell {
+  flex: 1 1 calc(50% - var(--an-layout-image-gap));
+  min-width: min(100%, var(--an-layout-subfigure-min));
+  max-width: 100%;
+  margin: 0;
+}
+body :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) .an-figure-grid .callout:is([data-callout=subfigure], [data-callout=subfig]) {
+  margin: 0 !important;
+}
+body .an-figure-grid > .an-empty-anchor {
+  display: none;
+}
+body .callout:is([data-callout=figure], [data-callout=fig]) {
+  container: an-figure / inline-size;
+}
+body .callout:is(.an-columns-1, .an-columns-2, .an-columns-3, .an-columns-4) > .an-figure-grid {
+  --an-columns: 1;
+}
+body .callout:is(.an-columns-1, .an-columns-2, .an-columns-3, .an-columns-4) > .an-figure-grid > .an-subfigure-cell {
+  flex: 0 0 calc((100% - (var(--an-columns) - 1) * var(--an-layout-image-gap)) / var(--an-columns));
+  min-width: 0;
+}
+@container an-figure (min-width: 26rem) {
+  body .callout:is(.an-columns-2, .an-columns-3, .an-columns-4) > .an-figure-grid {
+    --an-columns: 2;
+  }
+}
+@container an-figure (min-width: 39rem) {
+  body .callout.an-columns-3 > .an-figure-grid {
+    --an-columns: 3;
+  }
+}
+@container an-figure (min-width: 52rem) {
+  body .callout.an-columns-4 > .an-figure-grid {
+    --an-columns: 4;
+  }
+}
+body .callout.an-uniform-height > .an-figure-grid .callout:is([data-callout=subfigure], [data-callout=subfig]) .image-embed {
+  width: 100% !important;
+  max-width: 100%;
+}
+body .callout.an-uniform-height > .an-figure-grid .callout:is([data-callout=subfigure], [data-callout=subfig]) img {
+  width: auto !important;
+  height: min(var(--an-subfigure-height), calc((100cqw - (var(--an-columns) - 1) * var(--an-layout-image-gap)) / var(--an-columns) / var(--an-max-image-ratio, 1))) !important;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+}
+body :is(.markdown-preview-view, .markdown-source-view, .phb-chapter).academic-indent p {
+  text-indent: 2em;
+}
+body .academic-indent :is(.callout, blockquote, li, td, th, figcaption, .phb-toc) p {
+  text-indent: 0;
+}
+body :is(.markdown-preview-view, .markdown-source-view, .phb-chapter).academic-serif {
+  font-family:
+    "Latin Modern Roman",
+    "Times New Roman",
+    "Noto Serif CJK SC",
+    "Source Han Serif SC",
+    "Songti SC",
+    "SimSun",
+    serif;
+}
+@media print {
+  body .an-media {
+    break-inside: avoid;
+  }
+  body .an-media > .callout-title {
+    break-before: avoid;
+    break-after: auto;
+  }
+  body .an-table {
+    display: block !important;
+    break-inside: auto;
+  }
+  body .an-table > .callout-title {
+    break-before: auto;
+    break-after: avoid;
+  }
+  body .callout.an-media img {
+    max-height: 155mm;
+  }
+  body .an-figure-grid {
+    --an-layout-image-gap: 4mm;
+    gap: var(--an-layout-image-gap);
+  }
+  body .an-figure-grid > .an-subfigure-cell {
+    min-width: 0;
+    flex-basis: calc(50% - 4mm);
+  }
+  body :is(.markdown-preview-view, .markdown-rendered) table {
+    break-inside: auto;
+  }
+  body :is(.markdown-preview-view, .markdown-rendered) thead {
+    display: table-header-group;
+  }
+  body :is(.markdown-preview-view, .markdown-rendered) tr {
+    break-inside: avoid;
+  }
+  body :is(.markdown-preview-view, .markdown-rendered) :is(table, .an-media) {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+body .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig]) > .callout-content:not(.an-figure-grid),
+body .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig]) > .callout-content > p {
+  text-align: center !important;
+  text-align-last: center !important;
+  text-indent: 0 !important;
+}
+body .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig]) .image-embed {
+  justify-content: center;
+  text-align: center;
+}
+body .callout:is([data-callout=figure], [data-callout=fig], [data-callout=\56fe], [data-callout=subfigure], [data-callout=subfig], [data-callout=\5b50\56fe]) > .callout-content :is(.cm-line, .cm-embed-block):has(.image-embed) {
+  text-align: center !important;
+  text-align-last: center !important;
+  text-indent: 0 !important;
+  padding-inline: 0 !important;
+}
+body .markdown-source-view.mod-cm6 .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig]) > .callout-content {
+  text-align: center !important;
+}
+body .markdown-source-view.mod-cm6 .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig]) .cm-content > .image-embed {
+  display: flex !important;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto !important;
+  justify-content: center;
+}
+body .markdown-source-view.mod-cm6 .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig]) .image-wrapper {
+  position: relative;
+  max-width: 100%;
+  margin-inline: auto !important;
+}
+
+.an-progress,
+.an-diagnostics {
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 55vh;
+  font: 12px/1.6 var(--font-monospace,monospace);
+  padding: 1em;
+  background: var(--background-secondary);
+}
+.an-book-title,
+.an-book-search {
+  width: 100%;
+  margin: .4em 0;
+}
+.an-book-files {
+  max-height: 32vh;
+  overflow: auto;
+  border: 1px solid var(--background-modifier-border);
+  padding: .5em;
+}
+.an-file-choice {
+  display: flex;
+  align-items: center;
+  gap: .7em;
+  padding: .35em;
+  cursor: pointer;
+}
+.an-book-order {
+  max-height: 24vh;
+  overflow: auto;
+}
+.an-order-row {
+  display: flex;
+  align-items: center;
+  gap: .35em;
+  margin: .4em 0;
+}
+.an-order-row > span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.an-order-row > button {
+  flex-shrink: 0;
+}
+.an-suggest-title {
+  display: flex;
+  align-items: center;
+  gap: .2em;
+}
+.an-suggest-detail {
+  color: var(--text-muted);
+  font-size: .85em;
+}
+.an-suggest-icon {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-end: .35em;
+  color: var(--text-muted);
+}
+.an-suggest-icon svg {
+  width: 1em;
+  height: 1em;
+}
+.an-suggest-badge {
+  margin-inline-start: .45em;
+  padding: 0 .35em;
+  border-radius: 3px;
+  font-size: .72em;
+  line-height: 1.5;
+  color: var(--text-on-accent);
+  background: var(--interactive-accent);
+}
+.an-suggest-nav .an-suggest-title {
+  font-weight: 600;
+}
+.an-suggest-current .an-suggest-title {
+  color: var(--text-accent);
+}
+.an-reference-navigation {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  padding: .5em 1em;
+  flex-wrap: wrap;
+}
+.an-reference-navigation span {
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.an-motif-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.an-motif-gallery button {
+  height: auto;
+  min-height: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--background-modifier-border);
+}
+.an-motif-gallery button[aria-pressed=true] {
+  border-color: var(--interactive-accent);
+  background: var(--background-modifier-hover);
+}
+.an-motif-sample {
+  display: block;
+  width: 40px;
+  height: 40px;
+  background: currentColor;
+  mask: var(--an-preview-mask) center/contain no-repeat;
+}
+.an-appearance-preview {
+  padding: 8px 0;
+}
+.phb-export-stage {
+  position: fixed !important;
+  left: -15000px !important;
+  top: 0 !important;
+  width: 174mm !important;
+  max-width: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.an-custom-appearance-row {
+  display: block;
+}
+.an-custom-appearance-row > .setting-item-info,
+.an-custom-appearance-row > .setting-item-control {
+  display: none;
+}
+.an-environment-example {
+  white-space: pre-wrap;
+  font-family: var(--font-monospace);
+}
+.an-settings-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.an-settings-tabs button {
+  flex: 1 1 auto;
+}
+.an-settings-tabs button[aria-selected=true] {
+  color: var(--text-on-accent);
+  background: var(--interactive-accent);
+}
+.an-settings-details {
+  margin: 12px 0;
+  border-top: 1px solid var(--background-modifier-border);
+}
+.an-settings-details > summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-weight: 600;
+}
+.an-palette-overview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 20px;
+}
+.an-palette-swatch {
+  border-inline-start: 5px solid var(--an-swatch-color);
+  border-radius: 4px;
+  padding: 6px 10px;
+  color: var(--text-normal);
+  background: color-mix(in srgb, var(--an-swatch-color) 10%, var(--background-primary));
+}
+.an-palette-status {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+.an-overall-palette {
+  margin-bottom: 22px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.an-settings-intro {
+  margin: 6px 0 14px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  line-height: 1.6;
+}
+.an-settings-panel > .an-environment-settings > p {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+.an-settings-tabs {
+  padding: 4px;
+  gap: 4px;
+  background: var(--background-secondary);
+  border-radius: var(--radius-m, 8px);
+}
+.an-settings-tabs button {
+  box-shadow: none;
+  border: 0;
+  background: transparent;
+  min-height: 36px;
+}
+.an-settings-panel {
+  padding-top: 4px;
+}
+.an-palette-management {
+  margin-bottom: 8px;
+}
+.an-appearance-preview {
+  margin: 14px 0;
+  padding: 18px 14px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m, 8px);
+  background: var(--background-primary);
+}
+.an-appearance-preview .callout {
+  --phb-text: var(--text-normal);
+  margin: 12px 0 !important;
+}
+.an-settings-panel .an-custom-appearance-row > .an-appearance-settings > .setting-item:first-child {
+  margin-top: 22px;
+}
+@media (max-width: 560px) {
+  .an-settings-tabs button {
+    flex-basis: calc(50% - 4px);
+    min-width: 0;
+    white-space: normal;
+    min-height: 46px;
+    padding: 8px 10px;
+  }
+  .an-motif-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .an-palette-swatch {
+    padding: 4px 7px;
+    font-size: var(--font-ui-small);
+  }
+}
+.an-profile-input {
+  width: 100%;
+  min-height: 12em;
+  font-family: var(--font-monospace);
+  resize: vertical;
+}
+.an-tool-results {
+  max-height: 50vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.an-index-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75em;
+  padding: 0.75em;
+  margin-block: 0.75em;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+.an-reference-popover {
+  position: fixed;
+  z-index: var(--layer-popover, 1000);
+  width: min(440px, calc(100vw - 24px));
+  max-height: min(520px, 70vh);
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m, 8px);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  box-shadow: var(--shadow-l);
+}
+.an-reference-preview h3 {
+  margin: 0 0 8px;
+}
+.an-reference-preview .an-reference-callout.callout {
+  margin: 8px 0 12px !important;
+  padding: 0 1em .8em !important;
+}
+.an-reference-preview .an-reference-callout > .callout-title {
+  margin: -.75em 0 .45em .25em !important;
+}
+.an-reference-preview .an-reference-callout > .callout-content.an-reference-excerpt {
+  max-height: 32vh;
+  overflow: auto !important;
+  white-space: pre-wrap;
+  margin-block: 0;
+}
+.an-reference-location {
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.an-reference-excerpt {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 32vh;
+  overflow: auto;
+  margin-block: 12px;
+}
+.an-reference-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 12px;
+}
+.an-reference-incoming {
+  display: block;
+  margin-block: 6px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  height: auto;
+  text-align: start;
+}
+.an-refactor-results {
+  max-height: 50vh;
+  overflow: auto;
+}
+.an-refactor-results pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.an-diagram-modal {
+  width: min(850px, 96vw);
+}
+.an-diagram-toolbar,
+.an-diagram-fields,
+.an-diagram-arrow-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+.an-diagram-editor label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.an-diagram-editor input[type=text] {
+  min-width: 140px;
+  max-width: 100%;
+}
+.an-diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 420px;
+  margin: 16px auto;
+}
+.an-diagram-grid[data-grid="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.an-diagram-grid button {
+  min-height: 48px;
+  height: auto;
+  overflow-wrap: anywhere;
+}
+.an-diagram-grid button[aria-pressed=true] {
+  background: var(--background-modifier-hover);
+}
+.an-diagram-grid button:is(.is-selected, .is-start) {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+.an-diagram-arrow-list button[aria-pressed=true] {
+  border-color: var(--interactive-accent);
+}
+.an-diagram-figure {
+  display: block;
+  width: 100%;
+  margin: 1em auto;
+  text-align: center;
+  break-inside: avoid;
+}
+.an-diagram-svg {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+  margin: auto;
+  color: var(--text-normal,currentColor);
+}
+.an-diagram-math-stage {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  font-size: 20px;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.an-diagram-math-stage mjx-container {
+  font-size: 20px;
+}
+.an-diagram-interactive-arrow {
+  cursor: pointer;
+}
+.an-diagram-interactive-arrow.is-selected {
+  color: var(--interactive-accent);
+}
+.an-diagram-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+.an-diagram-caption {
+  display: flex;
+  justify-content: center;
+  font-size: .9em;
+  margin-top: .5em;
+}
+.an-diagram-caption[hidden] {
+  display: none;
+}
+.an-diagram-status {
+  color: var(--text-muted);
+  margin: 8px 0;
+}
+.block-language-tikz svg {
+  max-width: 100%;
+  height: auto;
+}
+@media print {
+  .an-diagram-actions,
+  .an-diagram-edit {
+    display: none;
+  }
+  .an-diagram-block,
+  .an-diagram-figure,
+  .block-language-tikz {
+    break-inside: avoid;
+  }
+}
+
+body.an-active p.an-kp-paragraph,
+body.phb-export p.an-kp-paragraph {
+  text-indent: 0 !important;
+}
+.an-kp-math-end {
+  display: inline-block;
+}
+.an-kp-math-end > :is(.math, .phb-math, mjx-container),
+.an-kp-math-end > :is(.math, .phb-math) > mjx-container {
+  margin-inline-end: 0 !important;
+}
+body.an-active.an-prose-indent .markdown-rendered p,
+body.an-active.an-prose-indent .markdown-rendered .callout > .callout-content p,
+body.phb-export.an-prose-indent .markdown-rendered p {
+  text-indent: 2em;
+}
+body.an-prose-indent :is(li, table, figcaption, .callout-title, .an-diagram-caption, .an-media, .phb-toc, .phb-frontmatter, .an-diagram-block) p {
+  text-indent: 0 !important;
+}
+body.an-prose-indent p:has(> img, > .image-embed, > .math-block) {
+  text-indent: 0 !important;
+}
+.an-kp-native-justify .cm-line.an-prose-line:not(:has(.an-kp-live-break)),
+.an-kp-native-justify .callout:not(.an-media, .an-algorithm, [data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig], [data-callout=table], [data-callout=tbl], [data-callout=algorithm]) > .callout-content > p:not(.an-kp-paragraph) {
+  text-align: justify;
+  text-align-last: start;
+}
+.an-prose-indent-enabled .cm-line.an-prose-start {
+  text-indent: 2em;
+}
+.an-prose-indent-enabled .cm-line.an-prose-line:not(.an-prose-start) {
+  text-indent: 0;
+}
+.an-kp-paragraph > .an-kp-line {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 100%;
+  vertical-align: top;
+  white-space: nowrap;
+  text-align: start;
+  text-indent: 0;
+  font: inherit;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.an-kp-line > .an-kp-space {
+  display: inline-block;
+  height: 0;
+  line-height: 0;
+  font-size: 0;
+  white-space: pre;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.an-active p.an-kp-measure,
+body.phb-export p.an-kp-measure {
+  white-space: nowrap !important;
+}
+.an-kp-live-line {
+  white-space: nowrap;
+}
+.an-kp-live-gap {
+  display: inline-block;
+  white-space: pre;
+  font-size: 0;
+  line-height: 0;
+  height: 0;
+  letter-spacing: 0;
+  word-spacing: 0;
+}
+.an-kp-qed > .an-kp-line:last-child::after {
+  content: "\25a1";
+  float: right;
+  margin-inline-start: .75em;
+  font-style: normal;
+  font-weight: 400;
+  color: inherit;
+}
+.an-kp-qed-probe {
+  font-style: normal;
+  font-weight: 400;
+  margin-inline-start: .75em;
+}
+body.an-active.an-prose-indent .markdown-rendered p.an-prose-continuation,
+body.an-active.an-prose-indent .callout-content p.an-prose-continuation,
+body.phb-export.an-prose-indent p.an-prose-continuation {
+  text-indent: 0 !important;
+}
+
+body.an-active .an-algorithm,
+body.phb-export .an-algorithm,
+body.an-active .callout[data-callout=algorithm] {
+  --an-algorithm-accent: var(--an-color-algorithm, var(--an-color-def, var(--phb-def)));
+  display: block;
+  color: var(--text-normal, #24372e);
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 2px solid var(--an-algorithm-accent) !important;
+  border-bottom: 2px solid var(--an-algorithm-accent) !important;
+  border-radius: 0 !important;
+  box-shadow: none;
+  padding: 0 !important;
+  margin: 1.2em 0 !important;
+  font-family: var(--font-text);
+  font-size: 1em;
+  line-height: 1.6;
+  overflow: visible;
+}
+body.an-active .callout[data-callout=algorithm]::before,
+body.an-active .callout[data-callout=algorithm]::after {
+  content: none;
+  display: none;
+}
+body .an-algorithm > .callout-title,
+body .an-algorithm > .an-algorithm-caption,
+body .an-appearance-preview .callout[data-callout=algorithm] > .callout-title {
+  display: flex !important;
+  background: transparent !important;
+  color: var(--an-algorithm-accent) !important;
+  position: static;
+  float: none;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  box-shadow: none;
+  padding: .35em .5em !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--an-algorithm-accent) !important;
+  margin: 0 !important;
+  font-weight: 400;
+  font-style: normal;
+  border-radius: 0 !important;
+}
+body .an-algorithm > .callout-title > .callout-icon {
+  display: none !important;
+}
+.an-algorithm-label {
+  font-weight: 700;
+}
+body .an-algorithm .an-algorithm-title,
+body .an-algorithm > .callout-title > .callout-title-inner,
+body .an-appearance-preview .callout[data-callout=algorithm] > .callout-title > .callout-title-inner {
+  color: var(--an-algorithm-accent) !important;
+}
+.an-algorithm > .callout-content {
+  padding: 0;
+  margin: 0;
+}
+.an-algorithm-body {
+  padding: .4em .5em;
+}
+.an-algorithm .an-algorithm-line {
+  display: flex;
+  align-items: baseline;
+  margin: .12em 0;
+  padding: 0;
+  gap: .65em;
+  text-align: start;
+  text-indent: 0;
+}
+.an-algorithm-line-number {
+  flex: 0 0 2ch;
+  color: var(--text-muted);
+  font-size: .85em;
+  text-align: end;
+  user-select: none;
+}
+.an-algorithm-line-content {
+  flex: 1;
+  min-width: 0;
+  padding-inline-start: calc(var(--an-algorithm-depth, 0) * 1.2em);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.an-algorithm-keyword {
+  font-weight: 700;
+}
+.an-algorithm-function,
+.an-algorithm-smallcaps {
+  font-variant: small-caps;
+}
+.an-algorithm-comment {
+  color: var(--text-muted);
+  font-style: italic;
+}
+.an-algorithm-math {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+}
+.an-algorithm-math > svg {
+  max-width: 100%;
+  overflow: visible;
+}
+.an-algorithm-error pre {
+  white-space: pre-wrap;
+  color: var(--text-error);
+}
+@media print {
+  body.phb-export .an-algorithm {
+    break-inside: avoid;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  body.phb-export .an-algorithm[data-phb-long=true] {
+    break-inside: auto !important;
+  }
+  body.phb-export .an-algorithm-line {
+    break-inside: avoid;
+  }
+  body.phb-export .an-algorithm > :is(.callout-title, .an-algorithm-caption) {
+    break-after: avoid;
+  }
+}
+.an-algorithm .callout-title-inner[data-an-algorithm-label]::before {
+  content: attr(data-an-algorithm-label) " \b7  ";
+  font-weight: 700;
+}
+body.phb-export .phb-callout-wrap:has(> .an-algorithm) {
+  padding-top: 0;
+}
