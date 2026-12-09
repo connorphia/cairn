@@ -5,8 +5,8 @@
   "baseFontSize": 16,
   "nativeMenus": false,
   "enabledCssSnippets": [
-    "math-callouts",
-    "两栏"
+    "两栏",
+    "math-callouts"
   ],
   "textFontFamily": "Unispace,Trebuchet MS,Symbol,Ebrima",
   "interfaceFontFamily": "Unispace",
