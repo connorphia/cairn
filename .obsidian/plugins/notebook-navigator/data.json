@@ -500,7 +500,8 @@
   "folderColors": {},
   "folderBackgroundColors": {},
   "folderSortOverrides": {
-    "学科/数学/微积分": "filename-asc"
+    "学科/数学/微积分": "filename-asc",
+    "学科/数学/高等代数": "filename-asc"
   },
   "folderTreeSortOverrides": {},
   "folderChildOrder": {},
@@ -509,6 +510,9 @@
       "mode": "compact"
     },
     "学科/数学/概率论": {
+      "mode": "compact"
+    },
+    "学科/数学/高等代数": {
       "mode": "compact"
     }
   },
