@@ -1,6 +1,6 @@
 {
-  "theme": "moonstone",
-  "accentColor": "#545cc4",
+  "theme": "obsidian",
+  "accentColor": "#3da949",
   "cssTheme": "Typomagical",
   "baseFontSize": 16,
   "nativeMenus": false,
