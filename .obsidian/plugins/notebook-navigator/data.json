@@ -71,17 +71,15 @@
     "uiScale": "synced"
   },
   "createNewNotesInNewTab": false,
-  "enableInlineRename": true,
   "autoRevealActiveFile": true,
   "autoRevealShortestPath": true,
   "autoRevealIgnoreRightSidebar": true,
   "autoRevealIgnoreOtherWindows": true,
   "paneTransitionDuration": 150,
+  "multiSelectModifier": "cmdCtrl",
   "enterToOpenFiles": false,
   "shiftEnterOpenContext": "tab",
   "cmdCtrlEnterOpenContext": "split",
-  "multiSelectModifier": "cmdCtrl",
-  "openFilesOnMultiSelect": true,
   "mouseBackForwardAction": "history",
   "startView": "files",
   "showInfoButtons": true,
@@ -193,7 +191,7 @@
   "showAllPropertiesFolder": true,
   "scopePropertiesToCurrentContext": false,
   "defaultListMode": "standard",
-  "includeDescendantNotes": true,
+  "includeDescendantNotes": false,
   "defaultFolderSort": "modified-desc",
   "defaultFolderSortPropertyKey": "",
   "propertySortKey": "",
@@ -503,8 +501,7 @@
   "folderBackgroundColors": {},
   "folderSortOverrides": {
     "学科/数学/微积分": "filename-asc",
-    "学科/数学/高等代数": "filename-asc",
-    "学科/数学/概率论": "filename-asc"
+    "学科/数学/高等代数": "filename-asc"
   },
   "folderTreeSortOverrides": {},
   "folderChildOrder": {},
@@ -558,7 +555,7 @@
     "#404040",
     "#404040"
   ],
-  "lastShownVersion": "3.6.2",
+  "lastShownVersion": "3.6.1",
   "rootTagOrder": [],
   "rootPropertyOrder": []
 }
