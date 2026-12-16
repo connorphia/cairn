@@ -5005,9 +5005,11 @@ button.nn-navigation-calendar-day {
 .nn-presentation-cover {
     flex-shrink: 0;
     box-sizing: border-box;
-    height: 144px;
+    height: 120px;
     margin-top: 6px;
-    padding: 12px 16px;
+    /* Extend under the file icon. ListPane sets both the slot width and gap to zero when icons are hidden. */
+    margin-inline-start: calc(0px - var(--nn-file-icon-slot-width-mobile, var(--nn-file-icon-slot-width)) - var(--nn-file-icon-slot-gap));
+    padding: 10px clamp(8px, 6%, 16px);
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -5038,21 +5040,16 @@ button.nn-navigation-calendar-day {
     text-transform: uppercase;
 }
 
-/* Three title lines fill the cover between the eyebrow and the date at the desktop font size */
 .nn-presentation-cover-title {
     display: -webkit-box;
     overflow: hidden;
-    font-size: calc(var(--nn-file-name-size-mobile, var(--nn-file-name-size)) * 1.5);
+    font-size: var(--nn-list-title-font-size);
     font-weight: 700;
-    line-height: 1.1;
+    line-height: 1.2;
     letter-spacing: -0.02em;
     overflow-wrap: anywhere;
+    text-wrap: balance;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-}
-
-/* The larger mobile title fits two lines, otherwise the date is cut off at the bottom of the cover */
-.nn-mobile .nn-presentation-cover-title {
     -webkit-line-clamp: 2;
 }
 
@@ -5060,16 +5057,12 @@ button.nn-navigation-calendar-day {
 .nn-presentation-cover[data-align='center'] {
     justify-content: flex-end;
     align-items: center;
-    padding-bottom: 24px;
+    padding-bottom: 14px;
     text-align: center;
 }
 
 .nn-presentation-cover[data-align='center'] .nn-presentation-cover-eyebrow {
     margin-bottom: 0;
-}
-
-.nn-presentation-cover[data-align='center'] .nn-presentation-cover-title {
-    -webkit-line-clamp: 2;
 }
 
 /* Three single-line rows of label and value, matching the list's metadata lines */
@@ -8156,10 +8149,10 @@ button.nn-youtube-button svg {
 /* Source: src/styles/sections/settings-markdownpoint-banner.css */
 
 /* ========================================================================
-   MarkdownPoint banner at the top of the settings start page
+   MarkdownPoint banner on the settings start page
    ======================================================================== */
 
-/* Both settings pages render the banner as the only row of its own group, without the group's frame */
+/* The banner is the only row in its group and draws its own frame. */
 .setting-group.nn-markdownpoint-group > .setting-items {
     padding: 0;
     border: none;
@@ -8181,325 +8174,190 @@ button.nn-youtube-button svg {
     display: none;
 }
 
-/* The design's own colors are set inline (canvas, surface, text, muted, accent), so the banner
-   looks the same in light and dark themes. Mandarin is MarkdownPoint's brand color. */
 .nn-markdownpoint-banner {
-    --nn-markdownpoint-mandarin-500: #fa7b26;
-    --nn-markdownpoint-mandarin-600: #f2641f;
-    --nn-markdownpoint-point: var(--nn-markdownpoint-mandarin-600);
+    --nn-markdownpoint-paper: linear-gradient(112deg, #f1ebff, #fffbfb 43%, #fff5eb);
+    --nn-markdownpoint-navigator: #6540a0;
+    --nn-markdownpoint-text: #554b5d;
+    --nn-markdownpoint-brand: #aa370b;
     --nn-markdownpoint-edge: rgba(0, 0, 0, 0.08);
-    --nn-markdownpoint-drop: rgba(40, 30, 20, 0.28);
     container-type: inline-size;
 }
 
-/* The row holds a light and a dark banner with the same message; only the one for Obsidian's current
-   theme shows, so switching between light and dark swaps the design while settings are open.
-   display: none also takes the other banner out of the tab order and the accessibility tree. */
-.theme-dark .nn-markdownpoint-banner:not(.nn-markdownpoint-banner-dark),
-.theme-light .nn-markdownpoint-banner-dark {
-    display: none;
-}
-
-.nn-markdownpoint-banner-dark {
-    --nn-markdownpoint-point: var(--nn-markdownpoint-mandarin-500);
+.theme-dark .nn-markdownpoint-banner {
+    --nn-markdownpoint-paper: linear-gradient(113deg, #332947, #292631 46%, #332a27);
+    --nn-markdownpoint-navigator: #cdb4ff;
+    --nn-markdownpoint-text: #e0d9e7;
+    --nn-markdownpoint-brand: #ffa36f;
     --nn-markdownpoint-edge: rgba(255, 255, 255, 0.1);
-    --nn-markdownpoint-drop: rgba(0, 0, 0, 0.55);
 }
 
-/* A shade off the slide's canvas, so the slide reads as an object lying on it. The corners follow
-   Obsidian's settings cards, which are rounder on mobile and drawn as a superellipse on macOS. The file,
-   the slide and the text sit together as one group, centered with equal space on both sides. */
-.nn-markdownpoint-strip {
-    position: relative;
+a.nn-markdownpoint-strip {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 28px;
-    min-height: 80px;
-    padding-inline: 16px;
-    overflow: hidden;
+    gap: 22px;
+    padding: 13px 22px;
     border-radius: var(--setting-items-radius);
     corner-shape: var(--corner-shape);
-    background: color-mix(in srgb, var(--nn-markdownpoint-canvas) 93%, var(--nn-markdownpoint-text));
+    background: var(--nn-markdownpoint-paper);
     box-shadow: inset 0 0 0 1px var(--nn-markdownpoint-edge);
     color: var(--nn-markdownpoint-text);
     font-family: var(--font-interface);
+    line-height: 1.45;
+    text-decoration: none;
     cursor: pointer;
 }
 
-/* Tinted under a mouse pointer only, so a tap on a touch screen leaves no tint behind */
+a.nn-markdownpoint-strip:hover {
+    color: var(--nn-markdownpoint-text);
+    text-decoration: none;
+}
+
 @media (hover: hover) {
-    .nn-markdownpoint-strip:hover {
-        background: color-mix(in srgb, var(--nn-markdownpoint-canvas) 89%, var(--nn-markdownpoint-text));
+    a.nn-markdownpoint-strip:hover {
+        box-shadow: inset 0 0 0 2px rgba(166, 138, 210, 0.6);
     }
 }
 
 .nn-markdownpoint-strip:focus-visible {
     outline: 2px solid var(--interactive-accent);
-    outline-offset: 2px;
+    outline-offset: -2px;
 }
 
-/* The Markdown file, tucked behind the slide it makes */
 .nn-markdownpoint-visual {
-    position: relative;
     flex: none;
-    align-self: stretch;
-    width: 226px;
+    position: relative;
+    width: 109px;
+    aspect-ratio: 109 / 66;
 }
 
-.nn-markdownpoint-file {
+.nn-markdownpoint-visual img {
     position: absolute;
-    inset-inline-start: 0;
-    top: 9px;
-    width: 150px;
-    height: 66px;
-    padding: 6px 8px 0;
-    overflow: hidden;
-    border-radius: 5px;
-    background: var(--nn-markdownpoint-surface);
-    box-shadow:
-        0 0 0 1px var(--nn-markdownpoint-edge),
-        0 4px 12px -6px var(--nn-markdownpoint-drop);
-    color: var(--nn-markdownpoint-muted);
-    transform: rotate(-2deg);
+    filter: drop-shadow(0 3px 4px rgba(34, 18, 73, 0.15));
 }
 
-.nn-markdownpoint-file-name {
-    margin-bottom: 3px;
-    font-size: 8px;
-    font-weight: var(--font-semibold);
-    letter-spacing: 0.02em;
-    opacity: 0.7;
+.nn-markdownpoint-notebook {
+    top: 0;
+    left: 1%;
+    width: 55%;
+    transform: rotate(-11deg);
 }
 
-/* Lines wrap where the slide starts to cover the card */
-.nn-markdownpoint-file-text {
-    width: 90px;
-    font-family: var(--font-monospace);
-    font-size: 8px;
-    line-height: 1.45;
-    white-space: pre-wrap;
+.nn-markdownpoint-app {
+    right: 4%;
+    bottom: -1.5%;
+    width: 53%;
+    transform: rotate(9deg);
+}
+
+.nn-markdownpoint-visual::after {
+    content: '';
+    position: absolute;
+    top: -5%;
+    right: -3%;
+    width: 19%;
+    aspect-ratio: 1;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23eb752f' stroke-width='2.4' stroke-linecap='round' fill='none'%3E%3Cpath d='M3 9 5 2M8 13l7-7m-2 12 8-2'/%3E%3C/svg%3E")
+        no-repeat;
+}
+
+/* The icons respond to the pointer or a press without moving the text or the settings below. */
+@media (prefers-reduced-motion: no-preference) {
+    .nn-markdownpoint-visual img {
+        transition: transform 160ms ease-out;
+    }
+
+    .nn-markdownpoint-strip:active .nn-markdownpoint-visual img {
+        transform: scale(0.92);
+    }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .nn-markdownpoint-strip:hover .nn-markdownpoint-notebook {
+        transform: translateX(-2px) rotate(-16deg);
+    }
+
+    .nn-markdownpoint-strip:hover .nn-markdownpoint-app {
+        transform: translateX(2px) rotate(14deg);
+    }
+}
+
+.nn-markdownpoint-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    font-size: 14px;
+    letter-spacing: -0.01em;
     overflow-wrap: anywhere;
 }
 
-/* Markdown marks at reduced strength, as MarkdownPoint draws them */
-.nn-markdownpoint-mark {
-    color: var(--nn-markdownpoint-mandarin-500);
-    opacity: 0.45;
+.nn-markdownpoint-platforms {
+    font-size: max(12px, 0.94em);
 }
 
-.nn-markdownpoint-highlight {
-    color: var(--nn-markdownpoint-accent);
-    font-weight: var(--font-bold);
-}
-
-.nn-markdownpoint-slide {
-    position: absolute;
-    inset-inline-end: 0;
-    top: 50%;
-    display: block;
-    width: 128px;
-    max-width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    border-radius: 4px;
-    box-shadow:
-        0 0 0 1px var(--nn-markdownpoint-edge),
-        0 8px 18px -6px var(--nn-markdownpoint-drop);
-    transform: translateY(-50%);
-}
-
-/* Dark designs dim the file and the slide, which would otherwise stand out brighter than the
-   banner's own text */
-.nn-markdownpoint-banner-dark .nn-markdownpoint-file,
-.nn-markdownpoint-banner-dark .nn-markdownpoint-slide {
-    filter: brightness(0.65);
-}
-
-/* The three lines are centered on each other, and the column is only as wide as its widest line, so the
-   group centers as a whole. Their spacing is set per line rather than
-   with a gap, so the space from each line's baseline to the next line's capitals comes out equal (the
-   wordmark line is read by its text, not by the bird that reaches below it), and the padding puts as much
-   space above the wordmark as below the subtext's baseline. */
-.nn-markdownpoint-copy {
-    display: flex;
-    flex: 0 1 auto;
-    flex-direction: column;
+.nn-markdownpoint-product {
+    display: inline-flex;
     align-items: center;
-    min-width: 0;
-    padding-block: 14px 10px;
-    text-align: center;
+    gap: 4px;
+    color: var(--nn-markdownpoint-brand);
 }
 
-/* The wordmark and the link icon, always on one line so the banner keeps its height */
-.nn-markdownpoint-brand {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 0;
-    max-width: 100%;
-    margin-bottom: 3px;
-}
-
-/* The wordmark keeps its own width instead of stretching across the column */
-.nn-markdownpoint-wordmark {
-    display: block;
-    flex: none;
-    width: auto;
-    height: 17px;
-}
-
-/* Obsidian sizes the icon's SVG from --icon-size and mirrors it in right-to-left languages */
 .nn-markdownpoint-link-icon {
-    --icon-size: 11px;
+    --icon-size: 1em;
     --icon-stroke: 2px;
     display: flex;
-    flex: none;
-    margin-inline-start: 5px;
-    color: var(--nn-markdownpoint-muted);
 }
 
-/* Beside the file and slide, the headline and subtext shrink with the room they have instead of wrapping
-   onto a second line, which would make the banner taller. 286px is the strip's inline padding (32px), its
-   gap (28px) and the visual (226px). The divisors, 20.5em and 24.7em, are just over the widest headline and
-   subtext of any language in the system interface fonts (20.0em and 24.3em in Segoe UI), so every line fits
-   on one line. The line heights stay those of the full-size text, which keeps the height fixed. An
-   interface font wider than the divisors allow, such as Verdana, wraps instead of running into the slide.
-   The shrinking sizes are in the @supports block below, so iOS 15 keeps the fixed sizes. */
-.nn-markdownpoint-headline {
-    font-size: 15px;
+.nn-markdownpoint-name {
+    position: relative;
     font-weight: var(--font-bold);
-    line-height: calc(15px * 1.2);
-    letter-spacing: -0.015em;
-    text-wrap: balance;
 }
 
-/* The point at the end of a headline is MarkdownPoint's signature mandarin */
-.nn-markdownpoint-point {
-    color: var(--nn-markdownpoint-point);
+.nn-markdownpoint-name::after {
+    content: '';
+    position: absolute;
+    left: -2%;
+    bottom: -3px;
+    width: 104%;
+    height: 7px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 111 7' preserveAspectRatio='none' stroke='%23f67a2d' fill='none' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 5Q48 0 109 3.5Q85 3.6 68 6'/%3E%3C/svg%3E")
+        center / 100% 100% no-repeat;
 }
 
-.nn-markdownpoint-subtext {
-    margin-top: 5px;
-    color: var(--nn-markdownpoint-muted);
-    font-size: 12px;
-    line-height: calc(12px * 1.35);
-    text-wrap: balance;
+.nn-markdownpoint-navigator-name {
+    color: var(--nn-markdownpoint-navigator);
 }
 
-/* Obsidian's mobile apps set larger text throughout, so the banner's text grows with it. The spacing
-   below keeps the three lines evenly spaced at these sizes. */
-.is-mobile .nn-markdownpoint-brand {
-    margin-bottom: 4px;
+.nn-markdownpoint-navigator-name::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 7' preserveAspectRatio='none' fill='%23946bde'%3E%3Cpath d='M1 4.7C22 2.4 47 1.6 74 1.6S126 2.1 142.6 4Q144 4.5 142 5C117 3 98 3.8 74 3.7C44 3.6 22 5 2 6Q0 6 1 4.7Z'/%3E%3C/svg%3E");
 }
 
-.is-mobile .nn-markdownpoint-wordmark {
-    height: 20px;
+/* Keep the artwork on the left without changing the direction of translated text. */
+.mod-rtl a.nn-markdownpoint-strip {
+    flex-direction: row-reverse;
 }
 
-.is-mobile .nn-markdownpoint-link-icon {
-    --icon-size: 13px;
-}
-
-.is-mobile .nn-markdownpoint-headline {
-    font-size: 18px;
-    line-height: calc(18px * 1.2);
-}
-
-.is-mobile .nn-markdownpoint-subtext {
-    margin-top: 4.5px;
-    font-size: 14px;
-    line-height: calc(14px * 1.35);
-}
-
-/* iOS 15's WebKit has no container units, so it skips this block and keeps the fixed sizes above. The block
-   comes after the fixed sizes so its own sizes win, and before the container queries so theirs win
-   in narrower panes. */
-@supports (width: 1cqi) {
-    .nn-markdownpoint-headline {
-        font-size: min(15px, (100cqi - 286px) / 20.5);
+@container (max-width: 530px) {
+    a.nn-markdownpoint-strip {
+        gap: 12px;
+        padding: 10px;
     }
 
-    .nn-markdownpoint-subtext {
-        font-size: min(12px, (100cqi - 286px) / 24.7);
-    }
-
-    .is-mobile .nn-markdownpoint-headline {
-        font-size: min(18px, (100cqi - 286px) / 20.5);
-    }
-
-    .is-mobile .nn-markdownpoint-subtext {
-        font-size: min(14px, (100cqi - 286px) / 24.7);
-    }
-}
-
-/* Medium panes drop the file and keep the slide, which leaves the text 188px less than the banner's
-   width: the strip's inline padding, its gap and the slide (128px) */
-@container (max-width: 580px) {
+    /* Allow 226px for the copy and 32px for padding and gap. The icons overlap diagonally as the available width shrinks. */
     .nn-markdownpoint-visual {
-        width: 128px;
+        width: clamp(42px, 100cqw - 258px, 86px);
+        height: 54px;
     }
 
-    .nn-markdownpoint-file {
-        display: none;
+    .nn-markdownpoint-visual img {
+        min-width: 32px;
     }
 
-    .nn-markdownpoint-headline {
-        font-size: min(15px, (100cqi - 188px) / 20.5);
-    }
-
-    .nn-markdownpoint-subtext {
-        font-size: min(12px, (100cqi - 188px) / 24.7);
-    }
-}
-
-/* Mobile text is larger, so tablets drop the file sooner */
-@container (max-width: 640px) {
-    .is-mobile .nn-markdownpoint-visual {
-        width: 128px;
-    }
-
-    .is-mobile .nn-markdownpoint-file {
-        display: none;
-    }
-
-    .is-mobile .nn-markdownpoint-headline {
-        font-size: min(18px, (100cqi - 188px) / 20.5);
-    }
-
-    .is-mobile .nn-markdownpoint-subtext {
-        font-size: min(14px, (100cqi - 188px) / 24.7);
-    }
-}
-
-/* Narrow panes, such as phones, drop the slide too and show only the three lines, each kept on one line,
-   so the banner has the same height as beside the slide at every width */
-@container (max-width: 480px) {
-    .nn-markdownpoint-visual {
-        display: none;
-    }
-
-    /* The text shrinks with the same divisors as beside the slide, with the whole banner but the strip's
-       inline padding (32px) as its room, and never wraps, since a second line would change the height */
-    .nn-markdownpoint-headline,
-    .nn-markdownpoint-subtext {
-        white-space: nowrap;
-    }
-
-    .nn-markdownpoint-headline {
-        font-size: min(15px, (100cqi - 32px) / 20.5);
-    }
-
-    .nn-markdownpoint-subtext {
-        font-size: min(12px, (100cqi - 32px) / 24.7);
-    }
-
-    .is-mobile .nn-markdownpoint-headline {
-        font-size: min(18px, (100cqi - 32px) / 20.5);
-    }
-
-    .is-mobile .nn-markdownpoint-subtext {
-        font-size: min(14px, (100cqi - 32px) / 24.7);
+    .nn-markdownpoint-copy {
+        gap: 3px;
+        font-size: clamp(12px, 4.2cqw, 13px);
+        text-wrap: balance;
     }
 }
 /* Source: src/styles/sections/settings-sponsor-button.css */
@@ -9747,12 +9605,10 @@ body.is-phone .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .
     align-items: flex-start;
     background-color: transparent;
     border-top: none;
-    /* 2px for border effect + 2px to match Obsidian view selector dropdown */
     padding-left: calc(var(--nn-scroller-padding) + 4px); /* 4px horizontal spacer for glass pill */
     padding-right: calc(var(--nn-scroller-padding) + 4px); /* 4px horizontal spacer for glass pill */
     padding-bottom: 0; /* No extra bottom padding in iOS */
-    /* The glass outline is painted via box-shadow and extends outside the pill/circle box. Add a small top spacer so
-       auto-revealed rows are not positioned behind the outline. */
+    /* The outline sits outside the pill, so leave space above it when scrolling a row into view. */
     padding-top: var(--nn-ios-toolbar-glass-visual-overlap-top);
     /* Adds an invisible spacer under the glass pills to create the visual bottom gap without shifting sticky positioning. */
     height: calc(
@@ -9772,16 +9628,28 @@ body.is-phone .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .
 
 .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars {
     --nn-theme-mobile-toolbar-button-icon-color: var(--nn-theme-foreground);
-    --nn-ios-toolbar-glass-bg: color-mix(in srgb, var(--nn-theme-mobile-toolbar-glass-bg) 45%, transparent);
-    --nn-ios-toolbar-glass-outline: rgba(255, 255, 255, 0.6);
-    --nn-ios-toolbar-glass-shadow: 0 0 0 2px var(--nn-ios-toolbar-glass-outline), 0 16px 32px rgba(0, 0, 0, 0.09);
+    /* Tint before reducing opacity so the glass stays visible on a pane of the same color. */
+    --nn-ios-toolbar-glass-bg: color-mix(
+        in srgb,
+        color-mix(in srgb, var(--nn-theme-mobile-toolbar-glass-bg) 98.5%, #000000) 45%,
+        transparent
+    );
+    --nn-ios-toolbar-glass-outline: rgba(0, 0, 0, 0.31);
+    /* Brighten the theme color so the highlight stays tinted and inherits the glass color's alpha. */
+    --nn-ios-toolbar-glass-highlight: rgb(from var(--nn-theme-mobile-toolbar-glass-bg) calc(r * 1.08) calc(g * 1.08) calc(b * 1.08));
+    /* Keep the soft rim translucent so a selected row shows through just inside the bright hairline. */
+    --nn-ios-toolbar-glass-rim: inset 0 0 3px 1.5px color-mix(in srgb, var(--nn-ios-toolbar-glass-highlight) 50%, transparent);
+    /* The drop shadow must fade within the bottom offset (12px) and split container padding (8px) because the
+       container clips anything beyond that, leaving a visible line. The inset shades the glass under the top rim. */
+    --nn-ios-toolbar-glass-shadow: 0 6px 10px rgba(0, 0, 0, 0.015), inset 0 8px 10px 7px rgba(0, 0, 0, 0.02);
+    --nn-ios-toolbar-glass-edge: 0.5px;
     --nn-ios-toolbar-glass-filter: blur(3px) saturate(160%);
     --nn-theme-mobile-toolbar-button-active-bg: transparent;
-    /* Visual overflow above the pills caused by the glass outline (box-shadow spread). */
+    /* Keep the total overlay height in sync with IOS_FLOATING_TOOLBAR_HEIGHT_PX. */
     --nn-ios-toolbar-glass-visual-overlap-top: 2px;
     /* Visual bottom gap between the glass pills and the view edge (implemented via toolbar height + fade, not sticky offset). */
     --nn-ios-toolbar-bottom-offset: 12px;
-    --nn-ios-toolbar-height: 44px; /* 38px button + (1px padding + 2px border) * 2 */
+    --nn-ios-toolbar-height: 44px; /* 38px button + 3px padding on each side */
     --nn-ios-pane-bottom-fade-height: 64px; /* Fade height behind the toolbar */
     --nn-ios-pane-bottom-fade-opacity: 0.8; /* Fade opacity behind the toolbar */
     --nn-ios-pane-bottom-overlay-height: calc(
@@ -9790,8 +9658,20 @@ body.is-phone .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .
 }
 
 .theme-dark .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars {
-    --nn-ios-toolbar-glass-outline: rgba(255, 255, 255, 0.1);
-    --nn-ios-toolbar-glass-shadow: 0 0 0 2px var(--nn-ios-toolbar-glass-outline), 0 16px 32px rgba(0, 0, 0, 0.3);
+    /* Mix toward white so the default glass reaches #444444 over the dark pane. This uses color-mix because Safari
+       before 18 treats relative color channels as percentages, so adding a number to one is invalid and the glass
+       would compute to transparent. */
+    --nn-ios-toolbar-glass-bg: color-mix(
+        in srgb,
+        color-mix(in srgb, var(--nn-theme-mobile-toolbar-glass-bg) 68%, #ffffff) 45%,
+        transparent
+    );
+    --nn-ios-toolbar-glass-outline: rgba(0, 0, 0, 0.8);
+    --nn-ios-toolbar-glass-highlight: rgba(255, 255, 255, 0.12);
+    /* Subtract the edge width from 1px so only the first device pixel gets the extra highlight at both 2x and 3x. */
+    --nn-ios-toolbar-glass-rim:
+        inset 0 0 0 calc(1px - var(--nn-ios-toolbar-glass-edge)) rgba(255, 255, 255, 0.11), inset 0 0 10px rgba(255, 255, 255, 0.24);
+    --nn-ios-toolbar-glass-shadow: 0 6px 10px rgba(0, 0, 0, 0.025);
 }
 
 .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .nn-mobile-toolbar-pill,
@@ -9801,11 +9681,9 @@ body.is-phone .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .
     z-index: 0;
     border-radius: 999px;
     background: var(--nn-ios-toolbar-glass-bg);
-    border: 2px solid transparent; /* Glass outline thickness */
     -webkit-backdrop-filter: var(--nn-ios-toolbar-glass-filter);
     backdrop-filter: var(--nn-ios-toolbar-glass-filter);
     box-shadow: var(--nn-ios-toolbar-glass-shadow);
-    overflow: hidden;
 
     /*
      * Warped glass (disabled)
@@ -9819,21 +9697,73 @@ body.is-phone .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .
      */
 }
 
+/* Keep the insets in padding. A border here would push the highlight away from the outline, and overflow
+   clipping would cut off the outline outside the pill. */
+.notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .nn-mobile-toolbar-pill {
+    width: auto;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 3px 12px;
+}
+
+.notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .nn-mobile-toolbar-circle {
+    padding: 3px;
+}
+
+.notebook-navigator-ios.notebook-navigator-ios-floating-toolbars :is(.nn-mobile-toolbar-pill, .nn-mobile-toolbar-circle)::before,
+.notebook-navigator-ios.notebook-navigator-ios-floating-toolbars :is(.nn-mobile-toolbar-pill, .nn-mobile-toolbar-circle)::after {
+    content: '';
+    position: absolute;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+/* The outline is strongest at the sides, where the inner highlight fades out. */
+.notebook-navigator-ios.notebook-navigator-ios-floating-toolbars :is(.nn-mobile-toolbar-pill, .nn-mobile-toolbar-circle)::before {
+    inset: calc(-1 * var(--nn-ios-toolbar-glass-edge));
+    border: var(--nn-ios-toolbar-glass-edge) solid var(--nn-ios-toolbar-glass-outline);
+    mask-image: linear-gradient(rgba(0, 0, 0, 0.32) 3%, #000000 45% 55%, rgba(0, 0, 0, 0.32) 97%);
+}
+
+/* At 3x WebKit rounds a half-pixel stroke unevenly. Paint one device pixel at full strength and the
+   outer one at half strength so opposite edges have the same weight. */
+@media (min-resolution: 3dppx) {
+    .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars {
+        --nn-ios-toolbar-glass-edge: calc(2px / 3);
+    }
+
+    .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars :is(.nn-mobile-toolbar-pill, .nn-mobile-toolbar-circle)::before {
+        border: calc(1px / 3) solid color-mix(in srgb, var(--nn-ios-toolbar-glass-outline) 50%, transparent);
+        box-shadow: inset 0 0 0 calc(1px / 3) var(--nn-ios-toolbar-glass-outline);
+    }
+}
+
+.notebook-navigator-ios.notebook-navigator-ios-floating-toolbars :is(.nn-mobile-toolbar-pill, .nn-mobile-toolbar-circle)::after {
+    inset: 0;
+    box-shadow:
+        inset 0 0 0 var(--nn-ios-toolbar-glass-edge) var(--nn-ios-toolbar-glass-highlight),
+        inset 0 0 0 1px color-mix(in srgb, var(--nn-ios-toolbar-glass-highlight) 80%, transparent),
+        var(--nn-ios-toolbar-glass-rim);
+    mask-image: linear-gradient(#000000 10%, transparent 45% 55%, #000000 90%);
+}
+
+/* Fade the dark outline out completely at the top and bottom so the highlight meets the pane directly. */
+.theme-dark
+    .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars
+    :is(.nn-mobile-toolbar-pill, .nn-mobile-toolbar-circle)::before {
+    mask-image: linear-gradient(transparent 3%, #000000 40% 60%, transparent 97%);
+}
+
+.theme-dark
+    .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars
+    :is(.nn-mobile-toolbar-pill, .nn-mobile-toolbar-circle)::after {
+    mask-image: linear-gradient(#000000, rgba(0, 0, 0, 0.4) 7%, transparent 40% 60%, rgba(0, 0, 0, 0.4) 93%, #000000);
+}
+
 .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .nn-mobile-toolbar-pill > .nn-mobile-toolbar-button,
 .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .nn-mobile-toolbar-circle > .nn-mobile-toolbar-button {
     position: relative;
     z-index: 1;
-}
-
-.notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .nn-mobile-toolbar-pill {
-    width: auto;
-    justify-content: flex-start;
-    gap: 6px; /* Spacing between buttons inside the pill */
-    padding: 1px 10px; /* 1px vertical + 10px horizontal pill inset */
-}
-
-.notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .nn-mobile-toolbar-circle {
-    padding: 1px; /* 1px inset around the circular button */
 }
 
 .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .nn-mobile-toolbar-button {
