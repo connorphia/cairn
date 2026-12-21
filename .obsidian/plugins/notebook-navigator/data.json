@@ -193,7 +193,7 @@
   "showAllPropertiesFolder": true,
   "scopePropertiesToCurrentContext": false,
   "defaultListMode": "standard",
-  "includeDescendantNotes": false,
+  "includeDescendantNotes": true,
   "defaultFolderSort": "modified-desc",
   "defaultFolderSortPropertyKey": "",
   "propertySortKey": "",
@@ -502,19 +502,19 @@
   "folderColors": {},
   "folderBackgroundColors": {},
   "folderSortOverrides": {
-    "学科/数学/微积分": "filename-asc",
-    "学科/数学/高等代数": "filename-asc"
+    "学科/数学/高等代数": "filename-asc",
+    "学科/数学/数学分析": "filename-asc"
   },
   "folderTreeSortOverrides": {},
   "folderChildOrder": {},
   "folderAppearances": {
-    "学科/数学/微积分": {
-      "mode": "compact"
-    },
     "学科/数学/概率论": {
       "mode": "compact"
     },
     "学科/数学/高等代数": {
+      "mode": "compact"
+    },
+    "学科/数学/数学分析": {
       "mode": "compact"
     }
   },
