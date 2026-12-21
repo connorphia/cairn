@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+body { margin: 0; background: #fff; color: #111; font-family: "Times New Roman", "SimSun", serif;
+       font-size: 20px; line-height: 1.75; counter-reset: eq; }
+main { padding: 48px 64px; max-width: 980px; }
+h1 { font-size: 30px; font-weight: 700; margin: 0 0 24px; }
+h2 { font-size: 24px; font-weight: 700; margin: 28px 0 12px; }
+.math-display { display: block; text-align: center; margin: 14px 0; }
+.def, .thm, .proof, .remark, .tip { padding: 10px 18px; margin: 16px 0; border-radius: 3px; }
+.def { border-left: 4px solid #2f6db3; background: #eef4fb; }
+.thm { border-left: 4px solid #b83232; background: #fbeeec; }
+.proof { border-left: 2px solid #999; }
+.remark { background: #fff8e1; border: 1px solid #e6d9a8; }
+.tip { border-left: 4px solid #2e8b57; background: #eef8f1; }
+.tagged { position: relative; display: flex; justify-content: center; align-items: center; counter-increment: eq; }
+.tagged .math-display { flex: 1; }
+.tagged::after { content: "(" counter(eq) ")"; position: absolute; right: 0; }
+table { border-collapse: collapse; margin: 12px auto; font-size: 20px; }
+th, td { border: 1px solid #555; padding: 6px 16px; text-align: left; }
+th { background: #f0f0f0; text-align: center; }
+td[style*="right"], th[style*="right"] { text-align: right; }
+.cap { text-align: center; font-weight: 600; margin-bottom: 4px; }
+.note { font-size: 17px; color: #333; }
+sup { font-size: 70%; }
+pre { background: #f6f6f6; border: 1px solid #ddd; padding: 10px 14px;
+      font-family: Consolas, "Courier New", monospace; font-size: 17px; line-height: 1.5; }
+blockquote { border-left: 3px solid #999; margin: 12px 0; padding: 2px 16px; color: #333; }
+.two-col { column-count: 2; column-gap: 44px; }
+.footnotes { font-size: 16px; border-top: 1px solid #999; margin-top: 28px; padding-top: 8px; }
+.photo { display: block; width: 320px; height: 200px; margin: 10px auto; border: 1px solid #777;
+         background: linear-gradient(135deg, #6aa6e8, #e8d06a 55%, #3b6f45); }
+.small { font-size: 13px; line-height: 1.6; }
+.small math { font-size: 13px; }
+</style></head>
+<body><main><style>main { max-width: 2440px; column-count: 2; column-gap: 60px; }</style>
+<div class="small">
+<p>
+<strong>附表
+A　常用极限</strong>　下表给出微积分中最常用的一些极限，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a &gt; 0</annotation></semantics></math>
+且
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a \ne 1</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+为任意实数。
+</p>
+<table>
+<tr>
+<th>
+序号
+</th>
+<th>
+极限
+</th>
+<th>
+结果
+</th>
+<th>
+备注
+</th>
+</tr>
+<tr>
+<td style="text-align:right">
+1
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mstyle displaystyle="true"><mfrac><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>x</mi></mrow><mi>x</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\lim\limits_{x \to 0} \dfrac{\sin x}{x}</annotation></semantics></math>
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:right">
+2
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mstyle displaystyle="true"><mfrac><mrow><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>x</mi></mrow><msup><mi>x</mi><mn>2</mn></msup></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\lim\limits_{x \to 0} \dfrac{1 - \cos x}{x^{2}}</annotation></semantics></math>
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{1}{2}</annotation></semantics></math>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:right">
+3
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mstyle displaystyle="true"><mfrac><mrow><msup><mi mathvariant="normal">e</mi><mi>x</mi></msup><mo>−</mo><mn>1</mn></mrow><mi>x</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\lim\limits_{x \to 0} \dfrac{\mathrm{e}^{x} - 1}{x}</annotation></semantics></math>
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:right">
+4
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mstyle displaystyle="true"><mfrac><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>x</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\lim\limits_{x \to 0} \dfrac{\ln(1 + x)}{x}</annotation></semantics></math>
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:right">
+5
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mstyle displaystyle="true"><mfrac><mn>1</mn><mi>n</mi></mfrac></mstyle><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">\lim\limits_{n \to \infty} \left(1 + \dfrac{1}{n}\right)^{n}</annotation></semantics></math>
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">e</mi><annotation encoding="application/x-tex">\mathrm{e}</annotation></semantics></math>
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">e</mi><annotation encoding="application/x-tex">\mathrm{e}</annotation></semantics></math>
+的定义
+</td>
+</tr>
+<tr>
+<td style="text-align:right">
+6
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>α</mi></msup><mo>−</mo><mn>1</mn></mrow><mi>x</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\lim\limits_{x \to 0} \dfrac{(1 + x)^{\alpha} - 1}{x}</annotation></semantics></math>
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:right">
+7
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><msup><mn>0</mn><mo>+</mo></msup></mrow></munder><msup><mi>x</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">\lim\limits_{x \to 0^{+}} x^{x}</annotation></semantics></math>
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:right">
+8
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mi>+</mi><mi>∞</mi></mrow></munder><mstyle displaystyle="true"><mfrac><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>x</mi></mrow><mi>x</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\lim\limits_{x \to +\infty} \dfrac{\ln x}{x}</annotation></semantics></math>
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:right">
+9
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mstyle displaystyle="true"><mfrac><mrow><mrow><mi mathvariant="normal">tan</mi><mo>&#8289;</mo></mrow><mi>x</mi><mo>−</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>x</mi></mrow><msup><mi>x</mi><mn>3</mn></msup></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\lim\limits_{x \to 0} \dfrac{\tan x - \sin x}{x^{3}}</annotation></semantics></math>
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{1}{2}</annotation></semantics></math>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:right">
+10
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mroot><mi>n</mi><mi>n</mi></mroot></mrow><annotation encoding="application/x-tex">\lim\limits_{n \to \infty} \sqrt[n]{n}</annotation></semantics></math>
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+取正整数
+</td>
+</tr>
+<tr>
+<td style="text-align:right">
+11
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mstyle displaystyle="true"><mfrac><mrow><msup><mi>a</mi><mi>x</mi></msup><mo>−</mo><mn>1</mn></mrow><mi>x</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\lim\limits_{x \to 0} \dfrac{a^{x} - 1}{x}</annotation></semantics></math>
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">\ln a</annotation></semantics></math>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td style="text-align:right">
+12
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></munder><mstyle displaystyle="true"><mfrac><mrow><mrow><mi mathvariant="normal">arcsin</mi><mo>&#8289;</mo></mrow><mi>x</mi></mrow><mi>x</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\lim\limits_{x \to 0} \dfrac{\arcsin x}{x}</annotation></semantics></math>
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+</td>
+<td>
+</td>
+</tr>
+</table>
+<p>
+注：第 5 式是自然对数底
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">e</mi><annotation encoding="application/x-tex">\mathrm{e}</annotation></semantics></math>
+的定义；第 10 式中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+取正整数；第 9
+式展开到三阶：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">tan</mi><mo>&#8289;</mo></mrow><mi>x</mi><mo>−</mo><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>x</mi><mo>∼</mo><mstyle displaystyle="true"><mfrac><msup><mi>x</mi><mn>3</mn></msup><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\tan x - \sin x \sim \dfrac{x^{3}}{2}</annotation></semantics></math>（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x \to 0</annotation></semantics></math>）。
+</p>
+</div>
+</main></body></html>

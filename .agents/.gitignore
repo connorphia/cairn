@@ -1,0 +1,6 @@
+# Python 运行产物
+__pycache__/
+*.pyc
+
+# 评测的中间产物（样例图片、标准答案与迭代记录都保留在仓库里）
+skills/*/evals/out/

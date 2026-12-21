@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+body { margin: 0; background: #fff; color: #111; font-family: "Times New Roman", "SimSun", serif;
+       font-size: 20px; line-height: 1.75; counter-reset: eq; }
+main { padding: 48px 64px; max-width: 980px; }
+h1 { font-size: 30px; font-weight: 700; margin: 0 0 24px; }
+h2 { font-size: 24px; font-weight: 700; margin: 28px 0 12px; }
+.math-display { display: block; text-align: center; margin: 14px 0; }
+.def, .thm, .proof, .remark, .tip { padding: 10px 18px; margin: 16px 0; border-radius: 3px; }
+.def { border-left: 4px solid #2f6db3; background: #eef4fb; }
+.thm { border-left: 4px solid #b83232; background: #fbeeec; }
+.proof { border-left: 2px solid #999; }
+.remark { background: #fff8e1; border: 1px solid #e6d9a8; }
+.tip { border-left: 4px solid #2e8b57; background: #eef8f1; }
+.tagged { position: relative; display: flex; justify-content: center; align-items: center; counter-increment: eq; }
+.tagged .math-display { flex: 1; }
+.tagged::after { content: "(" counter(eq) ")"; position: absolute; right: 0; }
+table { border-collapse: collapse; margin: 12px auto; font-size: 20px; }
+th, td { border: 1px solid #555; padding: 6px 16px; text-align: left; }
+th { background: #f0f0f0; text-align: center; }
+td[style*="right"], th[style*="right"] { text-align: right; }
+.cap { text-align: center; font-weight: 600; margin-bottom: 4px; }
+.note { font-size: 17px; color: #333; }
+sup { font-size: 70%; }
+pre { background: #f6f6f6; border: 1px solid #ddd; padding: 10px 14px;
+      font-family: Consolas, "Courier New", monospace; font-size: 17px; line-height: 1.5; }
+blockquote { border-left: 3px solid #999; margin: 12px 0; padding: 2px 16px; color: #333; }
+.two-col { column-count: 2; column-gap: 44px; }
+.footnotes { font-size: 16px; border-top: 1px solid #999; margin-top: 28px; padding-top: 8px; }
+.photo { display: block; width: 320px; height: 200px; margin: 10px auto; border: 1px solid #777;
+         background: linear-gradient(135deg, #6aa6e8, #e8d06a 55%, #3b6f45); }
+.small { font-size: 13px; line-height: 1.6; }
+.small math { font-size: 13px; }
+</style></head>
+<body><main><h1 id="数值积分">数值积分</h1>
+<h2 id="梯形公式">2.1　梯形公式</h2>
+<div class="two-col">
+<p>定积分
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_{a}^{b} f(x) \, \mathrm{d}x</annotation></semantics></math>
+的近似计算最常用的是梯形公式<sup class="fn">[1]</sup>。把
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math>
+分成
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+等份，分点为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>k</mi></msub><mo>=</mo><mi>a</mi><mo>+</mo><mi>k</mi><mi>h</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>h</mi><mo>=</mo><mfrac><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow><mi>n</mi></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mi>k</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">x_{k} = a + k h, \quad h = \frac{b - a}{n}, \quad k = 0, 1, \ldots, n</annotation></semantics></math></p>
+<p>在每个小区间上用直线代替曲线，得到复合梯形公式</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>n</mi></msub><mo>=</mo><mfrac><mi>h</mi><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>2</mn><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">T_{n} = \frac{h}{2}\left[f(a) + 2\sum_{k=1}^{n-1} f(x_{k}) + f(b)\right]</annotation></semantics></math></p>
+<p>它的误差为
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>n</mi></msub><mo>=</mo><mi>−</mi><mstyle displaystyle="true"><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>h</mi><mn>2</mn></msup></mrow><mn>12</mn></mfrac></mstyle><msup><mi>f</mi><mo>″</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">E_{n} = -\dfrac{(b - a) h^{2}}{12} f&#39;&#39;(\xi)</annotation></semantics></math>，其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo>∈</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\xi \in (a, b)</annotation></semantics></math><sup class="fn">[2]</sup>。</p>
+<p><strong>实现要点：</strong></p>
+<ul>
+<li>分点要等距，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+的计算先于循环</li>
+<li>累加时端点的权重是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>，内点的权重是
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math></li>
+<li>结果乘以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mi>h</mi><mn>2</mn></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{h}{2}</annotation></semantics></math></li>
+</ul>
+<blockquote>
+<p>梯形公式对一次多项式精确成立，对二次多项式已有误差。</p>
+</blockquote>
+<p><img class="photo" alt="示意图" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="/></p>
+<pre><code>def trapezoid(f, a, b, n):
+    h = (b - a) / n
+    s = 0.5 * (f(a) + f(b))
+    for k in range(1, n):
+        s += f(a + k * h)
+    return s * h</code></pre>
+</div>
+<div class="footnotes">
+<p>[1] 也叫梯形法则（trapezoidal rule）。　[2] 该式要求
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>f</mi><mo>″</mo></msup><annotation encoding="application/x-tex">f&#39;&#39;</annotation></semantics></math>
+在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a, b]</annotation></semantics></math>
+上连续。</p>
+</div>
+</main></body></html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+body { margin: 0; background: #fff; color: #111; font-family: "Times New Roman", "SimSun", serif;
+       font-size: 20px; line-height: 1.75; counter-reset: eq; }
+main { padding: 48px 64px; max-width: 980px; }
+h1 { font-size: 30px; font-weight: 700; margin: 0 0 24px; }
+h2 { font-size: 24px; font-weight: 700; margin: 28px 0 12px; }
+.math-display { display: block; text-align: center; margin: 14px 0; }
+.def, .thm, .proof, .remark, .tip { padding: 10px 18px; margin: 16px 0; border-radius: 3px; }
+.def { border-left: 4px solid #2f6db3; background: #eef4fb; }
+.thm { border-left: 4px solid #b83232; background: #fbeeec; }
+.proof { border-left: 2px solid #999; }
+.remark { background: #fff8e1; border: 1px solid #e6d9a8; }
+.tip { border-left: 4px solid #2e8b57; background: #eef8f1; }
+.tagged { position: relative; display: flex; justify-content: center; align-items: center; counter-increment: eq; }
+.tagged .math-display { flex: 1; }
+.tagged::after { content: "(" counter(eq) ")"; position: absolute; right: 0; }
+table { border-collapse: collapse; margin: 12px auto; font-size: 20px; }
+th, td { border: 1px solid #555; padding: 6px 16px; text-align: left; }
+th { background: #f0f0f0; text-align: center; }
+td[style*="right"], th[style*="right"] { text-align: right; }
+.cap { text-align: center; font-weight: 600; margin-bottom: 4px; }
+.note { font-size: 17px; color: #333; }
+sup { font-size: 70%; }
+pre { background: #f6f6f6; border: 1px solid #ddd; padding: 10px 14px;
+      font-family: Consolas, "Courier New", monospace; font-size: 17px; line-height: 1.5; }
+blockquote { border-left: 3px solid #999; margin: 12px 0; padding: 2px 16px; color: #333; }
+.two-col { column-count: 2; column-gap: 44px; }
+.footnotes { font-size: 16px; border-top: 1px solid #999; margin-top: 28px; padding-top: 8px; }
+.photo { display: block; width: 320px; height: 200px; margin: 10px auto; border: 1px solid #777;
+         background: linear-gradient(135deg, #6aa6e8, #e8d06a 55%, #3b6f45); }
+.small { font-size: 13px; line-height: 1.6; }
+.small math { font-size: 13px; }
+</style></head>
+<body><main><p class="cap">
+<strong>表 1</strong>　基本初等函数的导数公式
+</p>
+<table>
+<thead>
+<tr>
+<th rowspan="2">
+函数
+</th>
+<th colspan="2">
+导数
+</th>
+</tr>
+<tr>
+<th>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f&#39;(x)</annotation></semantics></math>
+</th>
+<th>
+成立条件
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mi>n</mi></msup><annotation encoding="application/x-tex">x^{n}</annotation></semantics></math>
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><msup><mi>x</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">n x^{n-1}</annotation></semantics></math>
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>∈</mo><mi mathvariant="double-struck">ℝ</mi></mrow><annotation encoding="application/x-tex">n \in \mathbb{R}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>a</mi><mi>x</mi></msup><annotation encoding="application/x-tex">a^{x}</annotation></semantics></math>
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mi>x</mi></msup><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a^{x} \ln a</annotation></semantics></math>
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a &gt; 0</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a \ne 1</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>a</mi></msub><mi>x</mi></mrow><annotation encoding="application/x-tex">\log_{a} x</annotation></semantics></math>
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>x</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>a</mi></mrow></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{1}{x \ln a}</annotation></semantics></math>
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x &gt; 0</annotation></semantics></math><sup class="fn">[*]</sup>
+</td>
+</tr>
+<tr>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">sin</mi><mo>&#8289;</mo></mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin x</annotation></semantics></math>
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">\cos x</annotation></semantics></math>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">arctan</mi><mo>&#8289;</mo></mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">\arctan x</annotation></semantics></math>
+</td>
+<td>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></mstyle><annotation encoding="application/x-tex">\dfrac{1}{1 + x^{2}}</annotation></semantics></math>
+</td>
+<td>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="note">
+注：对数函数的导数公式要求底数
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a &gt; 0</annotation></semantics></math>
+且
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a \ne 1</annotation></semantics></math><sup class="fn">[*]</sup>。
+</p>
+<p class="cap">
+<strong>表 2</strong>　复合梯形公式计算
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mfrac><mn>4</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_{0}^{1} \frac{4}{1 + x^{2}} \, \mathrm{d}x</annotation></semantics></math>
+的误差
+</p>
+<table>
+<thead>
+<tr>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>n</mi></msub><annotation encoding="application/x-tex">T_{n}</annotation></semantics></math></th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>E</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert E_{n} \rvert</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3.138989</td>
+<td style="text-align: right;">2.7041e-3</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">3.140942</td>
+<td style="text-align: right;">6.5112e-4</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">3.141423</td>
+<td style="text-align: right;">1.6996e-4</td>
+</tr>
+<tr>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">3.141593</td>
+<td style="text-align: right;">3.5901e-6</td>
+</tr>
+</tbody>
+</table>
+</main></body></html>

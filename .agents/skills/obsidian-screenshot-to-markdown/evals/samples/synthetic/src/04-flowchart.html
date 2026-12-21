@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+body { margin: 0; background: #fff; color: #111; font-family: "Times New Roman", "SimSun", serif;
+       font-size: 20px; line-height: 1.75; counter-reset: eq; }
+main { padding: 48px 64px; max-width: 980px; }
+h1 { font-size: 30px; font-weight: 700; margin: 0 0 24px; }
+h2 { font-size: 24px; font-weight: 700; margin: 28px 0 12px; }
+.math-display { display: block; text-align: center; margin: 14px 0; }
+.def, .thm, .proof, .remark, .tip { padding: 10px 18px; margin: 16px 0; border-radius: 3px; }
+.def { border-left: 4px solid #2f6db3; background: #eef4fb; }
+.thm { border-left: 4px solid #b83232; background: #fbeeec; }
+.proof { border-left: 2px solid #999; }
+.remark { background: #fff8e1; border: 1px solid #e6d9a8; }
+.tip { border-left: 4px solid #2e8b57; background: #eef8f1; }
+.tagged { position: relative; display: flex; justify-content: center; align-items: center; counter-increment: eq; }
+.tagged .math-display { flex: 1; }
+.tagged::after { content: "(" counter(eq) ")"; position: absolute; right: 0; }
+table { border-collapse: collapse; margin: 12px auto; font-size: 20px; }
+th, td { border: 1px solid #555; padding: 6px 16px; text-align: left; }
+th { background: #f0f0f0; text-align: center; }
+td[style*="right"], th[style*="right"] { text-align: right; }
+.cap { text-align: center; font-weight: 600; margin-bottom: 4px; }
+.note { font-size: 17px; color: #333; }
+sup { font-size: 70%; }
+pre { background: #f6f6f6; border: 1px solid #ddd; padding: 10px 14px;
+      font-family: Consolas, "Courier New", monospace; font-size: 17px; line-height: 1.5; }
+blockquote { border-left: 3px solid #999; margin: 12px 0; padding: 2px 16px; color: #333; }
+.two-col { column-count: 2; column-gap: 44px; }
+.footnotes { font-size: 16px; border-top: 1px solid #999; margin-top: 28px; padding-top: 8px; }
+.photo { display: block; width: 320px; height: 200px; margin: 10px auto; border: 1px solid #777;
+         background: linear-gradient(135deg, #6aa6e8, #e8d06a 55%, #3b6f45); }
+.small { font-size: 13px; line-height: 1.6; }
+.small math { font-size: 13px; }
+</style></head>
+<body><main><p class="cap">
+<strong>图 2-1</strong>　数学建模的基本流程
+</p>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="620" viewBox="0 0 820 620" style="display:block;margin:12px auto" font-family="Times New Roman, SimSun, serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M0 0 L10 5 L0 10 z" fill="#333"/></marker></defs>
+<rect x="375.0" y="30" width="190" height="50" rx="6" fill="#eef4fb" stroke="#2f6db3" stroke-width="1.6" rx="25"/><text x="470.0" y="61.0" font-size="18" text-anchor="middle">观察客观现象</text>
+<rect x="375.0" y="125" width="190" height="50" rx="6" fill="#eef4fb" stroke="#2f6db3" stroke-width="1.6"/><text x="470.0" y="156.0" font-size="18" text-anchor="middle">提出研究问题</text>
+<rect x="375.0" y="220" width="190" height="50" rx="6" fill="#eef4fb" stroke="#2f6db3" stroke-width="1.6"/><text x="470.0" y="251.0" font-size="18" text-anchor="middle">建立数学模型</text>
+<polygon points="470,325 720,375 470,425 220,375" fill="#fff8e1" stroke="#b8860b" stroke-width="1.6"/>
+<text x="470" y="381" font-size="18" text-anchor="middle">模型与数据吻合？</text>
+<rect x="40" y="220" width="150" height="50" rx="6" fill="#eef4fb" stroke="#2f6db3" stroke-width="1.6"/><text x="115.0" y="251.0" font-size="18" text-anchor="middle">修正模型</text>
+<rect x="375.0" y="440" width="190" height="50" rx="6" fill="#eef4fb" stroke="#2f6db3" stroke-width="1.6"/><text x="470.0" y="471.0" font-size="18" text-anchor="middle">证明与解释</text>
+<rect x="375.0" y="540" width="190" height="50" rx="6" fill="#eef4fb" stroke="#2f6db3" stroke-width="1.6" rx="25" fill="#eef8f1" stroke="#2e8b57"/><text x="470.0" y="571.0" font-size="18" text-anchor="middle">得出结论</text>
+<line x1="470" y1="80" x2="470" y2="125" stroke="#333" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="470" y1="175" x2="470" y2="220" stroke="#333" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="470" y1="270" x2="470" y2="325" stroke="#333" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="220" y1="375" x2="115" y2="270" stroke="#333" stroke-width="1.6" marker-end="url(#arr)"/><text x="178" y="328" font-size="16">否</text>
+<line x1="190" y1="245.0" x2="375.0" y2="245.0" stroke="#333" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="470" y1="425" x2="470" y2="440" stroke="#333" stroke-width="1.6" marker-end="url(#arr)"/><text x="480" y="438" font-size="16">是</text>
+<line x1="470" y1="490" x2="470" y2="540" stroke="#333" stroke-width="1.6" marker-end="url(#arr)"/>
+</svg>
+</main></body></html>
