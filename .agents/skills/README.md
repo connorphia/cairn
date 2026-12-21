@@ -31,6 +31,7 @@
 
 | 分类 | 技能 | 用途 |
 | --- | --- | --- |
+| `math` | [`math-screenshot-to-obsidian`](math-screenshot-to-obsidian/SKILL.md) | 把数学教材/讲义/板书截图转成 Obsidian Markdown：LaTeX 公式、TikZ 函数/几何图、Mermaid 流程图/统计图，支持任意模型与 harness |
 | `obsidian` | [`obsidian-screenshot-to-markdown`](obsidian-screenshot-to-markdown/SKILL.md) | 把截图、照片里的排版、公式、表格、图表、图像精准转成 Obsidian Markdown，交付为一个粘贴块 |
 
 ## 为什么是扁平的
