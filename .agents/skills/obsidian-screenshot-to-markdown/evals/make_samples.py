@@ -557,17 +557,20 @@ def main(argv=None) -> int:
         return 0
     browser = find_browser()
     SRC.mkdir(parents=True, exist_ok=True)
+    # 文本文件一律写 LF：仓库的 .gitattributes 规定了 eol=lf，Windows 上默认会写出 CRLF
+    def write(path: Path, text: str) -> None:
+        path.write_text(text, encoding="utf-8", newline="\n")
+
     for name in names:
         spec = SAMPLES[name]
         html = PAGE % (CSS, to_html_fragment(spec["md"]))
-        (SRC / f"{name}.html").write_text(html, encoding="utf-8")
+        write(SRC / f"{name}.html", html)
         png = OUT / f"{name}.png"
         screenshot(browser, SRC / f"{name}.html", png, spec["size"])
-        (OUT / f"{name}.expected.md").write_text(spec["expected"], encoding="utf-8")
+        write(OUT / f"{name}.expected.md", spec["expected"])
         print(f"{name:<22} {png.stat().st_size // 1024:>5} KB  {spec['title']}")
-    (SRC / "README.md").write_text(
-        "# 合成样例的页面源文件\n\n由 `../../make_samples.py` 生成，供人眼核对；识别时的输入是上一级目录里的 PNG。\n",
-        encoding="utf-8")
+    write(SRC / "README.md",
+          "# 合成样例的页面源文件\n\n由 `../../make_samples.py` 生成，供人眼核对；识别时的输入是上一级目录里的 PNG。\n")
     return 0
 
 
