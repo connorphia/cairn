@@ -42,7 +42,7 @@ metadata:
 
 ### 2. 版面分区：先看全局，不急着转写
 
-整图读一遍，只做一件事——列出**分区图**。它是工作笔记，写进临时文件（如 `shot.regions.json`），不要放进给用户的回复。
+整图读一遍，只做一件事——列出**分区图**。它是工作笔记，写进工作目录（见本节末尾，如 `<工作目录>/shot.regions.json`），不要放进给用户的回复。
 
 ```json
 {
@@ -62,8 +62,11 @@ metadata:
 - `type` 取值：`heading / paragraph / list / table / formula-display / code / callout-box / figure-photo / figure-diagram / chart / footnote / caption / page-chrome`。
 - `box` 是像素 `[x0, y0, x1, y1]`，宁可放大一圈、不要切掉内容。坐标拿不准就先 `scripts/img.py grid <图片> --out grid.png`，在带坐标网格的副本上读数。
 - 大图：`scripts/img.py tile <图片> --n 3` 切成带重叠的横条后逐条读；重叠处的内容只取一次。
-- 中间产物（网格图、切片、裁剪图、分区图）集中放在一个工作目录里。脚本不指定输出位置时会写到系统临时目录，
-  不会在原图旁边生成文件——原图可能就在用户的笔记库里。
+- 中间产物（网格图、切片、裁剪图、分区图、组装出的 Markdown）集中放在一个**工作目录**：系统临时目录下的
+  `obsidian-screenshot-to-markdown/<原图名>/`。脚本不指定输出位置、或 `--out` 只给文件名（`--out r3.png`）时都写到这里，
+  JSON 输出里的 `out` 就是实际路径。
+- **不要往当前目录写任何中间文件**——harness 的当前目录通常就是笔记库根目录，文件一落进去就被 Obsidian 当附件索引；
+  更不要在原图旁边生成文件——原图可能就在笔记库的附件目录里。
 - 双栏、环绕图之类的版面，`reading_order` 要写清楚，这是最容易被读乱的地方。
 
 ### 3. 分区精读
@@ -111,10 +114,10 @@ metadata:
 
 ### 5. 校验（交付前必做）
 
-1. 把组装好的 Markdown 写进临时文件，运行
+1. 把组装好的 Markdown 写进工作目录的 `out.md`，运行
    `python "<skill>/scripts/lint_md.py" out.md --vault "<vault路径>"`。
    给出 `--vault` 时会自动套用与库目录同名的 profile；没有库路径但用户说明了目标约定时，手动加 `--profile <名称>`。
-   附件放在临时目录时用 `--vault "<附件所在目录>" --profile <名称>`：既按库约定校验，又能查嵌入的文件是否真的存在。
+   附件放在工作目录时用 `--vault "<附件所在目录>" --profile <名称>`：既按库约定校验，又能查嵌入的文件是否真的存在。
    **有 error 必须修到 0**；warning 逐条判断。
 2. 对照 `references/checklist.md` 回看原图。最容易丢的是：负号、导数撇号、上下标的上下标、单位、表格表头、图例、脚注标记、句末标点、编号。
 3. 分区图里每个 `regions[*]` 都要能在输出里找到对应内容；`drop` 里的东西不得出现。

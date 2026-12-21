@@ -95,6 +95,24 @@ class ImgTools(unittest.TestCase):
         self.assertEqual(Path(out["outdir"]).root, Path(tempfile.gettempdir()).root)
         self.assertEqual(sorted(p.name for p in self.dir.iterdir()), ["src.png"])  # 原图旁边干干净净
 
+    def test_bare_filename_out_goes_to_workdir_not_cwd(self):
+        # --out 只给文件名时不能落到当前目录：harness 的当前目录往往就是笔记库根目录
+        import os
+        cwd = os.getcwd()
+        self.addCleanup(os.chdir, cwd)
+        os.chdir(self.dir)
+        base = Path(tempfile.gettempdir()) / "obsidian-screenshot-to-markdown"
+        _, out = self.run_cmd("crop", str(self.src), "--box", "10,10,60,60", "--out", "r3.png")
+        self.assertEqual(Path(out["out"]), (base / "src" / "r3.png").resolve())
+        self.assertTrue(Path(out["out"]).is_file())
+        _, out = self.run_cmd("grid", str(self.src), "--out", "grid.png", "--step", "50")
+        self.assertEqual(Path(out["out"]), (base / "src" / "grid.png").resolve())
+        self.assertEqual(img.resolve_out("shot.png"), base / "shot.png")  # clip 没有原图
+        self.assertEqual(img.resolve_out("./r3.png", str(self.src)), base / "src" / "r3.png")
+        # 带了目录的路径（包括相对路径）照给定的写法
+        self.assertEqual(img.resolve_out("sub/r3.png", str(self.src)), Path("sub/r3.png"))
+        self.assertEqual(sorted(p.name for p in self.dir.iterdir()), ["src.png"])  # 当前目录里什么都没多出来
+
     def test_grid_keeps_size(self):
         out_path = self.dir / "grid.png"
         _, out = self.run_cmd("grid", str(self.src), "--out", str(out_path), "--step", "50")

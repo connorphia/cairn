@@ -14,8 +14,10 @@
   crop    IMAGE --out OUT.png --box x0,y0,x1,y1 [--nbox x0,y0,x1,y1]
                                           [--factor F] [--trim] [--pad PX] [--tol N]
 
-不指定输出位置时，结果写到系统临时目录下的 obsidian-screenshot-to-markdown/<原图名>/，
-不会在原图旁边生成文件（原图可能就在笔记库的附件目录里）。
+不指定输出位置时，结果写到系统临时目录下的 obsidian-screenshot-to-markdown/<原图名>/。
+--out 只给文件名（如 --out r3.png）时也写到这里，不落到当前目录——当前目录往往就是笔记库根目录，
+中间产物落进去会被 Obsidian 当附件索引；要在原图旁边生成文件更不可能（原图可能就在笔记库的附件目录里）。
+要放到别处，--out 写出目录。每个子命令的 JSON 输出里，out 是实际写入的绝对路径。
 
 坐标一律是像素 [x0, y0, x1, y1]：左上角为原点，右下角不包含在内。
 --nbox 接受 0~1 的归一化坐标（x 乘宽、y 乘高）。
@@ -73,6 +75,20 @@ def workdir(image: str) -> Path:
     d = Path(tempfile.gettempdir()) / "obsidian-screenshot-to-markdown" / Path(image).stem
     d.mkdir(parents=True, exist_ok=True)
     return d
+
+
+
+def resolve_out(a_out: str, image: str = "") -> Path:
+    """把 --out 解析成实际写入的路径。只给文件名（不带目录）时放进工作目录，而不是当前目录——
+    harness 的当前目录通常就是笔记库根目录。带了目录的路径（包括相对路径）照给定的写法。"""
+    out = Path(a_out)
+    if out.parent != Path("."):
+        return out
+    if image:
+        return workdir(image) / out.name
+    d = Path(tempfile.gettempdir()) / "obsidian-screenshot-to-markdown"
+    d.mkdir(parents=True, exist_ok=True)
+    return d / out.name
 
 
 def load_font(size: int):
@@ -146,7 +162,7 @@ def cmd_info(a) -> int:
 
 
 def cmd_clip(a) -> int:
-    out = Path(a.out)
+    out = resolve_out(a.out)
     got, err = None, None
     try:
         from PIL import ImageGrab
@@ -202,9 +218,10 @@ def cmd_grid(a) -> int:
             tw, th = draw.textlength(str(y), font=font), 18
             draw.rectangle([3, y + 3, 3 + tw + 6, y + 3 + th], fill=(255, 255, 255, 205))
             draw.text((6, y + 3), str(y), fill=(190, 0, 0, 255), font=font)
-    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    im.save(a.out, "PNG")
-    emit(out=str(Path(a.out).resolve()), width=w, height=h, step=step)
+    out = resolve_out(a.out, a.image)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im.save(out, "PNG")
+    emit(out=str(out.resolve()), width=w, height=h, step=step)
     return 0
 
 
@@ -237,10 +254,10 @@ def cmd_tile(a) -> int:
 def cmd_upscale(a) -> int:
     im = open_flat(a.image)
     size = (round(im.width * a.factor), round(im.height * a.factor))
-    out = a.out or str(workdir(a.image) / f"{Path(a.image).stem}.x{a.factor:g}.png")
-    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    out = resolve_out(a.out, a.image) if a.out else workdir(a.image) / f"{Path(a.image).stem}.x{a.factor:g}.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
     im.resize(size, Image.LANCZOS).save(out, "PNG")
-    emit(out=str(Path(out).resolve()), width=size[0], height=size[1], factor=a.factor)
+    emit(out=str(out.resolve()), width=size[0], height=size[1], factor=a.factor)
     return 0
 
 
@@ -262,11 +279,11 @@ def cmd_crop(a) -> int:
     if a.factor != 1:
         region = region.resize((round(region.width * a.factor), round(region.height * a.factor)),
                                Image.LANCZOS)
-    out = a.out or str(workdir(a.image) /
-                       f"{Path(a.image).stem}.crop-{box[0]}-{box[1]}-{box[2]}-{box[3]}.png")
-    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    out = (resolve_out(a.out, a.image) if a.out else
+           workdir(a.image) / f"{Path(a.image).stem}.crop-{box[0]}-{box[1]}-{box[2]}-{box[3]}.png")
+    out.parent.mkdir(parents=True, exist_ok=True)
     region.save(out, "PNG")
-    emit(out=str(Path(out).resolve()), box=box, width=region.width, height=region.height,
+    emit(out=str(out.resolve()), box=box, width=region.width, height=region.height,
          factor=a.factor, trimmed=bool(a.trim))
     return 0
 
