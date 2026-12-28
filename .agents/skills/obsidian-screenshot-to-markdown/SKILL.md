@@ -99,7 +99,9 @@ metadata:
 
 | 截图里的元素 | Obsidian 形式 |
 | --- | --- |
-| 定义 / 定理 / 提示 / 警告 / 例题框 | Callout：`> [!important] 标题`、`[!note]`、`[!tip]`、`[!warning]`、`[!example]` |
+| 定理 / 定义 / 推论（不论原图有没有框） | Callout：`> [!info] **定理 2.3.2**`，正文每行以 `>　` 开头；写法见 `references/obsidian-syntax.md` |
+| 带框 / 带底色的提示、注意、警告 | Callout：`[!note]`、`[!tip]`、`[!warning]` |
+| 例题及其他加粗行内标签 | 加粗段落 `**例 2.2.4**　证明：…`，不转 Callout |
 | 行内公式 | `$…$` |
 | 行间公式 | `$$` 与 `$$` 各自独占一行；多行用 `aligned`；编号用 `\tag{n}` |
 | 表格 | 管道表格；合并单元格的处理见 `references/tables.md` |
@@ -157,12 +159,12 @@ metadata:
 ```md
 ## 导数
 
-> [!important] 导数的定义
-> 函数 $f(x)$ 关于变量 $x$ 的导数是函数 $f'$，它在 $x$ 的值为
+> [!info] **定义 1　导数的定义**
+>　函数 $f(x)$ 关于变量 $x$ 的导数是函数 $f'$，它在 $x$ 的值为
 > $$
 > f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h} \tag{1}
 > $$
-> 只要极限存在。
+>　只要极限存在。
 ```
 
 ⚠ 待核对

@@ -14,11 +14,11 @@ $$
 f'(x) = \lim_{\Delta x \to 0} \frac{\Delta y}{\Delta x} = \frac{\mathrm{d}y}{\mathrm{d}x} \tag{2}
 $$
 
-> [!definition] 定义 3.1
-> 若 $f'(x_0)$ 存在，则称 $f$ 在点 $x_0$ 处**可微**；若 $f'(x)$ 在区间 $I$ 上每一点都存在，则称 $f$ 在 $I$ 上可微。
+> [!info] **定义 3.1**
+>　若 $f'(x_{0})$ 存在，则称 $f$ 在点 $x_{0}$ 处**可微**；若 $f'(x)$ 在区间 $I$ 上每一点都存在，则称 $f$ 在 $I$ 上可微。
 
-> [!theorem] 定理 3.2（链式法则）
-> 设 $u = g(x)$ 在点 $x$ 可导，$y = f(u)$ 在对应点 $u$ 可导，则复合函数 $y = f(g(x))$ 在点 $x$ 可导，且
+> [!info] **定理 3.2（链式法则）**
+>　设 $u = g(x)$ 在点 $x$ 可导，$y = f(u)$ 在对应点 $u$ 可导，则复合函数 $y = f(g(x))$ 在点 $x$ 可导，且
 > $$
 > \frac{\mathrm{d}y}{\mathrm{d}x} = \frac{\mathrm{d}y}{\mathrm{d}u} \cdot \frac{\mathrm{d}u}{\mathrm{d}x} \tag{3}
 > $$

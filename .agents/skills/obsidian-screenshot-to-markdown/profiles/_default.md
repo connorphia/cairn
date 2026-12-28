@@ -23,8 +23,9 @@
 
 ## Callout 映射
 
-定义 / 定理 / 要点 → `[!important]`；备注 → `[!note]`；技巧 → `[!tip]`；注意 / 警告 → `[!warning]`；
-例题 → `[!example]`；问题 → `[!question]`；摘要 → `[!abstract]`；引用 → `[!quote]`。
+定理 / 定义 / 推论 → `[!info]`（不论有没有框），写成 `> [!info] **标签**` 块，正文每行以 `>　` 开头，见 `references/obsidian-syntax.md`；
+要点 → `[!important]`；备注 → `[!note]`；技巧 → `[!tip]`；注意 / 警告 → `[!warning]`；
+问题 → `[!question]`；摘要 → `[!abstract]`；引用 → `[!quote]`；例题不转 Callout。
 
 ## 公式
 
