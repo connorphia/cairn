@@ -503,8 +503,7 @@
   "folderBackgroundColors": {},
   "folderSortOverrides": {
     "学科/数学/高等代数": "filename-asc",
-    "学科/数学/数学分析": "filename-asc",
-    "学科/数学/数学分析/定理": "title-asc"
+    "学科/数学/数学分析": "filename-asc"
   },
   "folderTreeSortOverrides": {},
   "folderChildOrder": {},
@@ -517,13 +516,6 @@
     },
     "学科/数学/数学分析": {
       "mode": "compact"
-    },
-    "学科/数学/数学分析/定义": {
-      "mode": "compact"
-    },
-    "学科/数学/数学分析/定理": {
-      "mode": "compact",
-      "groupBy": "custom"
     }
   },
   "tagIcons": {},
